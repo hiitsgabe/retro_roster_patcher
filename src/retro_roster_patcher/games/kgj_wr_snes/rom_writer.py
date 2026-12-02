@@ -49,7 +49,7 @@ def _pack_batter_ratings(r: WRBatterRatings) -> bytes:
 
 
 def _pack_pitcher_ratings(r: WRPitcherRatings) -> bytes:
-    return _nibbles(r.velocity, r.control, r.stamina, r.hitting, r.fielding, r.throw)
+    return _nibbles(r.velocity, r.control, r.stamina, r.spare, r.fielding, r.throw)
 
 
 def _hundredths(value: int) -> bytes:

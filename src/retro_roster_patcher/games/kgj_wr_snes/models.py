@@ -100,13 +100,13 @@ class WRBatterRatings:
 @dataclass
 class WRPitcherRatings:
     """The six nibbles of r1..r3 as the pitcher card's bars read them: r1 is
-    Velocity then Control, r2 Stamina then a nibble no bar shows (presumably
-    how the pitcher bats, `hitting`), r3 Fielding then Throw."""
+    Velocity then Control, r2 Stamina then a nibble no bar shows and every
+    cartridge record leaves 0 (`spare`), r3 Fielding then Throw."""
 
     stamina: int
     control: int
     velocity: int
-    hitting: int
+    spare: int
     fielding: int
     throw: int
 

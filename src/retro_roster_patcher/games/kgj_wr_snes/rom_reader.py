@@ -140,7 +140,7 @@ class WRRomReader:
                 velocity=r[29] >> 4,
                 control=r[29] & 0xF,
                 stamina=r[30] >> 4,
-                hitting=r[30] & 0xF,
+                spare=r[30] & 0xF,
                 fielding=r[31] >> 4,
                 throw=r[31] & 0xF,
             ),
