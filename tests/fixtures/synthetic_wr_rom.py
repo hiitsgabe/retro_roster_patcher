@@ -32,7 +32,7 @@ EXHIROM_MAP = 0x35
 #: One of each for a team's nine starters, in slot order. Codes are the low
 #: nibble of a batter's first byte after the name.
 POSITIONS = ("C", "1B", "2B", "3B", "SS", "LF", "CF", "RF", "DH")
-POSITION_CODES = {"C": 2, "1B": 3, "2B": 4, "3B": 5, "SS": 6, "LF": 7, "CF": 8, "RF": 9, "DH": 0}
+POSITION_CODES = {"1B": 2, "2B": 3, "3B": 4, "C": 5, "SS": 6, "CF": 7, "LF": 8, "RF": 9, "DH": 0}
 BATS = ("R", "L", "S")
 BATS_CODES = {"R": 0x00, "L": 0x40, "S": 0x80}
 #: The eight look-byte values the retail cartridge uses.

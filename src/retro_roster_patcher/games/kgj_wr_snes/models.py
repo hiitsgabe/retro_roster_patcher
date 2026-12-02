@@ -56,8 +56,9 @@ MODERN_MLB_TO_WR: dict[str, int] = {
     "TB": 30, "ARI": 31, "AZ": 31,
 }  # fmt: skip
 
-#: The low nibble of a batter's first byte after the name.
-POSITION_CODES = {"DH": 0, "C": 2, "1B": 3, "2B": 4, "3B": 5, "SS": 6, "LF": 7, "CF": 8, "RF": 9}
+#: The low nibble of a batter's first byte after the name, as the Line Up card
+#: labels them (LF by elimination).
+POSITION_CODES = {"DH": 0, "1B": 2, "2B": 3, "3B": 4, "C": 5, "SS": 6, "CF": 7, "LF": 8, "RF": 9}
 #: Its high nibble.
 BATS_CODES = {"R": 0, "L": 4, "S": 8}
 #: A pitcher's first byte after the name: losses in the low nibble, then the

@@ -68,7 +68,7 @@ def test_retail_griffey_is_a_seattle_batter():
     assert r.validate()
     seattle = [r.read_batter(16, s) for s in range(15)]
     griffey = next(b for b in seattle if b.name == "KEN GRIFFEY JR")
-    assert (griffey.avg, griffey.slg, griffey.bats, griffey.position) == (321, 617, "L", "LF")
+    assert (griffey.avg, griffey.slg, griffey.bats, griffey.position) == (321, 617, "L", "CF")
     assert griffey.ratings.hit_l == 15
     assert sorted(b.position for b in seattle[:9]) == sorted(fixture.POSITIONS)
     ace = r.read_pitcher(16, 0)
