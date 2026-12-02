@@ -189,7 +189,8 @@ def test_patch_writes_the_mapped_clubs_and_leaves_the_rest(patcher, rom, tmp_pat
         rosters=patcher.map_rosters(patcher.fetch(season=2026)),
         looks=False,
     )
-    assert (result.teams_patched, result.players_patched) == (5, 125)
+    assert (result.teams_patched, result.players_patched) == (7, 175)
+    assert _names(out, 29)[0][0].startswith("BAT")
     batters, pitchers = _names(out, SEA)
     assert batters[0] == "BAT00 T1" and pitchers[9] == "ARM09 T1"
     assert _names(out, 0)[0][0] == "T00B00"

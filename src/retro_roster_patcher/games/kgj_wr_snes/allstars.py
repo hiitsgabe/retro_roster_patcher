@@ -5,6 +5,7 @@ from __future__ import annotations
 import dataclasses
 from collections.abc import Mapping
 
+from ..kgj_mlb_snes.stat_mapper import MIN_IP
 from .models import (
     AL_ALL_STARS,
     BATTERS_PER_TEAM,
@@ -41,7 +42,10 @@ def _league(slot: int, batters: list[WRBatter], pitchers: list[WRPitcher]) -> WR
         lineup.append(dataclasses.replace(pool.pop(0), position="DH"))
     bench = pool[: BATTERS_PER_TEAM - len(lineup)]
     arms = [
-        sorted((p for p in pitchers if p.reliever == reliever), key=lambda p: (p.era, -_score(p)))
+        sorted(
+            (p for p in pitchers if p.reliever == reliever),
+            key=lambda p: (p.innings < MIN_IP, p.era, -_score(p)),
+        )
         for reliever in (False, True)
     ]
     starters = arms[0][:STARTERS_PER_TEAM]
@@ -58,8 +62,8 @@ def _league(slot: int, batters: list[WRBatter], pitchers: list[WRPitcher]) -> WR
 
 def build(teams: Mapping[int, WRTeamRecord]) -> tuple[WRTeamRecord | None, WRTeamRecord | None]:
     """(NL, AL): the best patched player at each position, the best bats on the
-    bench, the lowest ERAs in the rotation and the bullpen; None for a league
-    no club was mapped in."""
+    bench, the lowest ERAs (over `MIN_IP` innings first) in the rotation and
+    the bullpen; None for a league no club was mapped in."""
     batters: dict[bool, list[WRBatter]] = {False: [], True: []}
     pitchers: dict[bool, list[WRPitcher]] = {False: [], True: []}
     for slot, team in teams.items():

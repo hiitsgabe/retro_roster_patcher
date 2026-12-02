@@ -32,6 +32,7 @@ from ...sports.espn import EspnClient, _baseball_splits
 from ...sports.models import League, LeagueData, Player, Team, TeamRoster
 from ..kgj_mlb_snes.identity import CITY, clean
 from ..kgj_mlb_snes.patcher import _lineup_positions, _stats
+from . import allstars
 from .models import (
     ANALYZED_SLOTS,
     BATTERS_PER_TEAM,
@@ -281,10 +282,12 @@ class KGJWRPatcher(Patcher):
         )
         if not writer.load():
             raise RomError(f"Not a valid Ken Griffey Jr.'s Winning Run ROM: {rom_path}")
-        targets = sorted(slot for slot in rosters.teams if slot in _PATCHABLE)
+        clubs = {slot: team for slot, team in rosters.teams.items() if slot in _PATCHABLE}
+        stars = {team.index: team for team in allstars.build(clubs) if team is not None}
+        targets = sorted(clubs | stars)
         teams_patched = players_patched = 0
         for index, slot in enumerate(targets):
-            team = rosters.teams[slot]
+            team = (clubs | stars)[slot]
             if on_progress is not None:
                 on_progress(index / len(targets), f"Writing {team.name}...")
             written = writer.write_team(slot, team)
