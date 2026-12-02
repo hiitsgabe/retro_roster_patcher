@@ -45,11 +45,17 @@ def _nibbles(*values: int) -> bytes:
 
 
 def _pack_batter_ratings(r: WRBatterRatings) -> bytes:
-    return _nibbles(r.hit_l, r.hit_r, r.power, r.speed, r.arm, r.fielding)
+    return _nibbles(r.hit_l, r.hit_r, r.power, r.speed, r.fielding, r.arm)
 
 
 def _pack_pitcher_ratings(r: WRPitcherRatings) -> bytes:
-    return _nibbles(r.stamina, r.control, r.velocity, r.special, r.fielding, r.throw)
+    return _nibbles(r.velocity, r.control, r.stamina, r.hitting, r.fielding, r.throw)
+
+
+def _hundredths(value: int) -> bytes:
+    """A card figure such as 4.29 as the record keeps it: 29 then 4."""
+    whole, frac = divmod(max(0, min(9999, value)), 100)
+    return bytes((frac, whole))
 
 
 class WRRomWriter:
@@ -89,15 +95,17 @@ class WRRomWriter:
     def write_pitcher(self, team: int, slot: int, p: WRPitcher) -> None:
         hand = (THROWS_LEFT | PITCHER_BATS_LEFT) if p.throws == "L" else 0
         reliever = RELIEVER if slot >= STARTERS_PER_TEAM else 0
-        era = divmod(max(0, min(9999, p.era)), 100)
-        t0, t1, t4, t5, t6 = (_u8(v) for v in p.ratios)
         record = (
             encode_name(p.name)
             + bytes((hand | min(15, p.losses), reliever | min(127, p.wins), _u8(p.saves)))
             + bytes([_u8(p.games)])
             + b"".join(_u16(v) for v in (p.innings, p.hits, p.runs, p.walks, p.strikeouts))
             + _pack_pitcher_ratings(p.ratings)
-            + bytes((_u8(p.look), t0, t1, era[0], era[1], t4, t5, t6, 0))
+            + bytes((_u8(p.look), _u8(p.special)))
+            + _hundredths(p.era)
+            + _hundredths(p.br9)
+            + _hundredths(p.so9)
+            + b"\0"
         )
         self._put(self.reader.pitcher_offset(team, slot), record, 32)
 

@@ -22,7 +22,7 @@ JUDGE = WRBatter(
 )  # fmt: skip
 SKUBAL = WRPitcher(
     name="TARIK SKUBAL", throws="L", wins=18, losses=4, saves=0, games=31, innings=192,
-    hits=140, runs=50, walks=35, strikeouts=228, era=226, ratios=(6, 50, 10, 20, 8),
+    hits=140, runs=50, walks=35, strikeouts=228, era=226, br9=820, so9=1069, special=6,
     ratings=WRPitcherRatings(14, 13, 15, 9, 8, 11), look=0x20,
 )  # fmt: skip
 

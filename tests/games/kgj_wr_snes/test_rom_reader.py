@@ -1,5 +1,6 @@
 """`WRRomReader` against the synthetic cartridge and, when present, the retail dump."""
 
+import dataclasses
 import os
 from pathlib import Path
 
@@ -74,4 +75,17 @@ def test_retail_griffey_is_a_seattle_batter():
     ace = r.read_pitcher(16, 0)
     assert ace.name == "BOLT LIGHTNING"
     assert ace.throws == "L" and not ace.reliever
-    assert (ace.wins, ace.losses, ace.era) == (9, 11, 263)
+    assert (ace.wins, ace.losses, ace.era) == (9, 11, 295)
+    assert (ace.br9, ace.so9, ace.special) == (1063, 1067, 6)
+
+
+def test_retail_griffey_ratings_match_the_card():
+    if not os.environ.get("RETRO_ROSTER_TEST_ROMS"):
+        pytest.skip("set RETRO_ROSTER_TEST_ROMS to the directory holding the Winning Run dump")
+    rom = Path(os.environ["RETRO_ROSTER_TEST_ROMS"]) / "Ken Griffey Jr.'s Winning Run (USA).sfc"
+    r = _reader(rom)
+    seattle = [r.read_batter(16, s) for s in range(15)]
+    griffey = next(b for b in seattle if b.name == "KEN GRIFFEY JR")
+    assert dataclasses.astuple(griffey.ratings) == (15, 15, 15, 12, 14, 14)
+    ace = r.read_pitcher(16, 0)
+    assert dataclasses.astuple(ace.ratings) == (15, 12, 15, 0, 6, 7)

@@ -107,7 +107,12 @@ class WRRomReader:
             walks=r[26],
             steals=r[27],
             ratings=WRBatterRatings(
-                r[28] >> 4, r[28] & 0xF, r[29] >> 4, r[29] & 0xF, r[30] >> 4, r[30] & 0xF
+                hit_l=r[28] >> 4,
+                hit_r=r[28] & 0xF,
+                power=r[29] >> 4,
+                speed=r[29] & 0xF,
+                fielding=r[30] >> 4,
+                arm=r[30] & 0xF,
             ),
             look=r[31],
             avg=_u16(r, 32),
@@ -132,11 +137,18 @@ class WRRomReader:
             walks=_u16(r, 25),
             strikeouts=_u16(r, 27),
             ratings=WRPitcherRatings(
-                r[29] >> 4, r[29] & 0xF, r[30] >> 4, r[30] & 0xF, r[31] >> 4, r[31] & 0xF
+                velocity=r[29] >> 4,
+                control=r[29] & 0xF,
+                stamina=r[30] >> 4,
+                hitting=r[30] & 0xF,
+                fielding=r[31] >> 4,
+                throw=r[31] & 0xF,
             ),
             look=r[32],
-            era=r[35] * 100 + r[36],
-            ratios=(r[33], r[34], r[37], r[38], r[39]),
+            special=r[33],
+            era=r[35] * 100 + r[34],
+            br9=r[37] * 100 + r[36],
+            so9=r[39] * 100 + r[38],
         )
 
 

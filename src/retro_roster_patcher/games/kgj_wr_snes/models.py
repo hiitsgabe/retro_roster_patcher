@@ -66,6 +66,17 @@ BATS_CODES = {"R": 0, "L": 4, "S": 8}
 THROWS_LEFT = 0x40
 PITCHER_BATS_LEFT = 0x80
 RELIEVER = 0x80
+#: The pitcher card's "Special" pitch by the code the record stores. Codes
+#: 0-3 show no name; 11 and up read past the table.
+SPECIAL_PITCHES = {
+    4: "Slider",
+    5: "Super Curve",
+    6: "Super Fast",
+    7: "Change Up",
+    8: "Ultra Curve",
+    9: "Knuckle Ball",
+    10: "Screw Ball",
+}
 
 
 def is_al(slot: int) -> bool:
@@ -74,6 +85,10 @@ def is_al(slot: int) -> bool:
 
 @dataclass
 class WRBatterRatings:
+    """The six nibbles of r1..r3, as the player card's bars read them: Hit Vs
+    L, Hit Vs R, Power, Speed, then Fielding in r3's high nibble and Arm in its
+    low one (probe records on the retail cartridge, 2026-12-02)."""
+
     hit_l: int
     hit_r: int
     power: int
@@ -84,10 +99,14 @@ class WRBatterRatings:
 
 @dataclass
 class WRPitcherRatings:
+    """The six nibbles of r1..r3 as the pitcher card's bars read them: r1 is
+    Velocity then Control, r2 Stamina then a nibble no bar shows (presumably
+    how the pitcher bats, `hitting`), r3 Fielding then Throw."""
+
     stamina: int
     control: int
     velocity: int
-    special: int
+    hitting: int
     fielding: int
     throw: int
 
@@ -128,8 +147,13 @@ class WRPitcher:
     runs: int
     walks: int
     strikeouts: int
+    #: The card's ERA, BR/9 and SO/9 in hundredths; each is stored as a
+    #: hundredths byte followed by an integer byte, not computed.
     era: int
-    ratios: tuple[int, int, int, int, int]
+    br9: int
+    so9: int
+    #: The pitch the card names "Special", a `SPECIAL_PITCHES` code.
+    special: int
     ratings: WRPitcherRatings
     look: int = 0
     player_id: int = 0
