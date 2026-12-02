@@ -50,6 +50,19 @@ def test_write_batter_round_trips_through_the_reader(tmp_path):
     assert dataclasses.replace(back, player_id=0, photo_url="") == JUDGE
 
 
+def test_a_left_handed_batter_round_trips_and_packs_the_hand_above_the_position(tmp_path):
+    w = _writer(tmp_path)
+    lefty = dataclasses.replace(JUDGE, name="JOSH NAYLOR", bats="L", position="1B")
+    switch = dataclasses.replace(JUDGE, name="CAL RALEIGH", bats="S", position="C")
+    w.write_batter(16, 4, lefty)
+    w.write_batter(16, 2, switch)
+    r = _read_back(w)
+    assert (r.read_batter(16, 4).bats, r.read_batter(16, 4).position) == ("L", "1B")
+    assert (r.read_batter(16, 2).bats, r.read_batter(16, 2).position) == ("S", "C")
+    assert r.data[r.batter_offset(16, 4) + 15] == 0x42
+    assert r.data[r.batter_offset(16, 2) + 15] == 0x85
+
+
 def test_write_pitcher_sets_the_reliever_bit_from_the_slot(tmp_path):
     w = _writer(tmp_path)
     w.write_pitcher(25, 7, SKUBAL)

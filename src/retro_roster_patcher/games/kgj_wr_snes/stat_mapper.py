@@ -134,6 +134,12 @@ class WRLeague(KGJLeague):
     """`KGJLeague` with each group's own shrink (`SHRINK`); a glove group is
     `glove:<position>`."""
 
+    @classmethod
+    def of(cls, samples: Iterable[tuple[str, tuple[float, float] | None]]) -> WRLeague:
+        league = super().of(samples)
+        assert isinstance(league, WRLeague)
+        return league
+
     def rate(self, group: str, sample: tuple[float, float]) -> float:
         total, n = sample
         k = SHRINK[group.split(":")[0]]

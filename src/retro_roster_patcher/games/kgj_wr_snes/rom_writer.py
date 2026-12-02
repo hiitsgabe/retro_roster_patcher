@@ -80,7 +80,7 @@ class WRRomWriter:
     def write_batter(self, team: int, slot: int, b: WRBatter) -> None:
         record = (
             encode_name(b.name)
-            + bytes((BATS_CODES[b.bats] | POSITION_CODES[b.position], _u8(b.games)))
+            + bytes((BATS_CODES[b.bats] << 4 | POSITION_CODES[b.position], _u8(b.games)))
             + _u16(b.at_bats)
             + bytes([_u8(b.runs)])
             + _u16(b.hits)

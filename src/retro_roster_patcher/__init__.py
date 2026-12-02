@@ -38,6 +38,7 @@ from .games import iss2000_n64 as _iss2000_n64  # noqa: E402,F401
 from .games import iss_deluxe_snes as _iss_deluxe_snes  # noqa: E402,F401
 from .games import iss_snes as _iss_snes  # noqa: E402,F401
 from .games import kgj_mlb_snes as _kgj_mlb_snes  # noqa: E402,F401
+from .games import kgj_wr_snes as _kgj_wr_snes  # noqa: E402,F401
 from .games import mvp_psp as _mvp_psp  # noqa: E402,F401
 from .games import nbalive95_genesis as _nbalive95_genesis  # noqa: E402,F401
 from .games import nhl05_ps2 as _nhl05_ps2  # noqa: E402,F401
