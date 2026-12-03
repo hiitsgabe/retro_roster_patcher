@@ -48,6 +48,25 @@ PACKED_ASSET_AT = 0x30100
 RAW_ASSET = bytes(range(64))
 PACKED_ASSET = b"PACKED TILES"
 LOADER_AT = 0x2DA16
+LOGO_TEAMS_AT = 0x7C0
+LOGO_BLOCKS_AT = 0xCE7F1
+LOGO_RECORDS_AT = 0x90000
+LOGO_RECORD_ROOM = 0x100
+LOGO_PALETTES_AT = 0x18B0
+LOGO_PALETTE_COUNT = 8
+LOGO_FRAMES = 8
+LOGO_TEAMS = 30
+WORDMARK_TABLE_AT = 0x47E51
+WORDMARK_RECORDS_AT = 0xA0000
+WORDMARK_RECORD_ROOM = 0x100
+WORDMARK_PALETTES_AT = 0x2520C
+WORDMARK_PALETTE_COUNT = 29
+TITLE_TILES_ENTRY = 115
+TITLE_TILES_AT = 0x300000
+TITLE_TILES = 869
+TITLE_PALETTE_ENTRY = 217
+TITLE_PALETTE_AT = 0x56A5
+PALETTE_LIST_AT = 0xECC
 LOADER_SIGNATURE = bytes.fromhex("c2300a0a0aaabf0000c029ff00f028")
 
 
@@ -67,6 +86,31 @@ def _stream(payload: bytes) -> bytes:
         chunk = payload[i : i + 15]
         body += bytes([len(chunk)]) + chunk
     return header + body + b"\0"
+
+
+def logo_colour(team: int) -> int:
+    """The palette index a synthetic logo is painted in: 8 to 14 by team."""
+    return 8 + team % 7
+
+
+def logo_palette(k: int) -> bytes:
+    """Palette `k`: seven greys, then seven colours spread over the hue circle."""
+    words = [0, 0x0421, 0x0C63, 0x18C6, 0x294A, 0x4631, 0x6318, 0x7FFF]
+    words += [0x001F, 0x03E0, 0x7C00, 0x03FF, 0x7C1F, 0x7FE0, 0x4210, 0x7BDE][:8]
+    return b"".join(w.to_bytes(2, "little") for w in words)
+
+
+def logo_record(team: int, frame: int) -> bytes:
+    """A two-row sprite object: one 16x16 part in colour `logo_colour(team)`,
+    one 8x8 part below it in colour 1, narrower on the edge-on frame."""
+    colour = logo_colour(team)
+    big = 0 if frame == 4 else 1
+    header = bytes((big, 1, big * 2, 0, 0, big * 2 + 1, 0x10, big * 2))
+    parts = (b"\x70\x60" if big else b"") + b"\x74\x70"
+    solid = bytes((0xFF if colour & 1 else 0, 0xFF if colour & 2 else 0)) * 8
+    solid += bytes((0xFF if colour & 4 else 0, 0xFF if colour & 8 else 0)) * 8
+    grey = (b"\xff\x00" * 8) + (b"\x00\x00" * 8)
+    return header + parts + solid * (big * 2) + grey + solid * (big * 2)
 
 
 def batter_name(team: int, slot: int) -> str:
@@ -183,10 +227,42 @@ def build(headered: bool = False, grown: bool = False) -> bytearray:
     )
     directory += _entry(0, RAW_ASSET_AT, 0, 0) * (DIRECTORY_COUNT - 2)
     rom[: len(directory)] = directory
+    rom[TITLE_TILES_ENTRY * 8 : TITLE_TILES_ENTRY * 8 + 8] = _entry(
+        0, TITLE_TILES_AT, 0x200, TITLE_TILES * 64
+    )
+    for n in range(TITLE_TILES):
+        rom[TITLE_TILES_AT + n * 64 : TITLE_TILES_AT + n * 64 + 16] = bytes((n & 0xFF,)) * 16
+    at = PALETTE_LIST_AT + TITLE_PALETTE_ENTRY * 6
+    rom[at : at + 6] = (0xC00000 + TITLE_PALETTE_AT).to_bytes(3, "little") + b"\x00\x02\x00"
+    rom[TITLE_PALETTE_AT : TITLE_PALETTE_AT + 512] = b"".join(
+        (i * 0x0421 & 0x7FFF).to_bytes(2, "little") for i in range(256)
+    )
     rom[RAW_ASSET_AT : RAW_ASSET_AT + len(RAW_ASSET)] = RAW_ASSET
     stream = _stream(PACKED_ASSET)
     rom[PACKED_ASSET_AT : PACKED_ASSET_AT + len(stream)] = stream
     rom[LOADER_AT : LOADER_AT + len(LOADER_SIGNATURE)] = LOADER_SIGNATURE
+    for team in range(LOGO_TEAMS):
+        block = LOGO_BLOCKS_AT + team * LOGO_FRAMES * 3
+        rom[LOGO_TEAMS_AT + team * 4 : LOGO_TEAMS_AT + team * 4 + 4] = (0xC00000 + block).to_bytes(
+            3, "little"
+        ) + b"\0"
+        for frame in range(LOGO_FRAMES):
+            at = LOGO_RECORDS_AT + (team * LOGO_FRAMES + frame) * LOGO_RECORD_ROOM
+            rom[block + frame * 3 : block + frame * 3 + 3] = (0xC00000 + at).to_bytes(3, "little")
+            record = logo_record(team, frame)
+            rom[at : at + len(record)] = record
+    for k in range(LOGO_PALETTE_COUNT):
+        rom[LOGO_PALETTES_AT + k * 32 : LOGO_PALETTES_AT + k * 32 + 32] = logo_palette(k)
+    for team in range(TEAM_COUNT):
+        at = WORDMARK_RECORDS_AT + team * WORDMARK_RECORD_ROOM
+        rom[WORDMARK_TABLE_AT + team * 3 : WORDMARK_TABLE_AT + team * 3 + 3] = (
+            0xC00000 + at
+        ).to_bytes(3, "little")
+        record = logo_record(team, 0)
+        rom[at : at + len(record)] = record
+    for k in range(WORDMARK_PALETTE_COUNT):
+        at = WORDMARK_PALETTES_AT + k * 32
+        rom[at : at + 32] = logo_palette(k)
     assert len(rom) == ROM_SIZE
     if grown:
         rom += bytes(rom)
