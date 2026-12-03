@@ -38,7 +38,7 @@ from ...sports.espn import EspnClient, _baseball_splits
 from ...sports.models import League, LeagueData, Player, Team, TeamRoster
 from ..kgj_mlb_snes.identity import CITY, clean
 from ..kgj_mlb_snes.patcher import _lineup_positions, _stats
-from . import allstars, identity, logos, looks, wordmarks
+from . import allstars, identity, logos, looks, screens, wordmarks
 from .models import (
     ANALYZED_SLOTS,
     BATTERS_PER_TEAM,
@@ -84,6 +84,8 @@ class KGJWRPatcher(Patcher):
 
     supports_looks: bool = True
     supports_logos: bool = True
+    #: Screen art `patch(images={name: png})` replaces; `export_images` writes it out.
+    image_slots: tuple[str, ...] = screens.IMAGE_SLOT_NAMES
 
     def __init__(
         self,
@@ -308,6 +310,7 @@ class KGJWRPatcher(Patcher):
         for note in identity.draw(writer.data, clubs):
             self.status(note)
         pictures = self._logos(rosters) if options.get("logos", True) else {}
+        screen_art = screens.load_images(options.get("images"), self.status)
         start = header_size(len(writer.data))
         body = bytearray(writer.data[start:])
         snes.grow_exhirom(body)
@@ -316,6 +319,8 @@ class KGJWRPatcher(Patcher):
         if pictures:
             self.status("Drawing logos...")
             logos.write_logos(body, pictures)
+        for note in screens.write(body, screen_art):
+            self.status(note)
         writer.data[start:] = body
         if on_progress is not None:
             on_progress(1.0, "Saving patched ROM...")
@@ -328,6 +333,12 @@ class KGJWRPatcher(Patcher):
             teams_patched=teams_patched,
             players_patched=players_patched,
         )
+
+    def export_images(self, rom_path: Path, out_dir: Path) -> list[Path]:
+        """Write each slot's current art as `<out_dir>/<slot>.png`, to edit and feed back."""
+        if not Path(rom_path).exists():
+            raise RomError(f"ROM not found: {rom_path}")
+        return screens.export(Path(rom_path), Path(out_dir))
 
     def _logos(self, rosters: MappedRosters) -> dict[int, Image.Image]:
         """Each mapped coin slot's logo: `assets_dir/logos/<team_id>.png`, else

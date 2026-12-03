@@ -281,3 +281,28 @@ def test_patch_without_logos_keeps_the_cartridges_coins_but_draws_the_wordmarks(
     )
     assert wordmarks.record_at(data, SEA) >= 0x400000
     assert wordmarks.record_at(data, 0) == fixture.WORDMARK_RECORDS_AT
+
+
+def test_patch_draws_the_title_picture_and_exports_it(patcher, rom, tmp_path):
+    from PIL import Image
+
+    from retro_roster_patcher.games.kgj_wr_snes import screens
+
+    picture = tmp_path / "title.png"
+    Image.new("RGB", (256, 224), (200, 30, 30)).save(picture)
+    out = tmp_path / "out.sfc"
+    patcher.patch(
+        rom_path=rom,
+        output_path=out,
+        rosters=patcher.map_rosters(patcher.fetch(season=2026)),
+        looks=False,
+        logos=False,
+        images={"title": picture},
+    )
+    data = out.read_bytes()
+    assert screens.render(data, screens.SLOTS[0]).getpixel((40, 40)) == pytest.approx(
+        (200, 30, 30), abs=8
+    )
+    assert patcher.image_slots == ("title",)
+    exported = patcher.export_images(out, tmp_path / "shots")
+    assert [p.name for p in exported] == ["title.png"]

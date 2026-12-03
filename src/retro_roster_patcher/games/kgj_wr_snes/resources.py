@@ -179,7 +179,17 @@ def store_raw(rom: bytearray, entry: Entry, payload: bytes, at: int) -> int:
     """Write `payload` at file offset `at` (inside `snes.exhirom_free`) and point
     `entry` at it as a raw asset; returns the offset after it."""
     end = at + len(payload)
-    if not any(start <= at and end <= stop for start, stop in snes.exhirom_free(len(rom))):
+    free = any(start <= at and end <= stop for start, stop in snes.exhirom_free(len(rom)))
+    # A block over 32 KiB spans a whole bank of the second chunk: its upper
+    # half mirrors into $00-$3F:8000+, which this game never reads.
+    whole_bank = (
+        len(payload) > 0x8000
+        and len(rom) == 0x800000
+        and 0x400000 <= at
+        and end <= len(rom)
+        and at >> 16 == (end - 1) >> 16
+    )
+    if not (free or whole_bank):
         raise ValueError(f"{at:#x}..{end:#x} is not inside the image's free space")
     if len(payload) > 0xFFFF:
         raise ValueError(f"Entry {entry.index}: {len(payload)} bytes is more than one DMA moves")
