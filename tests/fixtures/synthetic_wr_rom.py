@@ -38,6 +38,36 @@ BATS_CODES = {"R": 0x00, "L": 0x40, "S": 0x80}
 #: The eight look-byte values the retail cartridge uses.
 LOOKS = (0x00, 0x02, 0x10, 0x12, 0x14, 0x20, 0x22, 0x30)
 
+#: The asset directory at the head of the image: 118 entries of `kind,
+#: address(3), dest(2), size(2)`. Entry 0 is a raw asset, entry 1 a packed one
+#: (a stream of one literal run), the rest unused. The loader's first bytes
+#: sit at LOADER_AT so `resources.known` accepts the image.
+DIRECTORY_COUNT = 118
+RAW_ASSET_AT = 0x30000
+PACKED_ASSET_AT = 0x30100
+RAW_ASSET = bytes(range(64))
+PACKED_ASSET = b"PACKED TILES"
+LOADER_AT = 0x2DA16
+LOADER_SIGNATURE = bytes.fromhex("c2300a0a0aaabf0000c029ff00f028")
+
+
+def _entry(kind: int, at: int, dest: int, size: int) -> bytes:
+    return (
+        bytes([kind])
+        + (0xC00000 + at).to_bytes(3, "little")
+        + dest.to_bytes(2, "little")
+        + size.to_bytes(2, "little")
+    )
+
+
+def _stream(payload: bytes) -> bytes:
+    header = bytes(0x27)
+    body = b""
+    for i in range(0, len(payload), 15):
+        chunk = payload[i : i + 15]
+        body += bytes([len(chunk)]) + chunk
+    return header + body + b"\0"
+
 
 def batter_name(team: int, slot: int) -> str:
     return f"T{team:02d}B{slot:02d}"
@@ -148,6 +178,15 @@ def build(headered: bool = False, grown: bool = False) -> bytearray:
         at += len(name) + 1
     header = TITLE + bytes((HIROM_MAP, 0x02, 0x0C, 0x03, 0x01, 0x33, 0x00)) + b"\xff\xff\x00\x00"
     rom[HEADER_AT : HEADER_AT + 32] = header
+    directory = _entry(0, RAW_ASSET_AT, 0x1000, len(RAW_ASSET)) + _entry(
+        1, PACKED_ASSET_AT, 0x2000, 0
+    )
+    directory += _entry(0, RAW_ASSET_AT, 0, 0) * (DIRECTORY_COUNT - 2)
+    rom[: len(directory)] = directory
+    rom[RAW_ASSET_AT : RAW_ASSET_AT + len(RAW_ASSET)] = RAW_ASSET
+    stream = _stream(PACKED_ASSET)
+    rom[PACKED_ASSET_AT : PACKED_ASSET_AT + len(stream)] = stream
+    rom[LOADER_AT : LOADER_AT + len(LOADER_SIGNATURE)] = LOADER_SIGNATURE
     assert len(rom) == ROM_SIZE
     if grown:
         rom += bytes(rom)
