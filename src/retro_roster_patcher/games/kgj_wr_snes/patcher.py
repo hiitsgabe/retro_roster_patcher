@@ -32,7 +32,7 @@ from ...sports.espn import EspnClient, _baseball_splits
 from ...sports.models import League, LeagueData, Player, Team, TeamRoster
 from ..kgj_mlb_snes.identity import CITY, clean
 from ..kgj_mlb_snes.patcher import _lineup_positions, _stats
-from . import allstars
+from . import allstars, identity
 from .models import (
     ANALYZED_SLOTS,
     BATTERS_PER_TEAM,
@@ -293,6 +293,8 @@ class KGJWRPatcher(Patcher):
             written = writer.write_team(slot, team)
             teams_patched += written > 0
             players_patched += written
+        for note in identity.draw(writer.data, clubs):
+            self.status(note)
         if on_progress is not None:
             on_progress(1.0, "Saving patched ROM...")
         writer.update_checksum()
