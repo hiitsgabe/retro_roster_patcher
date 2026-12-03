@@ -20,9 +20,10 @@ from .models import ABBREVIATIONS_AT, TEAM_COUNT, WRTeamRecord
 from .rom_reader import header_size
 
 #: (start, end) of each nickname list in the headerless image: padded, packed,
-#: right-aligned. The third holds thirty entries and three empty ones before
-#: the month names; a full set of nine-wide names takes one of the empties.
-REGIONS = ((0x34683, 0x347DC), (0x347DC, 0x348F6), (0x348F8, 0x34A25))
+#: right-aligned (the game reads it from 0x348F6, LDA $C348F6,X). The third
+#: holds thirty entries and three empty ones before the month names; a full set
+#: of nine-wide names takes one of the empties.
+REGIONS = ((0x34683, 0x347DC), (0x347DC, 0x348F6), (0x348F6, 0x34A25))
 ENTRIES = (TEAM_COUNT, TEAM_COUNT, 30)
 WIDTH = 9
 #: The longest entry the cartridge itself keeps in a list (DIAMONDBACKS).

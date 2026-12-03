@@ -42,6 +42,9 @@ class Slot:
     tiles_entry: int
     first_tile: int
     palette_at: int
+    #: Where the game draws over the picture, for templates: nothing, the
+    #: sprites over the title are not cells of it.
+    guides: tuple[iss.Guide, ...] = ()
 
 
 TITLE_PALETTE_AT = 0x56A5

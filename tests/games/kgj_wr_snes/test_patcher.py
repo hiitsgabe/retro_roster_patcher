@@ -306,3 +306,21 @@ def test_patch_draws_the_title_picture_and_exports_it(patcher, rom, tmp_path):
     assert patcher.image_slots == ("title",)
     exported = patcher.export_images(out, tmp_path / "shots")
     assert [p.name for p in exported] == ["title.png"]
+
+
+def test_patch_without_pillow_still_writes_the_rosters(patcher, rom, tmp_path, monkeypatch):
+    import sys
+
+    monkeypatch.setitem(sys.modules, "PIL", None)
+    notes = []
+    patcher.on_status = notes.append
+    out = tmp_path / "out.sfc"
+    result = patcher.patch(
+        rom_path=rom,
+        output_path=out,
+        rosters=patcher.map_rosters(patcher.fetch(season=2026)),
+        looks=False,
+        logos=False,
+    )
+    assert result.players_patched == 175
+    assert any("wordmarks skipped" in n for n in notes)

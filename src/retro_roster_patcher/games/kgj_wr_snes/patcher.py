@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import importlib.util
 import io
 import itertools
 from pathlib import Path
@@ -314,8 +315,11 @@ class KGJWRPatcher(Patcher):
         start = header_size(len(writer.data))
         body = bytearray(writer.data[start:])
         snes.grow_exhirom(body)
-        self.status("Drawing wordmarks...")
-        wordmarks.write_wordmarks(body, clubs)
+        if importlib.util.find_spec("PIL") is None:
+            self.status("Pillow is not installed; wordmarks skipped")
+        else:
+            self.status("Drawing wordmarks...")
+            wordmarks.write_wordmarks(body, clubs)
         if pictures:
             self.status("Drawing logos...")
             logos.write_logos(body, pictures)

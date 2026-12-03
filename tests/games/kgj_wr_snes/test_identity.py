@@ -1,5 +1,7 @@
 """`identity`: today's nicknames and abbreviations in the cartridge's string lists."""
 
+import pytest
+
 from retro_roster_patcher.core.models import MappedRosters
 from retro_roster_patcher.games.kgj_wr_snes import identity
 from retro_roster_patcher.games.kgj_wr_snes.models import WRTeamRecord
@@ -72,3 +74,17 @@ def test_patch_draws_the_names_with_a_copier_header(tmp_path):
     )
     names = identity.read_names(bytearray(out.read_bytes()[512:]))
     assert names[16] == (("MARINERS ", "MARINERS", " MARINERS"), "SEA")
+
+
+def test_the_right_aligned_list_starts_where_the_cartridge_reads_it():
+    import os
+    from pathlib import Path
+
+    if not os.environ.get("RETRO_ROSTER_TEST_ROMS"):
+        pytest.skip("set RETRO_ROSTER_TEST_ROMS to the directory holding the Winning Run dump")
+    rom = Path(os.environ["RETRO_ROSTER_TEST_ROMS"]) / "Ken Griffey Jr.'s Winning Run (USA).sfc"
+    if not rom.is_file():
+        pytest.skip("no Winning Run dump")
+    data = rom.read_bytes()
+    assert identity._entries(data, identity.REGIONS[2][0], 2) == [b"  ROCKIES", b"  DODGERS"]
+    assert identity.REGIONS[2][0] == fixture.NICKNAMES_AT[2]
