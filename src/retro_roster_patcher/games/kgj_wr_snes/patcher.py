@@ -8,12 +8,16 @@ teams themselves are rebuilt from the patched clubs.
 
 from __future__ import annotations
 
+import copy
+import hashlib
+import io
 import itertools
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ...core.concurrency import parallel_map
 from ...core.errors import ApiError, RomError
+from ...core.headshots import measure_faces
 from ...core.kits import _hex_colour
 from ...core.models import (
     MappedRosters,
@@ -27,12 +31,14 @@ from ...core.models import (
 )
 from ...core.patcher import Patcher
 from ...core.registry import register
+from ...core.skin import tone
+from ...formats import snes
 from ...sports import _http
 from ...sports.espn import EspnClient, _baseball_splits
 from ...sports.models import League, LeagueData, Player, Team, TeamRoster
 from ..kgj_mlb_snes.identity import CITY, clean
 from ..kgj_mlb_snes.patcher import _lineup_positions, _stats
-from . import allstars, identity
+from . import allstars, identity, logos, looks, wordmarks
 from .models import (
     ANALYZED_SLOTS,
     BATTERS_PER_TEAM,
@@ -44,9 +50,12 @@ from .models import (
     WRTeamRecord,
     is_al,
 )
-from .rom_reader import WRRomReader
+from .rom_reader import WRRomReader, header_size
 from .rom_writer import WRRomWriter
 from .stat_mapper import WRStatMapper, _stat
+
+if TYPE_CHECKING:
+    from PIL import Image
 
 #: The positions a lineup fields, one each: nine with the DH in the AL, eight
 #: without in the NL, where the pitcher bats.
@@ -74,6 +83,7 @@ class KGJWRPatcher(Patcher):
     Rays (30) and Diamondbacks (31). Slots 28 and 29 are the All-Star teams."""
 
     supports_looks: bool = True
+    supports_logos: bool = True
 
     def __init__(
         self,
@@ -262,6 +272,7 @@ class KGJWRPatcher(Patcher):
             record = WRTeamRecord(
                 index=slot, name=WR_TEAM_ORDER[slot], batters=hitters, pitchers=arms
             )
+            looks.dress(record, {})
             _stamp(record, roster.team)
             teams[slot] = record
         return MappedRosters(game_id=self.game_id, teams=teams)
@@ -277,11 +288,12 @@ class KGJWRPatcher(Patcher):
     ) -> PatchResult:
         rosters.require_game(self.game_id)
         self.status("Validating ROM...")
-        writer = WRRomWriter(
-            str(rom_path), str(output_path), looks=bool(options.get("looks", True))
-        )
+        dress = bool(options.get("looks", True))
+        writer = WRRomWriter(str(rom_path), str(output_path), looks=dress)
         if not writer.load():
             raise RomError(f"Not a valid Ken Griffey Jr.'s Winning Run ROM: {rom_path}")
+        if dress:
+            rosters = self._skin_tones(rosters)
         clubs = {slot: team for slot, team in rosters.teams.items() if slot in _PATCHABLE}
         stars = {team.index: team for team in allstars.build(clubs) if team is not None}
         targets = sorted(clubs | stars)
@@ -295,6 +307,16 @@ class KGJWRPatcher(Patcher):
             players_patched += written
         for note in identity.draw(writer.data, clubs):
             self.status(note)
+        pictures = self._logos(rosters) if options.get("logos", True) else {}
+        start = header_size(len(writer.data))
+        body = bytearray(writer.data[start:])
+        snes.grow_exhirom(body)
+        self.status("Drawing wordmarks...")
+        wordmarks.write_wordmarks(body, clubs)
+        if pictures:
+            self.status("Drawing logos...")
+            logos.write_logos(body, pictures)
+        writer.data[start:] = body
         if on_progress is not None:
             on_progress(1.0, "Saving patched ROM...")
         writer.update_checksum()
@@ -306,6 +328,80 @@ class KGJWRPatcher(Patcher):
             teams_patched=teams_patched,
             players_patched=players_patched,
         )
+
+    def _logos(self, rosters: MappedRosters) -> dict[int, Image.Image]:
+        """Each mapped coin slot's logo: `assets_dir/logos/<team_id>.png`, else
+        the provider's (downloaded once into `cache_dir/logos`). A slot with
+        neither, or one that will not load, keeps the cartridge's art; without
+        Pillow every slot does, with one status line."""
+        sources = {}
+        for slot, record in rosters.teams.items():
+            if slot >= logos.TEAMS:
+                continue
+            override = (
+                self.assets_dir / "logos" / f"{record.team_id}.png"
+                if self.assets_dir is not None
+                else None
+            )
+            if override is not None and not override.is_file():
+                override = None
+            if override is not None or record.logo_url:
+                sources[slot] = (record, override)
+        if not sources:
+            return {}
+        try:
+            from PIL import Image
+        except ImportError:
+            self.status("Pillow is not installed; team logos skipped")
+            return {}
+        pictures: dict[int, Image.Image] = {}
+        for slot, (record, override) in sources.items():
+            self.status(f"Fetching {record.name or record.code} logo...")
+            try:
+                png = override.read_bytes() if override else self._load_logo(record.logo_url)
+                picture = Image.open(io.BytesIO(png))
+                picture.load()
+            except Exception as exc:  # noqa: BLE001 - a bad download or an unreadable image
+                self.status(f"{record.name}: logo skipped: {exc}")
+                continue
+            pictures[slot] = picture
+        return pictures
+
+    def _load_logo(self, url: str) -> bytes:
+        """The logo bytes, from `cache_dir/logos` or downloaded once."""
+        cache = self.cache_dir / "logos" / f"{hashlib.sha1(url.encode()).hexdigest()}.png"
+        if cache.is_file():
+            return cache.read_bytes()
+        tx = self._transport or _http.default_transport
+        try:
+            content = tx(url, {}, 15.0)
+        except Exception as exc:
+            raise ApiError(f"GET {url} failed: {exc}") from exc
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_bytes(content)
+        return content
+
+    def _skin_tones(self, rosters: MappedRosters) -> MappedRosters:
+        """`rosters` with each player whose head shot shows a face dressed for
+        its complexion, as a copy; without faces the mapped looks stand."""
+        urls = {
+            record.player_id: record.photo_url
+            for team in rosters.teams.values()
+            for record in (*team.batters, *team.pitchers)
+            if record is not None and record.photo_url
+        }
+        faces = measure_faces(self.cache_dir, urls, self._transport, self.status)
+        tones = {
+            pid: tone(face.ita, looks.SKIN_CUTS)
+            for pid, face in faces.items()
+            if face.ita is not None
+        }
+        if not tones:
+            return rosters
+        dressed = copy.deepcopy(rosters)
+        for team in dressed.teams.values():
+            looks.dress(team, tones)
+        return dressed
 
 
 __all__ = ["KGJWRPatcher"]

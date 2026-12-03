@@ -233,3 +233,51 @@ def test_cli_patch_runs_end_to_end(patcher, rom, tmp_path):
     code = main(["--json", "patch", "--game", "kgj-wr-snes", *args, "--cache-dir", str(tmp_path)])
     assert code == 0
     assert _names(out, SEA)[0][0] == "BAT00 T1"
+
+
+def test_patch_draws_logos_from_assets_into_a_grown_image(patcher, rom, tmp_path):
+    from PIL import Image
+
+    from retro_roster_patcher.games.kgj_wr_snes import logos
+
+    assets = tmp_path / "assets" / "logos"
+    assets.mkdir(parents=True)
+    Image.new("RGBA", (64, 64), (200, 30, 30, 255)).save(assets / "1.png")
+    patcher.assets_dir = tmp_path / "assets"
+    out = tmp_path / "out.sfc"
+    patcher.patch(
+        rom_path=rom,
+        output_path=out,
+        rosters=patcher.map_rosters(patcher.fetch(season=2026)),
+        looks=False,
+    )
+    data = out.read_bytes()
+    assert len(data) == fixture.ROM_SIZE * 2
+    assert logos.record_at(data, SEA, 0) >= 0x400000
+    assert logos.render_logo(data, SEA, 0).getpixel((24, 24))[:3] == pytest.approx(
+        (200, 30, 30), abs=12
+    )
+    assert logos.record_at(data, 0, 0) >= 0x400000
+
+
+def test_patch_without_logos_keeps_the_cartridges_coins_but_draws_the_wordmarks(
+    patcher, rom, tmp_path
+):
+    from retro_roster_patcher.games.kgj_wr_snes import logos, wordmarks
+
+    out = tmp_path / "out.sfc"
+    patcher.patch(
+        rom_path=rom,
+        output_path=out,
+        rosters=patcher.map_rosters(patcher.fetch(season=2026)),
+        looks=False,
+        logos=False,
+    )
+    data = out.read_bytes()
+    assert len(data) == fixture.ROM_SIZE * 2
+    assert (
+        logos.record_at(data, SEA, 0)
+        == fixture.LOGO_RECORDS_AT + SEA * 8 * fixture.LOGO_RECORD_ROOM
+    )
+    assert wordmarks.record_at(data, SEA) >= 0x400000
+    assert wordmarks.record_at(data, 0) == fixture.WORDMARK_RECORDS_AT
