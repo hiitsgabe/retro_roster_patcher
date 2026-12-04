@@ -266,9 +266,9 @@ def build(headered: bool = False, grown: bool = False) -> bytearray:
     assert len(rom) == ROM_SIZE
     if grown:
         rom += bytes(rom)
-        for header in (0xFFC0, 0x40FFC0):
-            rom[header + 0x15] = EXHIROM_MAP
-            rom[header + 0x17] = 0x0D
+        for base in (0xFFC0, 0x40FFC0):
+            rom[base + 0x15] = EXHIROM_MAP
+            rom[base + 0x17] = 0x0D
     if headered:
         rom = bytearray(SMC_HEADER_SIZE) + rom
     return rom

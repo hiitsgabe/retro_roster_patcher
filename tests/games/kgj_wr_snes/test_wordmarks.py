@@ -6,6 +6,8 @@ from retro_roster_patcher.games.kgj_wr_snes import wordmarks
 from retro_roster_patcher.games.kgj_wr_snes.models import WRTeamRecord
 from tests.fixtures import synthetic_wr_rom as fixture
 
+pytest.importorskip("PIL")
+
 
 def _team(slot, city, nickname):
     return WRTeamRecord(slot, nickname, [], [], city=city, nickname=nickname)

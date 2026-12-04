@@ -1,11 +1,13 @@
 """`screens`: the title picture as an `--image` slot."""
 
 import pytest
-from PIL import Image
 
 from retro_roster_patcher.core.errors import CapabilityError
 from retro_roster_patcher.games.kgj_wr_snes import screens
 from tests.fixtures import synthetic_wr_rom as fixture
+
+PIL = pytest.importorskip("PIL")
+from PIL import Image  # noqa: E402
 
 
 def _picture():

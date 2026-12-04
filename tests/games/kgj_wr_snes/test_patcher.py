@@ -16,6 +16,14 @@ from retro_roster_patcher.sports.serde import league_data_to_dict
 from tests.fixtures import synthetic_kgj_rom as kgj1_fixture
 from tests.fixtures import synthetic_wr_rom as fixture
 
+try:
+    import PIL  # noqa: F401
+
+    _NO_PIL = False
+except ImportError:
+    _NO_PIL = True
+needs_pil = pytest.mark.skipif(_NO_PIL, reason="needs the images extra")
+
 SEA, HOU, MIL, TB, ARI = 16, 21, 6, 30, 31
 POSITIONS = ("C", "1B", "2B", "3B", "SS", "LF", "CF", "RF", "DH")
 
@@ -235,6 +243,7 @@ def test_cli_patch_runs_end_to_end(patcher, rom, tmp_path):
     assert _names(out, SEA)[0][0] == "BAT00 T1"
 
 
+@needs_pil
 def test_patch_draws_logos_from_assets_into_a_grown_image(patcher, rom, tmp_path):
     from PIL import Image
 
@@ -260,6 +269,7 @@ def test_patch_draws_logos_from_assets_into_a_grown_image(patcher, rom, tmp_path
     assert logos.record_at(data, 0, 0) >= 0x400000
 
 
+@needs_pil
 def test_patch_without_logos_keeps_the_cartridges_coins_but_draws_the_wordmarks(
     patcher, rom, tmp_path
 ):
@@ -283,6 +293,7 @@ def test_patch_without_logos_keeps_the_cartridges_coins_but_draws_the_wordmarks(
     assert wordmarks.record_at(data, 0) == fixture.WORDMARK_RECORDS_AT
 
 
+@needs_pil
 def test_patch_draws_the_title_picture_and_exports_it(patcher, rom, tmp_path):
     from PIL import Image
 

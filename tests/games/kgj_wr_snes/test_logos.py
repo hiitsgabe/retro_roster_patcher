@@ -1,10 +1,12 @@
 """`logos`: each club's logo as the eight spinning sprite objects the cartridge draws."""
 
 import pytest
-from PIL import Image
 
 from retro_roster_patcher.games.kgj_wr_snes import logos
 from tests.fixtures import synthetic_wr_rom as fixture
+
+PIL = pytest.importorskip("PIL")
+from PIL import Image  # noqa: E402
 
 
 def _picture(colour):
