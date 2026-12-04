@@ -66,3 +66,14 @@ def test_write_logos_twice_is_identical():
 def test_write_logos_needs_a_grown_image():
     with pytest.raises(ValueError):
         logos.write_logos(fixture.build(), {16: _picture((1, 2, 3))})
+
+
+def test_write_logos_draws_the_expansion_slots_coins():
+    rom = fixture.build(grown=True)
+    logos.write_logos(rom, {30: _picture((200, 30, 30)), 31: _picture((30, 30, 200))})
+    assert logos.render_logo(rom, 30, 0).getpixel((24, 24))[:3] == pytest.approx(
+        (200, 30, 30), abs=12
+    )
+    assert logos.render_logo(rom, 31, 0).getpixel((24, 24))[:3] == pytest.approx(
+        (30, 30, 200), abs=12
+    )

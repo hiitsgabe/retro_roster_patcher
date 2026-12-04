@@ -9,7 +9,7 @@ the game assigns by code, so the redraw gives all seven the same colours in
 8-15, from one quantisation of every picture given; colours 1-7 stay the
 cartridge's greys, which the cube's icons share. The eighth palette of the
 set (0x1990, a yellow ramp) is the menus' text and stays. Slots 30 and 31
-have no coin.
+are the expansion clubs a code on the VS screen switches to.
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ if TYPE_CHECKING:
     from PIL import Image
 
 TEAMS_AT = 0x7C0
-TEAMS = 30
+TEAMS = 32
 FRAMES = 8
 PALETTES_AT = 0x18B0
 PALETTES = 7
