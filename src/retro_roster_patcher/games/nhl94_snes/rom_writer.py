@@ -372,10 +372,10 @@ class NHL94SNESRomWriter:
     def write_rosters(
         self,
         rosters: dict[int, list[NHL94PlayerRecord]],
-        strings: Mapping[int, bytes] | None = None,
+        names: Mapping[int, bytes] | None = None,
     ) -> set[int]:
         """Write each slot's players and rebuild the team blocks around them;
-        returns the slots written. `strings` gives a slot's block its own four
+        returns the slots written. `names` gives a slot's block its own four
         strings: the new slots share one block until this rebuild parts them.
 
         A block that does not parse stays where it is, unwritten, and its bytes
@@ -392,9 +392,9 @@ class NHL94SNESRomWriter:
                 blocks[slot] = self._block(slot)
             except RomError:
                 continue
-            if strings and slot in strings:
+            if names and slot in names:
                 header, old, _, spans = blocks[slot]
-                blocks[slot] = (header, old, strings[slot], spans)
+                blocks[slot] = (header, old, names[slot], spans)
         pool = self._room([span for block in blocks.values() for span in block[3]])
         players = {slot: list(team) for slot, team in rosters.items() if slot in blocks}
         records = {slot: encode_records(team) for slot, team in players.items()}
