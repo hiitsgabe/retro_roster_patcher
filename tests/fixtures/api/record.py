@@ -76,6 +76,15 @@ SOURCES = {
         "https://liiga.fi/api/v2/players/stats/summed/2027/2027/runkosarja/false"
         "?team=&dataType=basicStatsGk&splitTeams=true"
     ),
+    # The SHL's site (Sportality), 2026-27 (season group qa98unlbd6), Brynäs
+    # (1ab8-1ab8bfj7N). The two stats tables are trimmed by hand to Brynäs.
+    "shl_ssgt.json": "https://www.shl.se/api/sports-v2/latest-ssgt/qQ9-bb0bzEWUk",
+    "shl_teams.json": "https://www.shl.se/api/sports-v2/all-teams/qa98unlbd6",
+    "shl_athletes.json": "https://www.shl.se/api/sports-v2/athletes/by-team-uuid/1ab8-1ab8bfj7N",
+    "shl_skaters.json": "https://www.shl.se/api/statistics-v2/stats-info/players_summary?ssgtUuid=qa98unlbd6&count=500",
+    "shl_goalies.json": (
+        "https://www.shl.se/api/statistics-v2/stats-info/goalkeepers_summary?ssgtUuid=qa98unlbd6&count=500"
+    ),
 }
 
 
