@@ -74,7 +74,9 @@ class HockeyTechClient(LeagueClient):
         url = self._url(feed="modulekit", view="seasons")
         label = f"{season}-{(season + 1) % 100:02d} Regular Season"
         for row in need(self.get(url), url, "SiteKit", "Seasons"):
-            if str(row.get("season_name", "")).startswith(label):
+            # The WHL writes "2026 - 27 Regular Season", the QMJHL "2026-27 | Regular Season".
+            name = " ".join(str(row.get("season_name", "")).replace(" - ", "-").split(" | "))
+            if name.startswith(label):
                 return str(row["season_id"])
         raise ApiError(f"The {self.league.upper()} has no {label} at {url}")
 

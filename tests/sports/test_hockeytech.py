@@ -122,3 +122,15 @@ def test_forwards_filed_as_f_are_split_so_a_third_play_centre(tmp_path, routed):
     assert all(
         p.position == {"L": "LW", "R": "RW"}[p.handedness] for p in forwards if p.position != "C"
     )
+
+
+@pytest.mark.parametrize("name", ["2026 - 27 Regular Season", "2026-27 | Regular Season"])
+def test_a_season_named_with_spaces_or_a_bar_is_found(tmp_path, name):
+    import json
+
+    def seasons(url, headers, timeout):
+        rows = [{"season_id": "7", "season_name": "2026-27 Playoffs"}]
+        rows.append({"season_id": "9", "season_name": name})
+        return json.dumps({"SiteKit": {"Seasons": rows}}).encode()
+
+    assert HockeyTechClient("whl", str(tmp_path), transport=seasons).season_id(2026) == "9"
