@@ -64,6 +64,18 @@ SOURCES = {
         "https://lscluster.hockeytech.com/feed/index.php?fmt=json&lang=en&feed=statviewfeed&view=players&season=94&team=440&position=goalies"
         "&statsType=standard&qualified=all&league_id=4&limit=500&key=50c2cd9b5e18e390&client_code=ahl"
     ),
+    # The Liiga, 2026-27 (its own label: 2027). The games list is trimmed by hand
+    # to each club's first home game, which carries its logo, city and rink.
+    "liiga_games.json": "https://liiga.fi/api/v2/games?tournament=runkosarja&season=2027",
+    "liiga_players.json": "https://liiga.fi/api/v2/players/info?tournament=runkosarja&fromSeason=2027&toSeason=2027",
+    "liiga_skaters.json": (
+        "https://liiga.fi/api/v2/players/stats/summed/2027/2027/runkosarja/false"
+        "?team=&dataType=basicStats&splitTeams=true"
+    ),
+    "liiga_goalies.json": (
+        "https://liiga.fi/api/v2/players/stats/summed/2027/2027/runkosarja/false"
+        "?team=&dataType=basicStatsGk&splitTeams=true"
+    ),
 }
 
 
