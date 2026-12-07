@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 
-from ...core.nhl_clubs import Rename, give_homes, rename_entries
+from ...core.nhl_clubs import Identity, Rename, give_homes, rename_entries
 from ...core.nhl_clubs import rename_tables as _rename_tables
 from ...formats.ea_strings import StringTableError, build_table, parse_table
 from ...formats.ea_tdb import (
@@ -71,10 +71,12 @@ ALL_STAR_STRINGS: Mapping[int, Mapping[int, str]] = {
 }
 
 
-def rename_tables(tdb: TDBFile, slots: Iterable[int]) -> list[Rename]:
+def rename_tables(
+    tdb: TDBFile, slots: Iterable[int], others: Mapping[int, Identity] | None = None
+) -> list[Rename]:
     """`core.nhl_clubs.rename_tables`, and Seattle and Vegas each at an arena of
     their own (`ALL_STAR_HOMES`)."""
-    renames = _rename_tables(tdb, slots)
+    renames = _rename_tables(tdb, slots, others)
     give_homes(tdb, renames, ALL_STAR_ARENA, ALL_STAR_ICE, ALL_STAR_HOMES, ALL_STAR_TEMPLATES)
     return renames
 

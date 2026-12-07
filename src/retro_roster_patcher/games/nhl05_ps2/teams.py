@@ -91,11 +91,13 @@ ALL_STAR_STRINGS: Mapping[int, Mapping[int, str]] = {
 }
 
 
-def rename_tables(tdb: TDBFile, slots: Iterable[int]) -> list[Rename]:
+def rename_tables(
+    tdb: TDBFile, slots: Iterable[int], others: Mapping[int, Identity] | None = None
+) -> list[Rename]:
     """`core.nhl_clubs.rename_tables`, and Seattle and Vegas each at an arena of
     their own (`ALL_STAR_HOMES`, AREN pointing each side at it), so each plays
     on its own centre ice."""
-    renames = _rename_tables(tdb, slots)
+    renames = _rename_tables(tdb, slots, others)
     give_homes(tdb, renames, ALL_STAR_ARENA, ALL_STAR_ICE, ALL_STAR_HOMES)
     return renames
 

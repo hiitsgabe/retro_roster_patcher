@@ -291,3 +291,51 @@ def test_the_game_finds_utahs_abbreviation_under_steas_spelling():
     assert tables["frontEnglish.bin"][ea_hash("TEAM_ABBR_PHO")] == "UTA"
     assert tables["frontEnglish.bin"][ea_hash("TEAM_ABBR_ATL")] == "WPG"
     assert ea_hash("TEAM_ABBR_PHX") not in tables["gameEnglish.bin"]
+
+
+def providence():
+    return teams.Rename(
+        2,
+        teams.Identity("Boston Bruins", "Boston", "Bruins", "BOS", "", ""),
+        teams.Identity(
+            "Providence Bruins", "Providence", "Bruins", "PRO", "AMP Arena", "Providence"
+        ),
+    )
+
+
+def test_a_club_from_another_league_renames_its_slots_strings():
+    archive = local_viv(ENTRIES, padding=64)
+    edited, changed, _ = teams.rename_strings(archive, [providence()])
+    member = next(m for m in bigf_parse(edited) if m.name == "frontEnglish.bin")
+    texts = [
+        t
+        for _, t in parse_table(
+            refpack_decompress(edited[member.offset : member.offset + member.size])
+        )
+    ]
+    assert texts[5] == "Providence Bruins" and changed == 2
+
+
+def test_rename_tables_takes_another_leagues_clubs_for_any_slot():
+    stea = [
+        FieldSpec("INDX", TYPE_UINT, 0, 8),
+        FieldSpec("FNME", TYPE_STRING, 8, 248),
+        FieldSpec("SNME", TYPE_STRING, 256, 256),
+        FieldSpec("ABBR", TYPE_STRING, 512, 40),
+    ]
+    tdb = TDBFile.parse(
+        build_tdb(
+            [
+                _table(
+                    "STEA",
+                    stea,
+                    69,
+                    [{"INDX": 2, "FNME": "Boston Bruins", "SNME": "Boston", "ABBR": "BOS"}],
+                )
+            ]
+        )
+    )
+    renames = teams.rename_tables(tdb, [2], {2: providence().new})
+    assert renames == [providence()]
+    row = tdb.get_table("STEA").read_record(0)
+    assert (row["FNME"], row["SNME"], row["ABBR"]) == ("Providence Bruins", "Providence", "BOS")

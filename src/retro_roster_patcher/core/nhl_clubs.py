@@ -76,16 +76,19 @@ def plain(text: object) -> str:
     return "".join(c for c in str(text) if c not in MARKS).strip()
 
 
-def rename_tables(tdb: TDBFile, slots: Iterable[int]) -> list[Rename]:
-    """Give each relocated club and All-Star side among `slots` its new
-    identity in STEA (and a club's in SARE), returning what changed, with the
-    old names the strings still use."""
+def rename_tables(
+    tdb: TDBFile, slots: Iterable[int], others: Mapping[int, Identity] | None = None
+) -> list[Rename]:
+    """Give each relocated club and All-Star side among `slots`, and each slot
+    `others` hands a club from another league, its new identity in STEA (and
+    a club's in SARE), returning what changed, with the old names the strings
+    still use."""
     stea = tdb.get_table("STEA")
     if stea is None:
         return []
     renames = []
-    identities = {**RELOCATED, **ALL_STARS}
-    wanted = {slot: identities[slot] for slot in slots if slot in identities}
+    identities = {**RELOCATED, **ALL_STARS, **(others or {})}
+    wanted = {slot: identities[slot] for slot in {*slots, *(others or {})} if slot in identities}
     for i in range(min(stea.num_records, stea.capacity)):
         row = stea.read_record(i)
         slot = row.get("INDX")
@@ -185,7 +188,8 @@ def rename_entries(
     gets one under STEA's for a relocated club."""
     renames = list(renames)
     spellings = spellings or {}
-    relocated = [r for r in renames if r.slot in RELOCATED]
+    # Every rename but an All-Star side's is a club taking over a slot.
+    relocated = [r for r in renames if r.slot not in all_star_strings]
     wanted = _replacements(relocated, spellings)
     by_id = {
         string: getattr(r.new, part)
