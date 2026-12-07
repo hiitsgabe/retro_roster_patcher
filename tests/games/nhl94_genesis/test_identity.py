@@ -228,3 +228,10 @@ def test_a_foreign_club_takes_its_logos_colours():
 
 def test_an_nhl_club_is_read_from_the_table_as_before():
     assert identity.of_team(Team(id=1, name="Kraken", code="SEA")) == identity.identity_of("SEA")
+
+
+def test_a_city_too_wide_for_the_banner_falls_back_to_the_nickname():
+    glyphs = {c: [[1] * 5] * 8 for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ-/"}
+    wide = identity.of_team(replace(TAPPARA, city="Wilkes-Barre/Scranton", nickname="Penguins"))
+    assert identity.banner_name(wide, glyphs) == "PENGUINS"
+    assert identity.banner_name(identity.of_team(TAPPARA), glyphs) == "TAMPERE"

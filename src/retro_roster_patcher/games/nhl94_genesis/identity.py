@@ -361,6 +361,14 @@ def banner_text(club: Club) -> str:
     return club.city.upper()
 
 
+def banner_name(team: Identity, glyphs: Mapping[str, Grid]) -> str:
+    """The club's city on its banner; a city too wide gives way to the
+    nickname, then the code."""
+    names = (banner_text(team.club), team.club.nickname.upper(), team.code)
+    fits = [n for n in names if _text_width(n, glyphs) <= BANNER_WIDTH - 4]
+    return fits[0] if fits else names[0]
+
+
 def _letter(text: str, glyphs: Mapping[str, Grid]) -> list[Grid | None]:
     return [None if c == " " else glyphs.get(c) for c in text if c == " " or c in glyphs]
 
@@ -679,7 +687,7 @@ def write(rom: bytearray, teams: Mapping[int, Identity], status: StatusFn) -> No
     for slot, team in sorted(teams.items()):
         if not 0 <= slot < SLOTS:
             continue
-        text = banner_text(team.club)
+        text = banner_name(team, glyphs)
         if text != RETAIL_NAMES[SOURCE[slot]] or slot in range(26, CLUB_SLOTS):
             if _text_width(text, glyphs) > BANNER_WIDTH - 4:
                 status(f"{team.club.city}: banner name too wide; kept")
