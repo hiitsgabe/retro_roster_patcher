@@ -329,7 +329,7 @@ Each club's ESPN team comes from the snapshot, which pairs UEFA's ids with ESPN'
 
 ### Other hockey leagues
 
-The four hockey games (`nhl94-genesis`, `nhl94-snes`, `nhl05-ps2`, `nhl07-psp`) take their clubs from another league, or several, instead of the NHL: `fetch --provider ahl`, `--provider liiga`, `--provider liiga,shl`. Each club plays as itself, with its own name, abbreviation, arena, logo, roster, photos and season stats, and today's NHL (from ESPN) fills the slots left. Every player's ratings rank against his own league, so the Liiga's leading scorer plays like the NHL's.
+The four hockey games (`nhl94-genesis`, `nhl94-snes`, `nhl05-ps2`, `nhl07-psp`) take their clubs from another league, or several, instead of the NHL: `fetch --provider ahl`, `--provider liiga`, `--provider liiga,shl`. Each club plays as itself, with its own name, abbreviation, arena, logo, roster, photos and season stats, and today's NHL (from ESPN) fills the slots left. Every player's ratings rank against his own league, so the Liiga's leading scorer plays like the NHL's. `--season` is the year the season ends, as ESPN numbers it, for every league: `--season 2027` is 2026-27 in the NHL, the AHL and the Liiga alike.
 
 | Provider | League | Source |
 | --- | --- | --- |

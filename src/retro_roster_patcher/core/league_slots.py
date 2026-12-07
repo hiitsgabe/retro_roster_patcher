@@ -47,7 +47,9 @@ def fetch(
     transport: Any = None,
 ) -> list[TeamRoster]:
     """Every club of the leagues `names`, each with its squad and its season's
-    lines (`extra["leaders"]`, the NHL client's keys)."""
+    lines (`extra["leaders"]`, the NHL client's keys). `season` is ESPN's, as
+    the NHL fill takes it: the year the season ends in."""
+    season -= 1
     rosters = []
     for name in names:
         source = client(name, cache_dir, on_status, transport)
