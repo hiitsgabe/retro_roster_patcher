@@ -313,3 +313,12 @@ def test_torsos_reads_a_slots_jerseys_from_the_archive():
     torsos = jerseys.torsos(utah_archive(4), 4)
     assert len(torsos) == 1 and torsos[0].size == (512, 512)
     assert jerseys.torsos(utah_archive(4), 5) == []
+
+
+def test_another_leagues_club_in_the_rangers_slot_loses_rangers_down_the_front():
+    from PIL import Image
+
+    blue = Image.new("RGBA", (64, 64), (20, 40, 200, 255))
+    style = jerseys.styles({19: (200, 30, 30)}, lambda slot: [blue])[19]
+    assert style.lettering == jerseys.LETTERING[19][0]
+    assert style.picture_lettering == jerseys.LETTERING[19][1]

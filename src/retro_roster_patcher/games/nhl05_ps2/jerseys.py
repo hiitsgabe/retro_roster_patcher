@@ -298,6 +298,17 @@ def torsos(archive: bytes, art: int) -> list[Image.Image]:
     return out
 
 
+#: By slot, the lettering a club's own jerseys carry down the front besides
+#: its crest, on `TORS` and on the menu pictures: the Rangers' diagonal
+#: "RANGERS", from the R by the left shoulder to the S above the right hip.
+LETTERING: Mapping[int, tuple[tuple[Polygon, ...], tuple[Polygon, ...]]] = {
+    19: (
+        (((195, 298), (346, 421), (316, 459), (165, 336)),),
+        (((112, 49), (191, 157), (149, 187), (70, 79)),),
+    ),
+}
+
+
 def styles(
     colours: Mapping[int, tuple[int, int, int]], torsos: Callable[[int], list[Image.Image]]
 ) -> dict[int, Restyle]:
@@ -310,7 +321,10 @@ def styles(
     for slot, colour in colours.items():
         found = template(torsos(slot))
         if found is not None and 0 <= slot < len(SLOT_FILES):
-            out[slot] = Restyle(slot, SLOT_FILES[slot], (0, 1), found[0], colour, found[1])
+            lettering, picture = LETTERING.get(slot, ((), ()))
+            out[slot] = Restyle(
+                slot, SLOT_FILES[slot], (0, 1), found[0], colour, found[1], lettering, picture
+            )
     return out
 
 
