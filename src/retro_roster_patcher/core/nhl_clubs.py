@@ -83,7 +83,8 @@ def club_identity(team: Any) -> Identity:
         city or to_ascii(team.name),
         to_ascii(team.nickname or team.name),
         to_ascii(team.code).upper()[:4],
-        to_ascii(team.arena),
+        # A league that names no arena: the club's city, never the slot's old one.
+        to_ascii(team.arena or team.city or team.name),
         to_ascii(team.city),
     )
 

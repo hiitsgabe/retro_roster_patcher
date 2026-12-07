@@ -251,3 +251,13 @@ def test_a_name_of_the_form_nickname_of_city_reads_its_nickname():
     new = Identity("San Diego Gulls", "San Diego", "Gulls", "SD", "", "")
     (rename,) = rename_tables(Tdb(), [0], {0: new})
     assert rename.old.nick == "Mighty Ducks"
+
+
+def test_a_club_whose_league_names_no_arena_plays_in_its_city():
+    from retro_roster_patcher.core.nhl_clubs import club_identity
+    from retro_roster_patcher.sports.models import Team
+
+    wolves = Team(
+        id=330, name="Chicago Wolves", code="CHI", league="ahl", city="Chicago", nickname="Wolves"
+    )
+    assert (club_identity(wolves).arena, club_identity(wolves).arena_city) == ("Chicago", "Chicago")
