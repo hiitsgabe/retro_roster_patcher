@@ -70,7 +70,16 @@ def test_forwards_split_into_centres_by_faceoffs_and_wings_by_hand(tmp_path, rou
 
 def test_leaders_use_the_nhl_clients_keys(tmp_path, routed):
     lines = _client(tmp_path, routed).leaders(TAPPARA, 2026)
-    assert lines["31574013"] == {"GP": 27, "G": 6, "A": 13, "PTS": 19, "+/-": 6, "PIM": 16}
+    assert lines["31574013"] == {
+        "GP": 27,
+        "G": 6,
+        "A": 13,
+        "PTS": 19,
+        "+/-": 6,
+        "PIM": 16,
+        "S": 90,
+        "TOI": pytest.approx(1084.04, abs=0.01),
+    }
     assert lines["22558763"] == {
         "GP": 23,
         "W": 3,
@@ -78,6 +87,7 @@ def test_leaders_use_the_nhl_clients_keys(tmp_path, routed):
         "GAA": pytest.approx(2.4736, abs=1e-4),
         "SV%": pytest.approx(0.8884),
         "SO": 1,
+        "SV": 215,
     }
 
 

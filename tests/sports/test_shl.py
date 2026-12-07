@@ -65,6 +65,8 @@ def test_leaders_use_the_nhl_clients_keys(tmp_path, routed):
         "PTS": 18,
         "+/-": 5,
         "PIM": 10,
+        "S": 82,
+        "TOI": 1210,
     }
     assert lines[str(zlib.crc32(b"m18qccm2iz"))] == {
         "GP": 13,
@@ -73,6 +75,7 @@ def test_leaders_use_the_nhl_clients_keys(tmp_path, routed):
         "GAA": 2.38,
         "SV%": pytest.approx(0.895),
         "SO": 0,
+        "SV": 213,
     }
 
 

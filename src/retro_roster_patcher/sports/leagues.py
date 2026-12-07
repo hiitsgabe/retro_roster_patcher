@@ -20,9 +20,12 @@ from ..core.errors import ApiError, ensure_cache_dir
 from . import _http
 
 
-def skater_line(gp: Any, g: Any, a: Any, plus_minus: Any, pim: Any) -> dict[str, Any]:
+def skater_line(
+    gp: Any, g: Any, a: Any, plus_minus: Any, pim: Any, shots: Any = None, toi: Any = None
+) -> dict[str, Any]:
+    """The NHL client's skater keys; `toi` is seconds a game, or "mm:ss"."""
     goals, assists = _int(g), _int(a)
-    return {
+    line = {
         "GP": _int(gp),
         "G": goals,
         "A": assists,
@@ -30,11 +33,19 @@ def skater_line(gp: Any, g: Any, a: Any, plus_minus: Any, pim: Any) -> dict[str,
         "+/-": _int(plus_minus),
         "PIM": _int(pim),
     }
+    if shots is not None:
+        line["S"] = _int(shots)
+    if toi is not None:
+        minutes, _, seconds = str(toi).partition(":")
+        line["TOI"] = _int(minutes) * 60 + _int(seconds) if seconds else _float(toi)
+    return line
 
 
-def goalie_line(gp: Any, w: Any, losses: Any, gaa: Any, sv: Any, so: Any = 0) -> dict[str, Any]:
+def goalie_line(
+    gp: Any, w: Any, losses: Any, gaa: Any, sv: Any, so: Any = 0, saves: Any = None
+) -> dict[str, Any]:
     save = _float(sv)
-    return {
+    line = {
         "GP": _int(gp),
         "W": _int(w),
         "L": _int(losses),
@@ -43,6 +54,9 @@ def goalie_line(gp: Any, w: Any, losses: Any, gaa: Any, sv: Any, so: Any = 0) ->
         "SV%": save / 100 if save > 1 else save,
         "SO": _int(so),
     }
+    if saves is not None:
+        line["SV"] = _int(saves)
+    return line
 
 
 def _int(value: Any) -> int:

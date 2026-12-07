@@ -56,8 +56,8 @@ def test_squad_parses_positions_numbers_birth_hand_photo(tmp_path, routed):
 
 def test_leaders_use_the_nhl_clients_keys(tmp_path, routed):
     lines = _client(tmp_path, routed).leaders(ABBOTSFORD, 2026)
-    assert lines["7669"] == {"GP": 24, "G": 5, "A": 12, "PTS": 17, "+/-": 0, "PIM": 4}
-    assert lines["9983"] == {"GP": 16, "W": 8, "L": 4, "GAA": 2.6, "SV%": 0.901, "SO": 0}
+    assert lines["7669"] == {"GP": 24, "G": 5, "A": 12, "PTS": 17, "+/-": 0, "PIM": 4, "S": 65}
+    assert lines["9983"] == {"GP": 16, "W": 8, "L": 4, "GAA": 2.6, "SV%": 0.901, "SO": 0, "SV": 381}
 
 
 def test_stats_for_a_player_not_on_the_roster_are_kept_by_id(tmp_path, routed):

@@ -159,10 +159,22 @@ class ShlClient(LeagueClient):
         lines = {}
         for r in self._team_rows(team, season, "players_summary"):
             lines[str(_id(r["info"]["uuid"]))] = skater_line(
-                r.get("GP"), r.get("G"), r.get("A"), r.get("PlusMinus"), r.get("PIM")
+                r.get("GP"),
+                r.get("G"),
+                r.get("A"),
+                r.get("PlusMinus"),
+                r.get("PIM"),
+                r.get("SOG"),
+                r.get("TOI_GP"),
             )
         for r in self._team_rows(team, season, "goalkeepers_summary"):
             lines[str(_id(r["info"]["uuid"]))] = goalie_line(
-                r.get("GPI"), r.get("W"), r.get("L"), r.get("GAA"), r.get("SVSPerc"), r.get("SO")
+                r.get("GPI"),
+                r.get("W"),
+                r.get("L"),
+                r.get("GAA"),
+                r.get("SVSPerc"),
+                r.get("SO"),
+                r.get("SVS"),
             )
         return lines

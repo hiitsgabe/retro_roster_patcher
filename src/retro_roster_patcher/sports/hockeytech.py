@@ -156,6 +156,7 @@ class HockeyTechClient(LeagueClient):
                             row.get("assists"),
                             row.get("plus_minus"),
                             row.get("penalty_minutes"),
+                            row.get("shots"),
                         )
                     else:
                         line = goalie_line(
@@ -165,6 +166,7 @@ class HockeyTechClient(LeagueClient):
                             row.get("goals_against_average"),
                             row.get("save_percentage"),
                             row.get("shutouts"),
+                            row.get("saves"),
                         )
                     lines[str(row.get("player_id", ""))] = line
         lines.pop("", None)

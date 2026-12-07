@@ -123,6 +123,8 @@ class LiigaClient(LeagueClient):
                     row.get("assists"),
                     row.get("plusMinus"),
                     row.get("penaltyMinutes"),
+                    row.get("shots"),
+                    row.get("timeOnIceAvg"),
                 )
         for row in self._stats(season, "basicStatsGk"):
             if row.get("teamId") == team.id:
@@ -133,5 +135,6 @@ class LiigaClient(LeagueClient):
                     row.get("goalsAgainstAvg"),
                     row.get("savePercentage"),
                     row.get("shutOut"),
+                    row.get("blockedOrSavedShots"),
                 )
         return lines
