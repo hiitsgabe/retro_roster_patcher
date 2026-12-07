@@ -25,7 +25,7 @@ def skater_line(
 ) -> dict[str, Any]:
     """The NHL client's skater keys; `toi` is seconds a game, or "mm:ss"."""
     goals, assists = _int(g), _int(a)
-    line = {
+    line: dict[str, Any] = {
         "GP": _int(gp),
         "G": goals,
         "A": assists,
@@ -45,7 +45,7 @@ def goalie_line(
     gp: Any, w: Any, losses: Any, gaa: Any, sv: Any, so: Any = 0, saves: Any = None
 ) -> dict[str, Any]:
     save = _float(sv)
-    line = {
+    line: dict[str, Any] = {
         "GP": _int(gp),
         "W": _int(w),
         "L": _int(losses),
