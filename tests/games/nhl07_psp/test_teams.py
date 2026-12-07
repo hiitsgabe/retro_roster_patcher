@@ -261,3 +261,13 @@ def test_a_club_whose_league_names_no_arena_plays_in_its_city():
         id=330, name="Chicago Wolves", code="CHI", league="ahl", city="Chicago", nickname="Wolves"
     )
     assert (club_identity(wolves).arena, club_identity(wolves).arena_city) == ("Chicago", "Chicago")
+
+
+def test_the_city_and_short_nickname_together_take_the_new_full_name():
+    from retro_roster_patcher.core.nhl_clubs import Identity, Rename, rename_entries
+
+    old = Identity("Mighty Ducks of Anaheim", "Anaheim", "Mighty Ducks", "ANA", "", "")
+    new = Identity("Björklöven", "Björklöven", "Björklöven", "IFB", "", "")
+    entries = [(1, "Anaheim Ducks™"), (2, "Anaheim Mighty Ducks")]
+    rename_entries(entries, [Rename(0, old, new)], {})
+    assert [t for _, t in entries] == ["Björklöven", "Björklöven"]
