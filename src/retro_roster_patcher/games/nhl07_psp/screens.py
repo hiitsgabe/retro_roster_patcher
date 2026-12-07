@@ -32,6 +32,8 @@ if TYPE_CHECKING:
 
 # Palette sizes tried in turn until a picture fits its slot.
 COLOUR_STEPS = (256, 128, 96, 64, 48, 32)
+#: A crest's: a small picture reads well in fewer colours than a screen.
+CREST_STEPS = (*COLOUR_STEPS, 24, 16, 12, 8)
 
 
 @dataclass(frozen=True)
@@ -227,16 +229,18 @@ def _encoded(member: bytes, copy: Copy, image: Image.Image) -> bytes | None:
     return refpack_compress(built) if compressed else built
 
 
-def fitted(member: bytes, copy: Copy, image: Image.Image) -> bytes | None:
+def fitted(
+    member: bytes, copy: Copy, image: Image.Image, steps: tuple[int, ...] = COLOUR_STEPS
+) -> bytes | None:
     """`image` in the copy's shape, with the most colours that fit the member's slot.
 
     None when the shape cannot be read or no palette size fits.
     """
     from PIL import Image
 
-    for colours in COLOUR_STEPS:
+    for colours in steps:
         reduced = image
-        if colours < COLOUR_STEPS[0]:
+        if colours < steps[0]:
             reduced = image.quantize(colours, method=Image.Quantize.FASTOCTREE).convert("RGBA")
         data = _encoded(member, copy, reduced)
         if data is None:

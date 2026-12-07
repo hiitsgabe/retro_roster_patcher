@@ -115,10 +115,17 @@ def crest_png(
 
 #: The share of a crest picture left clear around the crest.
 CREST_MARGIN = 0.06
+#: Margins to try, widest last, for a crest whose detail does not fit the room
+#: a game gives its picture: the clear ground compresses to almost nothing.
+CREST_MARGINS = (CREST_MARGIN, 0.12, 0.18, 0.24)
 
 
 def centred_crest(
-    png: bytes, size: tuple[int, int], squash: int = 1, white: bool = False
+    png: bytes,
+    size: tuple[int, int],
+    squash: int = 1,
+    white: bool = False,
+    margin: float = CREST_MARGIN,
 ) -> Image.Image:
     """`png` (a crest) centred in a `size` picture, keeping its shape as it
     shows: fitted to the picture `squash` times taller, then stored squashed,
@@ -127,7 +134,7 @@ def centred_crest(
 
     width, height = size
     crest = Image.open(io.BytesIO(png)).convert("RGBA")
-    box = (round(width * (1 - 2 * CREST_MARGIN)), round(height * squash * (1 - 2 * CREST_MARGIN)))
+    box = (round(width * (1 - 2 * margin)), round(height * squash * (1 - 2 * margin)))
     crest.thumbnail(box, Image.Resampling.LANCZOS)
     canvas = Image.new("RGBA", (width, height * squash), (255, 255, 255, 255 if white else 0))
     canvas.alpha_composite(

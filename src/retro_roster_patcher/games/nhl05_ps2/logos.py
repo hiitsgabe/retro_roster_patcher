@@ -16,7 +16,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
-from ...core.assets import centred_crest
+from ...core.assets import CREST_MARGINS, centred_crest
 from ...formats import ssh
 from ...formats.ea_tdb import EaTdbError, bigf_parse, refpack_decompress
 from . import screens
@@ -70,7 +70,22 @@ def edits(archive: bytes, crests: Mapping[int, bytes]) -> tuple[bytearray, dict[
             if size is None:
                 continue
             copy = screens.Copy(ARCHIVE, entry.name, f"{name}.ssh")
-            data = screens.fitted(member, copy, centred_crest(png, size, squash, white))
+            data = next(
+                (
+                    found
+                    for margin in CREST_MARGINS
+                    if (
+                        found := screens.fitted(
+                            member,
+                            copy,
+                            centred_crest(png, size, squash, white, margin),
+                            screens.CREST_STEPS,
+                        )
+                    )
+                    is not None
+                ),
+                None,
+            )
             if data is None:
                 continue
             out[entry.offset : entry.offset + entry.size] = data.ljust(entry.size, b"\0")

@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
-from ...core.assets import centred_crest
+from ...core.assets import CREST_MARGINS, centred_crest
 from ...formats.ea_tdb import bigf_parse
 from . import screens
 
@@ -52,7 +52,22 @@ def edits(archive: bytes, crests: Mapping[int, bytes]) -> tuple[bytearray, dict[
             old = screens.read_picture(member, copy)
             if old is None:
                 continue
-            data = screens.fitted(member, copy, centred_crest(png, old.size))
+            data = next(
+                (
+                    found
+                    for margin in CREST_MARGINS
+                    if (
+                        found := screens.fitted(
+                            member,
+                            copy,
+                            centred_crest(png, old.size, margin=margin),
+                            screens.CREST_STEPS,
+                        )
+                    )
+                    is not None
+                ),
+                None,
+            )
             if data is None:
                 continue
             out[entry.offset : entry.offset + entry.size] = data.ljust(entry.size, b"\0")

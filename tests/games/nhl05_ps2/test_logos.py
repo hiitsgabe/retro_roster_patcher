@@ -147,3 +147,21 @@ def test_espns_own_crest_urls_are_kept(tmp_path):
     ]
     patcher = build(tmp_path, FakeApi(teams=teams))
     assert patcher._crest_urls(patcher.map_rosters(league(teams))) == {0: "https://x/ana.png"}
+
+
+def test_a_crest_too_detailed_for_its_room_is_drawn_smaller(monkeypatch):
+    widths = []
+    real = screens.fitted
+
+    def tight(member_bytes, copy, image, steps=screens.COLOUR_STEPS):
+        box = image.getchannel("A").getbbox()
+        widths.append(box[2] - box[0])
+        if box[2] - box[0] > 0.7 * image.width:
+            return None
+        return real(member_bytes, copy, image, steps)
+
+    monkeypatch.setattr(logos.screens, "fitted", tight)
+    _, drawn = logos.edits(archive("ANA"), {0: crest()})
+    # The white-ground logo is opaque edge to edge: this stand-in never fits it.
+    assert drawn == {0: 3}
+    assert widths[0] > widths[1] > widths[2]
