@@ -145,6 +145,10 @@ def club_code(code: str) -> str | None:
     return code if code in CLUBS else None
 
 
+#: The leagues whose clubs are known by name rather than by city.
+BY_NAME = ("liiga", "shl")
+
+
 def foreign_club(team: Team, logo: bytes | None = None) -> tuple[str, Club]:
     """The HUD code and `Club` of a club from another league (`team.league`),
     from its own names and its logo's colours; its conference is that of the
@@ -153,12 +157,15 @@ def foreign_club(team: Team, logo: bytes | None = None) -> tuple[str, Club]:
         main, other = team.color, team.alternate_color or "FFFFFF"
     else:
         main, other = colors(logo)
-    city = to_ascii(team.city or team.name)
+    # European clubs go by their names, and two can share a city (Tappara and
+    # Ilves are both Tampere's); the North American leagues' by their cities.
+    named = team.nickname if team.league in BY_NAME else team.city
+    city = to_ascii(named or team.name)
     host = CLUBS.get(club_code(team.slot_code) or "")
     club = Club(
         city,
         to_ascii(team.nickname or team.short_name or team.name),
-        to_ascii(team.arena) or city,
+        to_ascii(team.arena) or to_ascii(team.city) or city,
         main,
         other,
         host.east if host is not None else True,

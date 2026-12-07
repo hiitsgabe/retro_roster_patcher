@@ -658,6 +658,28 @@ def _lay_out(
             _put32(rom, table.at + 4 * slot, heap.put(record))
 
 
+#: Game Setup names the two New York slots from strings of their own, by slot:
+#: (where, the cartridge's text, the club it names).
+NEW_YORK = {13: (0xF7CB2, "New York Islanders", "NYI"), 14: (0xF7CC6, "New York Rangers", "NYR")}
+
+
+def _name_new_york(rom: bytearray, teams: Mapping[int, Identity]) -> None:
+    """Another club in a New York slot gets its own name on Game Setup, in the
+    room the cartridge's string had."""
+    for slot, (at, text, code) in NEW_YORK.items():
+        team = teams.get(slot)
+        if (
+            team is None
+            or team.code == code
+            or bytes(rom[at : at + 2 + len(text)]) != _string(text)
+        ):
+            continue
+        for name in (team.club.city, team.club.nickname, team.code):
+            if len(_string(name)) <= 2 + len(text):
+                rom[at : at + len(_string(name))] = _string(name)
+                break
+
+
 def write(rom: bytearray, teams: Mapping[int, Identity], status: StatusFn) -> None:
     """Write each slot's identity into an `expanded` `rom` (in place): its
     names, colours, uniforms, banners and, where it has one, its logo."""
@@ -682,6 +704,7 @@ def write(rom: bytearray, teams: Mapping[int, Identity], status: StatusFn) -> No
                 size = _record_size(record, 0) if table is LOGOS else 10 + 32 * _u16(record, 8)
                 records[slot] = record[:size]
 
+    _name_new_york(rom, teams)
     glyphs = _glyphs(rom)
     face, shadow = STRIPE_INKS
     for slot, team in sorted(teams.items()):

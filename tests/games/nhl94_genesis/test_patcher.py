@@ -1205,4 +1205,4 @@ def test_a_foreign_club_is_written_as_itself_even_without_logos(patcher):
     team = _liiga_roster(slot_code="SEA").team
     rosters = MappedRosters(game_id="nhl94-genesis", teams={29: NHL94GenRoster([], team=team)})
     patcher._write_identity(types.SimpleNamespace(data=cartridge), rosters, [29], logos=False)
-    assert _strings(cartridge, 29)[:3] == ["Tampere", "TAP", "Tappara"]
+    assert _strings(cartridge, 29)[:3] == ["Tappara", "TAP", "Tappara"]

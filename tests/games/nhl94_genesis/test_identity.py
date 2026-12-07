@@ -207,13 +207,13 @@ def test_a_foreign_club_plays_as_itself(cartridge):
     identity.expand(cartridge)
     team = identity.of_team(TAPPARA)
     identity.write(cartridge, {29: team}, print)
-    assert _strings(cartridge, 29) == ["Tampere", "TAP", "Tappara", "Kansi Areena"]
+    assert _strings(cartridge, 29) == ["Tappara", "TAP", "Tappara", "Kansi Areena"]
     assert team.club.east == identity.CLUBS["SEA"].east
 
 
 def test_a_foreign_clubs_letters_are_folded_and_its_code_cut_to_three():
-    team = identity.of_team(replace(TAPPARA, city="Hämeenlinna", code="HV71", arena=""))
-    assert (team.club.city, team.code, team.club.arena) == ("Hameenlinna", "HV7", "Hameenlinna")
+    team = identity.of_team(replace(TAPPARA, nickname="Kärpät", code="HV71", arena=""))
+    assert (team.club.city, team.code, team.club.arena) == ("Karpat", "HV7", "Tampere")
 
 
 def test_a_foreign_club_takes_its_logos_colours():
@@ -232,6 +232,30 @@ def test_an_nhl_club_is_read_from_the_table_as_before():
 
 def test_a_city_too_wide_for_the_banner_falls_back_to_the_nickname():
     glyphs = {c: [[1] * 5] * 8 for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ-/"}
-    wide = identity.of_team(replace(TAPPARA, city="Wilkes-Barre/Scranton", nickname="Penguins"))
+    wide = replace(TAPPARA, league="ahl", city="Wilkes-Barre/Scranton", nickname="Penguins")
+    wide = identity.of_team(wide)
     assert identity.banner_name(wide, glyphs) == "PENGUINS"
-    assert identity.banner_name(identity.of_team(TAPPARA), glyphs) == "TAMPERE"
+    assert identity.banner_name(identity.of_team(TAPPARA), glyphs) == "TAPPARA"
+
+
+def test_a_club_in_a_new_york_slot_is_named_on_game_setup(cartridge):
+    identity.expand(cartridge)
+    for at, text in ((0xF7CB2, b"New York Islanders"), (0xF7CC6, b"New York Rangers")):
+        cartridge[at : at + 2 + len(text)] = struct.pack(">H", 2 + len(text)) + text
+    hamilton = identity.of_team(replace(TAPPARA, league="ahl", city="Hamilton", slot_code="NYI"))
+    identity.write(cartridge, {13: hamilton, 14: identity.identity_of("NYR")}, print)
+    assert bytes(cartridge[0xF7CB2 : 0xF7CB2 + 10]) == struct.pack(">H", 10) + b"Hamilton"
+    assert bytes(cartridge[0xF7CC6 : 0xF7CC6 + 18]) == struct.pack(">H", 18) + b"New York Rangers"
+
+
+def test_a_new_york_slot_the_cartridge_does_not_name_there_is_left_alone(cartridge):
+    identity.expand(cartridge)
+    before = bytes(cartridge[0xF7CB2 : 0xF7CB2 + 20])
+    identity.write(cartridge, {13: identity.of_team(replace(TAPPARA, slot_code="NYI"))}, print)
+    assert bytes(cartridge[0xF7CB2 : 0xF7CB2 + 20]) == before
+
+
+def test_a_european_club_goes_by_its_name_where_an_ahl_club_goes_by_its_city():
+    assert identity.of_team(TAPPARA).club.city == "Tappara"
+    ahl = replace(TAPPARA, league="ahl", city="Abbotsford", nickname="Canucks")
+    assert identity.of_team(ahl).club.city == "Abbotsford"
