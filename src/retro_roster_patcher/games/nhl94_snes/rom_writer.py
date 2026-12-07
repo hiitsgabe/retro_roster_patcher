@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import os
 import struct
+from collections.abc import Mapping
 from dataclasses import replace
 
 from ...core.errors import RomError
@@ -368,9 +369,14 @@ class NHL94SNESRomWriter:
             rooms.append((start, end))
         return _merge(rooms + ([(tail, hi)] if tail < hi else []))
 
-    def write_rosters(self, rosters: dict[int, list[NHL94PlayerRecord]]) -> set[int]:
+    def write_rosters(
+        self,
+        rosters: dict[int, list[NHL94PlayerRecord]],
+        strings: Mapping[int, bytes] | None = None,
+    ) -> set[int]:
         """Write each slot's players and rebuild the team blocks around them;
-        returns the slots written.
+        returns the slots written. `strings` gives a slot's block its own four
+        strings: the new slots share one block until this rebuild parts them.
 
         A block that does not parse stays where it is, unwritten, and its bytes
         are not reused. Raises `RomError` when even with every first name
@@ -386,6 +392,9 @@ class NHL94SNESRomWriter:
                 blocks[slot] = self._block(slot)
             except RomError:
                 continue
+            if strings and slot in strings:
+                header, old, _, spans = blocks[slot]
+                blocks[slot] = (header, old, strings[slot], spans)
         pool = self._room([span for block in blocks.values() for span in block[3]])
         players = {slot: list(team) for slot, team in rosters.items() if slot in blocks}
         records = {slot: encode_records(team) for slot, team in players.items()}

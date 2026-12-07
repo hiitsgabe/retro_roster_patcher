@@ -634,10 +634,10 @@ class NHL94SNESPatcher(Patcher):
         targets: Sequence[int],
         *,
         logos: bool,
-    ) -> None:
+    ) -> dict[int, identity.Identity]:
         """Each target slot's club as the game shows it: names, banner, colours,
-        uniforms and, with `logos`, its logo (`identity`). A slot whose record
-        names no club keeps the cartridge's."""
+        uniforms and, with `logos`, its logo (`identity`); returns them by slot.
+        A slot whose record names no club keeps the cartridge's."""
         # Another league's club takes its colours from its logo, so its logo is
         # read even when none is drawn.
         foreign = [s for s in targets if getattr(rosters.teams[s].team, "league", "")]
@@ -656,11 +656,11 @@ class NHL94SNESPatcher(Patcher):
         if not logos:
             teams = {slot: replace(team, logo=None) for slot, team in teams.items()}
         if not teams or writer.data is None:
-            return
+            return {}
         base = writer.reader.header_offset
         if not identity.recognised(writer.data[base:]):
             self.status("Team names, colours and logos kept: not the retail cartridge's layout")
-            return
+            return {}
         if logos and importlib.util.find_spec("PIL") is None:
             self.status("Pillow is not installed; team logos skipped")
         elif logos:
@@ -675,6 +675,7 @@ class NHL94SNESPatcher(Patcher):
         identity.write(rom, teams, self.status)
         writer.data[base:] = rom
         self.status(f"Team identity written: {len(teams)}")
+        return teams
 
     def _logo_png(self, record: NHL94TeamRecord, team: identity.Identity | None) -> bytes | None:
         """The club's logo: `assets_dir/logos/<team_id>.png`, else the provider's
@@ -757,12 +758,15 @@ class NHL94SNESPatcher(Patcher):
 
         # The team names first: they live in the team blocks, which
         # `write_rosters` then packs, strings and all.
-        self._write_identity(writer, rosters, targets, logos=bool(options.get("logos", True)))
+        clubs = self._write_identity(
+            writer, rosters, targets, logos=bool(options.get("logos", True))
+        )
 
         # All 28 blocks are rebuilt at once: the names decide where each one fits.
         # A slot whose block does not parse is left alone.
         written_slots = writer.write_rosters(
-            {slot: rosters.teams[slot].players for slot in targets}
+            {slot: rosters.teams[slot].players for slot in targets},
+            {slot: identity.block_strings(team) for slot, team in clubs.items()},
         )
         targets = [slot for slot in targets if slot in written_slots]
 

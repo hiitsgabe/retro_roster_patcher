@@ -694,3 +694,23 @@ def test_a_foreign_city_longer_than_the_menus_row_gives_way_to_the_nickname():
         identity.identity_of(_record(26, swap(TAPPARA, league="ahl", city="Abbotsford"))).club.city
         == "Abbotsford"
     )
+
+
+CBJ = Team(
+    id=29, name="Columbus Blue Jackets", code="CBJ", color="002654", alternate_color="ce1126"
+)
+UTA = Team(id=129764, name="Utah Mammoth", code="UTA", color="000000", alternate_color="6cace4")
+
+
+def test_the_new_slots_each_keep_their_own_names(tmp_path, rom_path):
+    rom, _ = _patch(tmp_path, rom_path, _rosters([SEA, CBJ, VGK, UTA]), logos=False)
+    names = {
+        MODERN_NHL_TO_NHL94[t.code]: _strings(rom, MODERN_NHL_TO_NHL94[t.code])[:3]
+        for t in (SEA, CBJ, VGK, UTA)
+    }
+    assert names == {
+        MODERN_NHL_TO_NHL94["SEA"]: ["Seattle", "SEA", "Kraken"],
+        MODERN_NHL_TO_NHL94["CBJ"]: ["Columbus", "CBJ", "Blue Jackets"],
+        MODERN_NHL_TO_NHL94["VGK"]: ["Vegas", "VGK", "Golden Knights"],
+        MODERN_NHL_TO_NHL94["UTA"]: ["Utah", "UTA", "Mammoth"],
+    }

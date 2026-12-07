@@ -419,12 +419,17 @@ def write(rom: bytearray, teams: Mapping[int, Identity], status: StatusFn) -> No
     _write_seeds(rom, status)
 
 
+def block_strings(team: Identity) -> bytes:
+    """The four strings that end a club's team block: city, code, nickname, arena."""
+    club = team.club
+    return b"".join(_string(t) for t in (club.city, team.code, club.nickname, club.arena))
+
+
 def _write_texts(rom: bytearray, teams: Mapping[int, Identity], status: StatusFn) -> None:
     """Each slot's four block strings, and the NY strings when 13 or 14 change hands."""
     for slot, team in sorted(teams.items()):
         club = team.club
-        texts = [club.city, team.code, club.nickname, club.arena]
-        if not _put_strings(rom, slot, b"".join(_string(t) for t in texts)):
+        if not _put_strings(rom, slot, block_strings(team)):
             status(f"Slot {slot}: team block not as on the cartridge; its name was kept")
         if slot in NY_STRINGS and team.code != NY_CODES[slot]:
             cpu, room = NY_STRINGS[slot]
