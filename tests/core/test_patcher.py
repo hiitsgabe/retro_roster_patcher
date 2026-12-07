@@ -354,10 +354,7 @@ def test_espn_with_a_league_is_rejected():
         LeaguePatcher(cache_dir="/tmp/cache", provider="liiga,espn")
 
 
-def test_a_slot_map_is_accepted_with_leagues():
+def test_a_slot_map_with_other_leagues_is_refused_not_ignored():
     patcher = LeaguePatcher(cache_dir="/tmp/cache", provider="liiga")
-    patcher.check_slot_mapping([SlotMapping(slot_index=0, team_id=1)])
-    with pytest.raises(CapabilityError):
-        LeaguePatcher(cache_dir="/tmp/cache").check_slot_mapping(
-            [SlotMapping(slot_index=0, team_id=1)]
-        )
+    with pytest.raises(CapabilityError, match="does not use slot mappings"):
+        patcher.check_slot_mapping([SlotMapping(slot_index=0, team_id=1)])

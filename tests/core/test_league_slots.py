@@ -60,7 +60,7 @@ def test_two_leagues_combine_in_the_order_given():
 
 def test_too_many_clubs_names_the_ones_left_out():
     rosters = foreign("liiga", [f"Club {k}" for k in range(8)])
-    with pytest.raises(CapabilityError, match=r"Club 6.*Club 7.*--slot-map"):
+    with pytest.raises(CapabilityError, match=r"Club 6.*Club 7.*Name fewer leagues\.$"):
         league_slots.assign(rosters, nhl(), SLOTS, slot_of)
 
 

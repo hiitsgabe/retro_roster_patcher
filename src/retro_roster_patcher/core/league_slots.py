@@ -95,7 +95,7 @@ def assign(
     if left_out:
         raise CapabilityError(
             f"{len(left_out)} clubs do not fit the game's {len(slot_codes)} slots: "
-            f"{', '.join(left_out)}. Name fewer leagues, or place clubs with --slot-map"
+            f"{', '.join(left_out)}. Name fewer leagues."
         )
     out = {slot: _with_slot(r, slot_codes[slot]) for slot, r in taken.items()}
     for roster in nhl:

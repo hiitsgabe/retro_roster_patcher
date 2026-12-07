@@ -152,7 +152,7 @@ class Patcher(ABC):
         if self.requires_slot_mapping:
             if not slot_mapping:
                 raise CapabilityError(f"{self._subject()} requires a slot mapping")
-        elif slot_mapping and not getattr(self, "leagues", ()):
+        elif slot_mapping:
             raise CapabilityError(
                 f"{self._subject()} does not use slot mappings; it maps teams automatically"
             )
