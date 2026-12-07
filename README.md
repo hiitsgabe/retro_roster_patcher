@@ -28,10 +28,10 @@ you already own — so a 1994 cartridge lines up with a 2025 season.
 | Ken Griffey Jr.'s Winning Run (SNES) | `kgj-wr-snes` | `snes` | `baseball` | `espn` |
 | MVP Baseball (PSP) | `mvp-psp` | `psp` | `baseball` | `espn` |
 | NBA Live 95 (Genesis) | `nbalive95-genesis` | `genesis` | `basketball` | `espn` |
-| NHL 2005 (PS2) | `nhl05-ps2` | `ps2` | `hockey` | `espn`, `nhl` |
-| NHL 07 (PSP) | `nhl07-psp` | `psp` | `hockey` | `espn`, `nhl` |
-| NHL 94 (Genesis) | `nhl94-genesis` | `genesis` | `hockey` | `espn`, `nhl` |
-| NHL 94 (SNES) | `nhl94-snes` | `snes` | `hockey` | `espn`, `nhl` |
+| NHL 2005 (PS2) | `nhl05-ps2` | `ps2` | `hockey` | `espn`, `nhl`, `ahl`, `ohl`, `whl`, `qmjhl`, `echl`, `liiga`, `shl` |
+| NHL 07 (PSP) | `nhl07-psp` | `psp` | `hockey` | `espn`, `nhl`, `ahl`, `ohl`, `whl`, `qmjhl`, `echl`, `liiga`, `shl` |
+| NHL 94 (Genesis) | `nhl94-genesis` | `genesis` | `hockey` | `espn`, `nhl`, `ahl`, `ohl`, `whl`, `qmjhl`, `echl`, `liiga`, `shl` |
+| NHL 94 (SNES) | `nhl94-snes` | `snes` | `hockey` | `espn`, `nhl`, `ahl`, `ohl`, `whl`, `qmjhl`, `echl`, `liiga`, `shl` |
 | PES 2013 (PS2) | `pes2013-ps2` | `ps2` | `soccer` | `espn` |
 | Winning Eleven 2002 | `we2002` | `psx` | `soccer` | `espn` |
 
@@ -101,7 +101,7 @@ to run without the flag, `yes` means it accepts it, `-` means it does not.
 | `--fill-clubs` | - | - | - | yes | - | `pes2013-ps2`: fill the club slots the leagues leave with today's best European clubs by UEFA coefficient (see [European clubs in the free slots](#european-clubs-in-the-free-slots)); `--fill-clubs=champions` takes this season's Champions League clubs first. Goes with `--fill-nations` |
 | `--libertadores` | - | - | - | yes | - | `pes2013-ps2`: put this season's Copa Libertadores clubs (ESPN `conmebol.libertadores`) in the Copa Libertadores mode's own 38 clubs (see [The Copa Libertadores and the Champions League](#the-copa-libertadores-and-the-champions-league)) |
 | `--image` | - | - | - | yes | - | `SLOT=PNG`, repeatable: replace a screen's art (`we2002`: `title`, `menu`, `boot`; `pes2013-ps2`, `nhl07-psp`, `nhl94-snes`, `nhl94-genesis`, `kgj-mlb-snes`, `kgj-wr-snes` and `iss-deluxe-snes`: see the per-game table) |
-| `--provider` | - | - | yes | yes | - | data provider, when the game offers more than one |
+| `--provider` | - | - | yes | yes | - | data provider, when the game offers more than one; for the hockey games one or more other leagues, comma-separated (`--provider liiga,shl`), see [Other hockey leagues](#other-hockey-leagues) |
 | `--league-id` | - | - | yes | yes | - | provider league id |
 | `--cache-dir` | - | yes | yes | yes | yes | where caches and generated assets live |
 | `--assets-dir` | - | - | yes | yes | - | directory of user-supplied assets, read only |
@@ -326,6 +326,23 @@ Each ranked nation is found among ESPN's national teams (league 2021) by name, t
 `--fill-clubs=champions` also makes the Champions League mode's own tables this season's: its "UEFA Champions League" picker group (rows 326-343: each row now a copy of its club's whole team-table entry, so name, code and crest follow), the boot file's pairing of those rows with their clubs' rows (18 `{u32 row, u32 club row}`; the mode reads a row's squad through it), and the Competition's Random pool (33 team rows in `select.ovl`, `OVER.AFS` entry 59): the participants in the club slots 0-125, best coefficient first, then the disc's own until there are 33. Random picks its 32 from that pool and lays them into the game's 8 groups of 4 by seeding; the 2024 league phase of 36 clubs in one table is not something the mode can play, so the 32 best-ranked participants the disc holds are what it draws. Each of them is a club slot with its current squad (a club of the five licensed leagues from its league patch, any other from the fill, Benfica, PSV, Club Brugge or Galatasaray among them). The picker rows show the first 18; every other participant is in its league group or "Other leagues A/B". Checked in PCSX2: Competition > Random draws the 2026-27 participants (Bayern, Arsenal, Real Madrid, PSG, Inter, Barcelona, City, Liverpool, ... Slavia Prague, Slovan Bratislava, Lens, Como), and a Competition match reaches kick-off and plays, from Random and from the picker (Real Madrid v Bayern Munich with their ESPN squads). Without `champions` the three tables keep the disc's clubs, as before.
 
 Each club's ESPN team comes from the snapshot, which pairs UEFA's ids with ESPN's; a club the snapshot does not pair is matched by name among the ESPN teams of its own country only (so Dinamo Zagreb never becomes Dinamo Moscow). Squads and lineups come from the club's own ESPN league. The league's own clubs are never placed twice, and a club ESPN has no team or squad for is skipped with a status line, the next one taking its place. With `--fill-nations` too, the clubs are placed first and the nations fill the national rows. `sports.clubs.fetch_top_clubs` is the same step for library callers, gated by the patcher's `supports_club_fill`.
+
+### Other hockey leagues
+
+The four hockey games (`nhl94-genesis`, `nhl94-snes`, `nhl05-ps2`, `nhl07-psp`) take their clubs from another league, or several, instead of the NHL: `fetch --provider ahl`, `--provider liiga`, `--provider liiga,shl`. Each club plays as itself, with its own name, abbreviation, arena, logo, roster, photos and season stats, and today's NHL (from ESPN) fills the slots left. Every player's ratings rank against his own league, so the Liiga's leading scorer plays like the NHL's.
+
+| Provider | League | Source |
+| --- | --- | --- |
+| `ahl` | American Hockey League | HockeyTech, the feed the AHL's site reads |
+| `liiga` | Liiga (Finland) | liiga.fi's own API (its teams list lags a season, so the clubs come from the season's games) |
+| `shl` | SHL (Sweden), current season only | shl.se's own API; logos from TheSportsDB, as the SHL's are SVG |
+| `ohl`, `whl`, `qmjhl`, `echl` | the CHL's three leagues and the ECHL | HockeyTech, as the AHL (not yet checked in an emulator) |
+
+An AHL club takes its NHL parent club's slot (the Marlies Toronto's, the Checkers Florida's). Every other league's clubs take the slots in order, league by league as named and by name within one. More clubs than the game has slots stops the patch with the clubs left out named; `--slot-map` places clubs by hand. The Liiga and the SHL have no line positions for most forwards: a third of each club's forwards play centre (the most faceoffs a game in the Liiga, the most assists in the SHL and for HockeyTech's "F"), the rest the wing their stick suits. Liiga and SHL clubs go by their name where a game shows a city (two share Tampere, two Helsinki); AHL clubs by their city, or by their nickname where the city is too long. No league sends colours: each club's are read off its logo (needs the `images` extra).
+
+In the 16-bit games a club gets its city, nickname, arena and abbreviation, its logo on the menus and at centre ice, and banners and uniforms in its logo's colours. In NHL 2005 and NHL 07 it gets its names in the team tables and the front end's strings, its crest on the menus and at centre ice, and its two jerseys drawn on Detroit's (the cleanest on the disc, nothing written down the front) in its logo's main colour with its crest.
+
+Checked in emulators (mednafen for the 16-bit games, PPSSPP for NHL 07, PCSX2 for NHL 2005) with 10 or more clubs of each of the AHL, the Liiga and the SHL: logos, names, rosters, photos and in-game uniforms.
 
 ## Library
 
