@@ -48,6 +48,9 @@ class Patcher(ABC):
     #: by index); the app maps only that many teams. None: no limit known.
     team_slots: int | None = None
     providers: tuple[str, ...] = ()
+    #: Among `providers`, the other leagues a patch can take its clubs from,
+    #: several at once (`provider="liiga,shl"`).
+    league_providers: tuple[str, ...] = ()
 
     #: `patch(kits=...)` is understood. Absent or True draws every mapped
     #: team's kits from its colours (`core.kits.default_kits`); False keeps the
@@ -102,11 +105,22 @@ class Patcher(ABC):
         free of side effects — a sports client creates its cache directory from
         its constructor, so this can raise `StorageError`.
         """
-        if provider is not None and provider not in self.providers:
-            supported = ", ".join(self.providers) or "none"
+        names = [part.strip() for part in (provider or "").split(",") if part.strip()]
+        for name in names:
+            if name not in self.providers:
+                supported = ", ".join(self.providers) or "none"
+                raise CapabilityError(
+                    f"{self._subject()} does not support provider {name!r}. Supported: {supported}"
+                )
+        #: The other leagues whose clubs the patch lays over the game's slots,
+        #: today's NHL (`provider`) filling the rest.
+        self.leagues = tuple(name for name in names if name in self.league_providers)
+        if self.leagues and len(self.leagues) != len(names):
             raise CapabilityError(
-                f"{self._subject()} does not support provider {provider!r}. Supported: {supported}"
+                "The NHL fill always comes from ESPN; name only the leagues, e.g. liiga,shl"
             )
+        if self.leagues:
+            provider = self.providers[0]
         self.cache_dir = Path(cache_dir)
         self.provider = provider or (self.providers[0] if self.providers else None)
         self.on_status = on_status
@@ -138,7 +152,7 @@ class Patcher(ABC):
         if self.requires_slot_mapping:
             if not slot_mapping:
                 raise CapabilityError(f"{self._subject()} requires a slot mapping")
-        elif slot_mapping:
+        elif slot_mapping and not getattr(self, "leagues", ()):
             raise CapabilityError(
                 f"{self._subject()} does not use slot mappings; it maps teams automatically"
             )

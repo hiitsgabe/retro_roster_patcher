@@ -325,3 +325,39 @@ def test_iss_deluxe_writes_the_formations_real_clubs_use():
         "5-4-1",
         "4-2-4",
     )
+
+
+class LeaguePatcher(FakePatcher):
+    game_id = "fake-leagues"
+    providers = ("espn", "nhl", "liiga", "shl")
+    league_providers = ("liiga", "shl")
+
+
+def test_a_comma_list_of_leagues_is_split():
+    patcher = LeaguePatcher(cache_dir="/tmp/cache", provider="liiga, shl")
+    assert patcher.leagues == ("liiga", "shl")
+    assert patcher.provider == "espn"
+
+
+def test_a_plain_provider_names_no_leagues():
+    assert LeaguePatcher(cache_dir="/tmp/cache", provider="nhl").leagues == ()
+    assert LeaguePatcher(cache_dir="/tmp/cache").leagues == ()
+
+
+def test_an_unknown_league_in_the_list_is_rejected():
+    with pytest.raises(CapabilityError, match="'khl'"):
+        LeaguePatcher(cache_dir="/tmp/cache", provider="liiga,khl")
+
+
+def test_espn_with_a_league_is_rejected():
+    with pytest.raises(CapabilityError, match="always comes from ESPN"):
+        LeaguePatcher(cache_dir="/tmp/cache", provider="liiga,espn")
+
+
+def test_a_slot_map_is_accepted_with_leagues():
+    patcher = LeaguePatcher(cache_dir="/tmp/cache", provider="liiga")
+    patcher.check_slot_mapping([SlotMapping(slot_index=0, team_id=1)])
+    with pytest.raises(CapabilityError):
+        LeaguePatcher(cache_dir="/tmp/cache").check_slot_mapping(
+            [SlotMapping(slot_index=0, team_id=1)]
+        )
