@@ -25,6 +25,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
+from typing import Any
 
 from ..formats.ea_strings import StringTableError, build_table, ea_hash, parse_table
 from ..formats.ea_tdb import TDBFile, bigf_parse, refpack_compress, refpack_decompress
@@ -69,6 +70,22 @@ ALL_STARS: Mapping[int, Identity] = {
 #: A game's All-Star strings: `{slot: {string id: part}}`, the part naming an
 #: `Identity` field (`full`, `abbr`, `city`, `nick`).
 AllStarStrings = Mapping[int, Mapping[int, str]]
+
+
+def club_identity(team: Any) -> Identity:
+    """A club from another league (`Team.league`) as a game's rename takes it."""
+    from .league_slots import BY_NAME
+    from .text import to_ascii
+
+    city = to_ascii(team.nickname if team.league in BY_NAME else team.city)
+    return Identity(
+        to_ascii(team.name),
+        city or to_ascii(team.name),
+        to_ascii(team.nickname or team.name),
+        to_ascii(team.code).upper()[:4],
+        to_ascii(team.arena),
+        to_ascii(team.city),
+    )
 
 
 def plain(text: object) -> str:

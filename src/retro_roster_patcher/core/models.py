@@ -108,6 +108,9 @@ class MappedRosters:
 
     game_id: str
     teams: dict[int, Any] = field(default_factory=dict)
+    #: By slot, the club from another league that takes it, for a game whose
+    #: records do not carry their team.
+    clubs: dict[int, Any] = field(default_factory=dict)
 
     def require_game(self, game_id: str) -> None:
         """Raise `MappingError` unless these rosters were mapped for `game_id`.

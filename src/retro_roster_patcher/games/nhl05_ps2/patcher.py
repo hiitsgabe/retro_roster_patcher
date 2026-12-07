@@ -41,7 +41,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from ...core import hockey_ratings, nhl_career
+from ...core import hockey_ratings, league_slots, nhl_career
 from ...core.assets import crest_png
 from ...core.concurrency import parallel_map
 from ...core.errors import ApiError, CapabilityError, RomError, as_rom_error
@@ -56,12 +56,13 @@ from ...core.models import (
     SlotMapping,
     StatusFn,
 )
+from ...core.nhl_clubs import club_identity
 from ...core.patcher import Patcher
 from ...core.registry import register
 from ...formats.ea_tdb import TDBFile, TDBTable, bigf_parse
 from ...sports import _http
 from ...sports.espn import EspnClient
-from ...sports.models import League, LeagueData, Player, TeamRoster
+from ...sports.models import League, LeagueData, Player, Team, TeamRoster
 from ...sports.nhl import NhlApiClient, current_season
 from ..nhl07_psp.rom_writer import iso_entry, write_in_place
 from ..nhl94_snes.identity import club_code
@@ -69,6 +70,7 @@ from ..nhl94_snes.identity import logo_url as club_logo_url
 from . import faces, ice, jerseys, logos, looks, portraits, saves, screens, teams, wordmarks
 from .models import (
     ALL_STAR_SLOTS,
+    MODERN_NHL_TO_NHL05,
     NAMED_SLOT_COUNT,
     NHL05_TEAM_NAMES,
     PATCHABLE_SLOT_COUNT,
@@ -297,7 +299,7 @@ class _MasterTables:
     platform="ps2",
     sport="hockey",
     requires_slot_mapping=False,
-    providers=("espn", "nhl"),
+    providers=("espn", "nhl", *league_slots.PROVIDERS),
 )
 class NHL05PS2Patcher(Patcher):
     """Teams map to ROM slots by abbreviation, so no manual mapping step.
@@ -311,6 +313,7 @@ class NHL05PS2Patcher(Patcher):
 
     #: Screen art `patch(images={name: png})` can replace; `export_images`
     #: writes the disc's current art for each. See `screens.SLOTS`.
+    league_providers = league_slots.PROVIDERS
     image_slots: tuple[str, ...] = screens.IMAGE_SLOT_NAMES
 
     def __init__(
@@ -442,6 +445,18 @@ class NHL05PS2Patcher(Patcher):
                 )
             )
 
+        name = "NHL"
+        if self.leagues:
+            self.status(f"Fetching {', '.join(n.upper() for n in self.leagues)}...")
+            foreign = league_slots.fetch(
+                self.leagues, season, str(self.cache_dir), self.on_status, self._transport
+            )
+            codes = [
+                next(c for c, s in MODERN_NHL_TO_NHL05.items() if s == slot)
+                for slot in range(PATCHABLE_SLOT_COUNT)
+            ]
+            rosters = league_slots.assign(foreign, rosters, codes, self.mapper.get_team_slot)
+            name = " + ".join(league_slots.NAMES[n] for n in self.leagues)
         free_agents = self._fetch_free_agents(season)
         if on_progress is not None:
             on_progress(1.0, "Complete")
@@ -452,7 +467,7 @@ class NHL05PS2Patcher(Patcher):
         return LeagueData(
             league=League(
                 id=0,
-                name="NHL",
+                name=name,
                 country="USA",
                 country_code="US",
                 logo_url="",
@@ -517,19 +532,28 @@ class NHL05PS2Patcher(Patcher):
         self.check_slot_mapping(slot_mapping)
         # Every fetched player is the league each one's ratings rank against
         # (`stat_mapper.SOURCES`), those whose team has no slot among them.
-        league = hockey_ratings.League.from_lines(
-            (
-                (player, (roster.extra.get("leaders") or {}).get(str(player.id)) or {})
-                for roster in data.teams
-                for player in roster.players
-            ),
-            SOURCES,
-        )
+        leagues = {
+            key: hockey_ratings.League.from_lines(
+                (
+                    (player, (roster.extra.get("leaders") or {}).get(str(player.id)) or {})
+                    for roster in data.teams
+                    if roster.team.league == key
+                    for player in roster.players
+                ),
+                SOURCES,
+            )
+            for key in {roster.team.league for roster in data.teams} | {""}
+        }
+        league = leagues[""]
         teams: dict[int, list[NHL05PlayerRecord]] = {}
+        clubs: dict[int, Team] = {}
         for roster in data.teams:
-            slot = self.mapper.get_team_slot(roster.team.code)
+            slot = self.mapper.get_team_slot(roster.team.slot_code or roster.team.code)
             if slot is None or not 0 <= slot < PATCHABLE_SLOT_COUNT:
                 continue
+            league = leagues[roster.team.league]
+            if roster.team.league:
+                clubs[slot] = roster.team
             leaders = roster.extra.get("leaders") or {}
             # Everyone, best first: the writer splits goalies from skaters and
             # fills each kind's rows in list order, and the players a club has
@@ -568,6 +592,7 @@ class NHL05PS2Patcher(Patcher):
                 continue
             teams[slot] = records
 
+        league = leagues[""]
         free = (data.league.extra or {}).get("free_agents") or {}
         if free.get("players"):
             lines = free.get("stats") or {}
@@ -584,7 +609,7 @@ class NHL05PS2Patcher(Patcher):
                 )
                 for raw in free["players"]
             ]
-        return MappedRosters(game_id=self.game_id, teams=teams)
+        return MappedRosters(game_id=self.game_id, teams=teams, clubs=clubs)
 
     def patch(
         self,
@@ -654,7 +679,11 @@ class NHL05PS2Patcher(Patcher):
             if options.get("portraits", True):
                 self._lend_portraits(writer, tables)
 
-            renamed = teams.rename_tables(tables.tdb, rosters.teams)
+            renamed = teams.rename_tables(
+                tables.tdb,
+                rosters.teams,
+                {slot: club_identity(club) for slot, club in rosters.clubs.items()},
+            )
             for rename in renamed:
                 self.status(f"Club renamed: {rename.old.full} is now {rename.new.full}")
             if options.get("jerseys", True):
@@ -963,8 +992,11 @@ class NHL05PS2Patcher(Patcher):
             url = team.logo_url
             if not url and self.provider == "nhl":
                 url = club_logo_url(club_code(team.code) or team.code)
-            if slot is not None and slot in rosters.teams and url:
+            if slot is not None and slot in rosters.teams and slot not in rosters.clubs and url:
                 urls[slot] = url
+        for slot, club in rosters.clubs.items():
+            if club.logo_url and slot in rosters.teams:
+                urls[slot] = club.logo_url
         return urls
 
     def _write_logos(self, writer: NHL05PS2RomWriter, rosters: MappedRosters) -> dict[int, bytes]:

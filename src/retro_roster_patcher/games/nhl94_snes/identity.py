@@ -71,6 +71,7 @@ import struct
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 
+from ...core import league_slots
 from ...core.errors import RomError
 from ...core.logo_colors import colors
 from ...core.text import to_ascii
@@ -147,8 +148,6 @@ def club_code(code: str) -> str | None:
 
 #: The longest city Game Setup's Home and Visitor rows hold ("Philadelphia").
 CITY_MAX = 12
-#: The leagues whose clubs are known by name rather than by city.
-BY_NAME = ("liiga", "shl")
 
 
 def foreign_club(team: Team, logo: bytes | None = None) -> tuple[str, Club]:
@@ -161,7 +160,7 @@ def foreign_club(team: Team, logo: bytes | None = None) -> tuple[str, Club]:
         main, other = colors(logo)
     # European clubs go by their names, and two can share a city (Tappara and
     # Ilves are both Tampere's); the North American leagues' by their cities.
-    named = team.nickname if team.league in BY_NAME else team.city
+    named = team.nickname if team.league in league_slots.BY_NAME else team.city
     city = to_ascii(named or team.name)
     host = CLUBS.get(club_code(team.slot_code) or "")
     club = Club(

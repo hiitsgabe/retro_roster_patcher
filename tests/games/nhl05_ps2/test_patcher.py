@@ -212,8 +212,11 @@ def test_the_game_needs_no_slot_mapping():
     assert NHL05PS2Patcher.requires_slot_mapping is False
 
 
-def test_both_providers_are_offered():
-    assert NHL05PS2Patcher.providers == ("espn", "nhl")
+def test_both_providers_and_the_other_leagues_are_offered():
+    assert NHL05PS2Patcher.providers == (
+        "espn", "nhl", "ahl", "ohl", "whl", "qmjhl", "echl", "liiga", "shl",
+    )  # fmt: skip
+    assert NHL05PS2Patcher.league_providers == NHL05PS2Patcher.providers[2:]
 
 
 def test_the_default_provider_is_espn(tmp_path):
@@ -1362,3 +1365,45 @@ def test_every_written_bio_reaches_the_face_step_in_its_shade(tmp_path, monkeypa
     assert len(seen) == len(default_teams()) * 22
     assert set(seen.values()) <= set(looks.SKIN_VALUES)
     assert 5 in seen.values() or 6 in seen.values()
+
+
+PROVIDENCE = Team(
+    id=309,
+    name="Providence Bruins",
+    code="PRO",
+    league="ahl",
+    slot_code="BOS",
+    city="Providence",
+    nickname="Bruins",
+    arena="AMP Arena",
+)
+
+
+def test_a_club_from_another_league_takes_its_slot_and_its_name(tmp_path):
+    # The fixture's FNME holds 15 letters; the disc's 31.
+    hershey = Team(id=319, name="Hershey Bears", code="HER", league="ahl", slot_code="BOS")
+    teams = [t for t in default_teams() if t.code != "BOS"] + [hershey]
+    _, out = patched(tmp_path, data=league(teams=teams))
+    reader = NHL05PS2RomReader(str(out))
+    assert reader.load()
+    slots = {slot.index: slot for slot in reader.get_info(deep=True).team_slots}
+    assert slots[2].name == "Hershey Bears"
+
+
+def test_map_rosters_keeps_the_club_of_each_slot_another_league_took(tmp_path):
+    teams = [t for t in default_teams() if t.code != "BOS"] + [PROVIDENCE]
+    mapped = build(tmp_path, FakeApi()).map_rosters(league(teams=teams))
+    assert mapped.clubs == {2: PROVIDENCE}
+    assert mapped.teams[2]
+
+
+def test_fetch_with_a_league_lays_its_clubs_over_the_slots(tmp_path, monkeypatch):
+    from retro_roster_patcher.core import league_slots
+
+    foreign = league(teams=[PROVIDENCE]).teams
+    monkeypatch.setattr(league_slots, "fetch", lambda names, season, *a, **k: foreign)
+    patcher = build(tmp_path, FakeApi(), provider="ahl")
+    data = patcher.fetch(season=2026)
+    by_slot = {r.team.slot_code: r.team for r in data.teams}
+    assert by_slot["BOS"].name == "Providence Bruins"
+    assert data.league.name == "AHL"
