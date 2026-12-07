@@ -63,7 +63,10 @@ def test_list_without_json_prints_a_table(capsys):
     # below have to be updated with it. Pinning two lines rather than the whole
     # blob narrows that coupling; it does not remove it.
     assert lines[0] == "GAME               PLATFORM  SPORT       SLOT-MAP  PROVIDERS"
-    assert "nhl94-genesis      genesis   hockey      no        espn,nhl" in lines
+    assert (
+        "nhl94-genesis      genesis   hockey      no        "
+        "espn,nhl,ahl,ohl,whl,qmjhl,echl,liiga,shl" in lines
+    )
 
 
 def test_analyze_identifies_a_synthetic_nhl94_rom(tmp_path, cache, capsys):

@@ -177,7 +177,7 @@ def give_homes(
 
 
 def _replacements(renames: Iterable[Rename], spellings: Mapping[int, str]) -> dict[str, str]:
-    out = {}
+    out: dict[str, str] = {}
     for r in renames:
         # The short nickname the front end also shows ("Ducks", "Leafs").
         short = r.old.nick.split()[-1] if " " in r.old.nick else ""
