@@ -46,6 +46,7 @@ from ...core.assets import crest_png
 from ...core.concurrency import parallel_map
 from ...core.errors import ApiError, CapabilityError, RomError, as_rom_error
 from ...core.headshots import load_headshot, measure_faces
+from ...core.logo_colors import colors
 from ...core.models import (
     MappedRosters,
     PartialFn,
@@ -687,7 +688,7 @@ class NHL05PS2Patcher(Patcher):
             for rename in renamed:
                 self.status(f"Club renamed: {rename.old.full} is now {rename.new.full}")
             if options.get("jerseys", True):
-                jerseys.limit(tables.tdb, [r.slot for r in renamed])
+                jerseys.limit(tables.tdb, [r.slot for r in renamed], rosters.clubs)
 
             self.status("Rebuilding DB.VIV...")
             writer.rebuild_and_write(
@@ -707,7 +708,7 @@ class NHL05PS2Patcher(Patcher):
             if crests and renamed:
                 self._write_ice(writer, ice.logo_ids(master_tdb, [r.slot for r in renamed]), crests)
             if options.get("jerseys", True) and renamed:
-                self._write_jerseys(writer, [r.slot for r in renamed], crests)
+                self._write_jerseys(writer, [r.slot for r in renamed], crests, rosters.clubs)
             if pictures:
                 self._write_images(writer, pictures)
             self._own_save_folder(writer)
@@ -1041,9 +1042,15 @@ class NHL05PS2Patcher(Patcher):
         self.status(f"Centre ice redrawn: {len(drawn)} of {len(wanted)}")
 
     def _write_jerseys(
-        self, writer: NHL05PS2RomWriter, renamed: list[int], crests: Mapping[int, bytes]
+        self,
+        writer: NHL05PS2RomWriter,
+        renamed: list[int],
+        crests: Mapping[int, bytes],
+        clubs: Mapping[int, Team] | None = None,
     ) -> None:
-        """The renamed clubs' jerseys and menu pictures (`jerseys`), in place."""
+        """The renamed clubs' jerseys and menu pictures (`jerseys`), in place;
+        a club from another league (`clubs`) in its logo's colour, drawn on
+        its slot's jerseys."""
         with open(writer.output_path, "r+b") as f:
             uniforms, pictures = iso_entry(f, jerseys.ARCHIVE), iso_entry(f, jerseys.PICTURES)
             if uniforms is None or pictures is None:
@@ -1052,7 +1059,11 @@ class NHL05PS2Patcher(Patcher):
             for entry, _ in (uniforms, pictures):
                 f.seek(entry.extent.offset)
                 before.append(f.read(entry.extent.size))
-            *after, changed, drawn = jerseys.dress(before[0], before[1], renamed, crests)
+            colours = {
+                slot: _rgb(colors(crests[slot])[0]) for slot in clubs or {} if slot in crests
+            }
+            others = jerseys.styles(colours, lambda slot: jerseys.torsos(before[0], slot))
+            *after, changed, drawn = jerseys.dress(before[0], before[1], renamed, crests, others)
             for (entry, _), old, new in zip((uniforms, pictures), before, after, strict=True):
                 if new != old:
                     f.seek(entry.extent.offset)
@@ -1571,3 +1582,7 @@ class NHL05PS2Patcher(Patcher):
         elif player.skater_attrs is not None:
             if roster_slot.spai_index is not None:
                 writer.write_skater_attrs(tables.tdb, roster_slot.spai_index, player.skater_attrs)
+
+
+def _rgb(value: str) -> tuple[int, int, int]:
+    return int(value[0:2], 16), int(value[2:4], 16), int(value[4:6], 16)

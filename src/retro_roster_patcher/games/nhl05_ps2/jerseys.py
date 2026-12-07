@@ -35,7 +35,7 @@ from __future__ import annotations
 
 import io
 import struct
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Union
 
@@ -143,22 +143,30 @@ def redraw_pictures(
 
 
 def dress(
-    jerseys: bytes, pictures: bytes, slots: list[int], crests: Mapping[int, bytes]
+    jerseys: bytes,
+    pictures: bytes,
+    slots: list[int],
+    crests: Mapping[int, bytes],
+    others: Mapping[int, Restyle] | None = None,
 ) -> tuple[bytes, bytes, int, int]:
     """Each club among `slots` dressed in `JERSEYS.VIV` and `JERAPT.VIV`: the
     `CLASSICS` it wears, and the `RESTYLED` jerseys drawn with its crest
     (none without one). Returns both archives, the jerseys changed and the
-    menu pictures drawn."""
+    menu pictures drawn. `others`: the styles of the slots clubs from other
+    leagues take, drawn instead of the slot's classics or restyle."""
     moves: dict[int, dict[int, tuple[int, int]]] = {}
     drawings: dict[tuple[str, int], Drawing] = {}
+    others = others or {}
     for slot in slots:
+        if slot in others:
+            continue
         for (art, abbr, n), (src_art, src_abbr, src_n) in CLASSICS.get(slot, ()):
             moves.setdefault(art, {})[n] = (src_art, src_n)
             drawings[(abbr, n)] = (src_abbr, src_n)
     jerseys, changed = share(jerseys, moves)
     entries = {e.name.lower(): e for e in bigf_parse(pictures)}
     for slot in slots:
-        style, crest = RESTYLED.get(slot), crests.get(slot)
+        style, crest = others.get(slot) or RESTYLED.get(slot), crests.get(slot)
         if style is None or crest is None:
             continue
         jerseys, drawn = restyle(jerseys, style, crest)
@@ -243,6 +251,68 @@ RESTYLED: Mapping[int, Restyle] = {
         ALL_STAR_PICTURE_LETTERING,
     ),
 }
+
+#: A jersey's main colour: the hue bin (of 36) most of its strongly coloured
+#: pixels fall in, when at least this share of its pixels do.
+HUE_BINS = 36
+MAIN_SHARE = 0.03
+
+
+def template(torsos: Iterable[Image.Image]) -> tuple[float, int] | None:
+    """The main colour of a slot's jerseys: its hue (0-1) and the mean
+    lightness (`V`, 0-255) of its pixels; None for jerseys coloured too little
+    to recolour by hue (black, white and grey ones)."""
+    counts = [0] * HUE_BINS
+    lights: list[list[int]] = [[] for _ in range(HUE_BINS)]
+    total = 0
+    for torso in torsos:
+        rgba = torso.convert("RGBA")
+        h, s, v = (c.tobytes() for c in rgba.convert("RGB").convert("HSV").split())
+        for hh, ss, vv, aa in zip(h, s, v, rgba.getchannel("A").tobytes(), strict=True):
+            if aa < 128:
+                continue
+            total += 1
+            if ss >= 100 and vv >= 40:
+                k = hh * HUE_BINS // 256
+                counts[k] += 1
+                lights[k].append(vv)
+    best = max(range(HUE_BINS), key=counts.__getitem__)
+    if not total or counts[best] < MAIN_SHARE * total:
+        return None
+    return (best + 0.5) / HUE_BINS, round(sum(lights[best]) / len(lights[best]))
+
+
+def torsos(archive: bytes, art: int) -> list[Image.Image]:
+    """The `TORS` of each jersey (0 and 1) art id `art` has in `JERSEYS.VIV`."""
+    entries = {e.name: e for e in bigf_parse(archive)}
+    out = []
+    for n in (0, 1):
+        entry = entries.get(PARTS[0].format(art, n))
+        if entry is None:
+            continue
+        try:
+            data = refpack_decompress(archive[entry.offset : entry.offset + entry.size])
+            out.append(ssh.decode(data, "TORS"))
+        except (EaTdbError, ValueError, IndexError):
+            continue
+    return out
+
+
+def styles(
+    colours: Mapping[int, tuple[int, int, int]], torsos: Callable[[int], list[Image.Image]]
+) -> dict[int, Restyle]:
+    """For each slot a club from another league takes, its own two jerseys
+    (away 0 and home 1, art id the slot's) drawn from the slot's in the club's
+    colour; a slot whose jerseys `template` cannot read keeps them."""
+    from .logos import SLOT_FILES
+
+    out = {}
+    for slot, colour in colours.items():
+        found = template(torsos(slot))
+        if found is not None and 0 <= slot < len(SLOT_FILES):
+            out[slot] = Restyle(slot, SLOT_FILES[slot], (0, 1), found[0], colour, found[1])
+    return out
+
 
 #: Where the template's art sits on the 512x512 `TORS` (shared by every
 #: jersey: one model): the chest crest, a clean patch of the back the same size
@@ -520,13 +590,17 @@ def restyle(archive: bytes, style: Restyle, crest: bytes) -> tuple[bytes, int]:
     return bytes(out), drawn
 
 
-def limit(tdb: TDBFile, slots: list[int]) -> None:
-    """Each restyled club among `slots` offers its drawn jerseys alone (STEA
+def limit(tdb: TDBFile, slots: list[int], others: Iterable[int] = ()) -> None:
+    """Each restyled club among `slots`, and each club from another league
+    (`others`, drawn on the slot's two), offers its drawn jerseys alone (STEA
     `JRSY`)."""
+    others = set(others)
     stea = tdb.get_table("STEA")
     if stea is None:
         return
     for i in range(min(stea.num_records, stea.capacity)):
         slot = stea.read_record(i).get("INDX")
-        if isinstance(slot, int) and slot in slots and slot in RESTYLED:
+        if isinstance(slot, int) and slot in others:
+            stea.write_record(i, {"JRSY": 2})
+        elif isinstance(slot, int) and slot in slots and slot in RESTYLED:
             stea.write_record(i, {"JRSY": len(RESTYLED[slot].jerseys)})

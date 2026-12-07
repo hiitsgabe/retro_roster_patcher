@@ -121,3 +121,11 @@ def test_a_menu_picture_is_drawn_at_its_own_size():
     copy = screens.Copy(jerseys.PICTURES, e.name, f"{name}.msh", "1")
     out = screens.read_picture(edited[e.offset : e.offset + e.size], copy)
     assert out.size == (128, 128) and max(out.getpixel((5, 5))[:3]) < 60
+
+
+def test_torsos_reads_a_slots_jerseys_from_the_archive():
+    archive = _archive({"uni004_0.msh": _packed(_uniform()), "uni004_1.msh": _packed(_uniform())})
+    found = jerseys.torsos(archive, 4)
+    assert [t.size for t in found] == [(256, 256), (256, 256)]
+    assert found[0].getpixel((5, 5))[:3] == BRICK[:3]
+    assert jerseys.torsos(archive, 5) == []

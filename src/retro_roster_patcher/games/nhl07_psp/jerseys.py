@@ -30,13 +30,14 @@ from ..nhl05_ps2.jerseys import (
     restyle_picture,
     restyle_torso,
     share,
+    styles,
 )
 from . import screens
 
 if TYPE_CHECKING:
     from PIL import Image
 
-__all__ = ["ARCHIVE", "BH_NAME", "PICTURES", "dress", "limit", "restyle"]
+__all__ = ["ARCHIVE", "BH_NAME", "PICTURES", "dress", "limit", "restyle", "styles", "torsos"]
 
 ARCHIVE = "PSP_GAME/USRDIR/GAMEDATA/JERSEYS.VIV"
 PICTURES = "PSP_GAME/USRDIR/FE/JERAPT.VIV"
@@ -94,6 +95,27 @@ def _uniform(data: bytes, style: Restyle, crest: bytes, colours: int) -> bytes:
     return shpm.build(parsed)
 
 
+def torsos(archive: bytes, art: int) -> list[Image.Image]:
+    """The `TORS` of each jersey (0 and 1) art id `art` has in `JERSEYS.VIV`."""
+    entries = {e.name: e for e in bigf_parse(archive)}
+    out = []
+    for n in (0, 1):
+        entry = entries.get(PARTS[0].format(art, n))
+        if entry is None:
+            continue
+        try:
+            data = refpack_decompress(archive[entry.offset : entry.offset + entry.size])
+            shapes = shpm.parse(data).shapes
+            out += [
+                shpm.decode_shape(shape)[0]
+                for shape in shapes
+                if shape.name.rstrip(b" \0") == b"TORS"
+            ]
+        except (EaTdbError, shpm.ShpmError, ValueError, IndexError):
+            continue
+    return out
+
+
 def restyle(archive: bytes, style: Restyle, crest: bytes) -> tuple[bytes, int]:
     """`archive` (`JERSEYS.VIV`) with the style's jerseys drawn in place, and
     how many. A jersey whose uniform fits its member at no palette size stays
@@ -140,22 +162,30 @@ def restyle(archive: bytes, style: Restyle, crest: bytes) -> tuple[bytes, int]:
 
 
 def dress(
-    jerseys: bytes, pictures: bytes, slots: list[int], crests: Mapping[int, bytes]
+    jerseys: bytes,
+    pictures: bytes,
+    slots: list[int],
+    crests: Mapping[int, bytes],
+    others: Mapping[int, Restyle] | None = None,
 ) -> tuple[bytes, bytes, int, int]:
     """Each club among `slots` dressed in `JERSEYS.VIV` and `JERAPT.VIV`: the
     `CLASSICS` it wears, and the `RESTYLED` jerseys drawn with its crest
     (none without one). Returns both archives, the jerseys changed and the
-    menu pictures drawn."""
+    menu pictures drawn. `others`: the styles of the slots clubs from other
+    leagues take, drawn instead of the slot's classics or restyle."""
     moves: dict[int, dict[int, tuple[int, int]]] = {}
     drawings: dict[tuple[str, int], Drawing] = {}
+    others = others or {}
     for slot in slots:
+        if slot in others:
+            continue
         for (art, abbr, n), (src_art, src_abbr, src_n) in CLASSICS.get(slot, ()):
             moves.setdefault(art, {})[n] = (src_art, src_n)
             drawings[(abbr, n)] = (src_abbr, src_n)
     jerseys, changed = share(jerseys, moves, PARTS)
     entries = {e.name.lower(): e for e in bigf_parse(pictures)}
     for slot in slots:
-        style, crest = RESTYLED.get(slot), crests.get(slot)
+        style, crest = others.get(slot) or RESTYLED.get(slot), crests.get(slot)
         if style is None or crest is None:
             continue
         jerseys, drawn = restyle(jerseys, style, crest)
