@@ -72,8 +72,11 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 
 from ...core.errors import RomError
+from ...core.logo_colors import colors
+from ...core.text import to_ascii
 from ...formats import ea_huff, snes
 from ...formats.ea_tdb import EaTdbError, refpack_compress, refpack_decompress
+from ...sports.models import Team
 from . import league, portraits
 from .models import MODERN_NHL_TO_NHL94, NHL94TeamRecord
 
@@ -140,6 +143,27 @@ def club_code(code: str) -> str | None:
     """The `CLUBS` key for a provider's team code, or None."""
     code = ALIASES.get(code.upper(), code.upper())
     return code if code in CLUBS else None
+
+
+def foreign_club(team: Team, logo: bytes | None = None) -> tuple[str, Club]:
+    """The HUD code and `Club` of a club from another league (`team.league`),
+    from its own names and its logo's colours; its conference is that of the
+    NHL club whose slot it took."""
+    if team.color:
+        main, other = team.color, team.alternate_color or "FFFFFF"
+    else:
+        main, other = colors(logo)
+    city = to_ascii(team.city or team.name)
+    host = CLUBS.get(club_code(team.slot_code) or "")
+    club = Club(
+        city,
+        to_ascii(team.nickname or team.short_name or team.name),
+        to_ascii(team.arena) or city,
+        main,
+        other,
+        host.east if host is not None else True,
+    )
+    return to_ascii(team.code).upper()[:3], club
 
 
 def logo_url(code: str) -> str:

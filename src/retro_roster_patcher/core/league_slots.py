@@ -20,6 +20,8 @@ from ..sports.shl import ShlClient
 from .errors import CapabilityError
 
 PROVIDERS = (*LEAGUES, "liiga", "shl")
+NAMES = {"ahl": "AHL", "ohl": "OHL", "whl": "WHL", "qmjhl": "QMJHL", "echl": "ECHL"}
+NAMES |= {"liiga": "Liiga", "shl": "SHL"}
 
 
 def client(
@@ -32,6 +34,29 @@ def client(
     if name == "shl":
         return ShlClient(cache_dir, on_status, transport)
     raise ValueError(f"No client for league {name!r}")
+
+
+def fetch(
+    names: Sequence[str],
+    season: int,
+    cache_dir: str,
+    on_status: Callable[[str], None] | None = None,
+    transport: Any = None,
+) -> list[TeamRoster]:
+    """Every club of the leagues `names`, each with its squad and its season's
+    lines (`extra["leaders"]`, the NHL client's keys)."""
+    rosters = []
+    for name in names:
+        source = client(name, cache_dir, on_status, transport)
+        for team in source.teams(season):
+            rosters.append(
+                TeamRoster(
+                    team=team,
+                    players=source.squad(team, season),
+                    extra={"leaders": source.leaders(team, season)},
+                )
+            )
+    return rosters
 
 
 def _with_slot(roster: TeamRoster, code: str) -> TeamRoster:

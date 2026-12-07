@@ -12,6 +12,7 @@ import pytest
 from retro_roster_patcher.core.errors import RomError
 from retro_roster_patcher.games.nhl94_genesis import identity
 from retro_roster_patcher.games.nhl94_genesis.rom_reader import NHL94GenesisRomReader
+from retro_roster_patcher.sports.models import Team
 from tests.fixtures import synthetic_rom
 
 
@@ -188,3 +189,42 @@ def test_every_club_plays_in_some_playoff_bracket_of_its_conference(cartridge):
     east = {slot for slot, code in identity.SLOT_CODES.items() if identity.CLUBS[code].east}
     assert all(set(t[:8]) <= east and not set(t[8:]) & east for t in tables)
     assert cartridge[0x17D34:0x17D38] == bytes.fromhex("b47c001f")
+
+
+TAPPARA = Team(
+    id=5,
+    name="Tappara",
+    code="TAP",
+    league="liiga",
+    slot_code="SEA",
+    city="Tampere",
+    nickname="Tappara",
+    arena="Kansi Areena",
+)
+
+
+def test_a_foreign_club_plays_as_itself(cartridge):
+    identity.expand(cartridge)
+    team = identity.of_team(TAPPARA)
+    identity.write(cartridge, {29: team}, print)
+    assert _strings(cartridge, 29) == ["Tampere", "TAP", "Tappara", "Kansi Areena"]
+    assert team.club.east == identity.CLUBS["SEA"].east
+
+
+def test_a_foreign_clubs_letters_are_folded_and_its_code_cut_to_three():
+    team = identity.of_team(replace(TAPPARA, city="Hämeenlinna", code="HV71", arena=""))
+    assert (team.club.city, team.code, team.club.arena) == ("Hameenlinna", "HV7", "Hameenlinna")
+
+
+def test_a_foreign_club_takes_its_logos_colours():
+    pytest.importorskip("PIL")
+    from PIL import Image
+
+    out = io.BytesIO()
+    Image.new("RGB", (32, 32), (200, 30, 30)).save(out, "PNG")
+    team = identity.of_team(TAPPARA, out.getvalue())
+    assert all(abs(a - b) < 24 for a, b in zip(team.color, (200, 30, 30), strict=True))
+
+
+def test_an_nhl_club_is_read_from_the_table_as_before():
+    assert identity.of_team(Team(id=1, name="Kraken", code="SEA")) == identity.identity_of("SEA")

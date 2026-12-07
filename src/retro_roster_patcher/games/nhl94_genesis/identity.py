@@ -44,7 +44,8 @@ from dataclasses import dataclass
 
 from ...core.errors import RomError
 from ...formats import genesis
-from ..nhl94_snes.identity import CLUBS, Club, club_code
+from ...sports.models import Team
+from ..nhl94_snes.identity import CLUBS, Club, club_code, foreign_club
 from .models import MODERN_NHL_TO_NHL94_GEN
 from .rom_reader import POINTER_TABLE_OFFSET as TEAM_TABLE
 from .rom_writer import grow
@@ -213,6 +214,16 @@ def identity_of(
     other = _hex(alternate) or _hex(club.alternate)
     assert main is not None and other is not None
     return Identity(key, club, main, other)
+
+
+def of_team(team: Team, logo: bytes | None = None) -> Identity | None:
+    """`identity_of` for an NHL club; a club from another league as itself."""
+    if not team.league:
+        return identity_of(team.code, team.color, team.alternate_color)
+    code, club = foreign_club(team, logo)
+    main, other = _hex(club.color), _hex(club.alternate)
+    assert main is not None and other is not None
+    return Identity(code, club, main, other)
 
 
 # -- bytes ------------------------------------------------------------------------------

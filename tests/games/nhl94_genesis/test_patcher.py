@@ -186,7 +186,8 @@ def test_the_patcher_is_registered_with_its_capabilities():
     assert cls.platform == "genesis"
     assert cls.sport == "hockey"
     assert cls.requires_slot_mapping is False
-    assert cls.providers == ("espn", "nhl")
+    assert cls.providers == ("espn", "nhl", "ahl", "ohl", "whl", "qmjhl", "echl", "liiga", "shl")
+    assert cls.league_providers == cls.providers[2:]
 
 
 def test_importing_the_package_root_is_what_registers_the_game(tmp_path):
@@ -1133,3 +1134,75 @@ def test_the_suggested_order_maps_to_the_ranked_selection(patcher):
     data.teams[0].players = patcher.suggest_squad_order(data.teams[0])
     given = patcher.map_rosters(data, order_as_given=True).teams[BOS_SLOT]
     assert [r.name for r in given] == [r.name for r in ranked]
+
+
+def _liiga_roster(name="Tappara", slot_code="", points=(20, 10)):
+    team = Team(
+        id=900,
+        name=name,
+        code=name[:3].upper(),
+        league="liiga",
+        slot_code=slot_code,
+        city="Tampere",
+        nickname=name,
+    )
+    players = [
+        Player(id=9000 + k, name=f"L{k}", position="C", number=k + 1) for k in range(len(points))
+    ]
+    leaders = {
+        str(9000 + k): {"GP": 20, "G": p // 2, "A": p - p // 2, "PTS": p}
+        for k, p in enumerate(points)
+    }
+    return TeamRoster(team=team, players=players, extra={"leaders": leaders})
+
+
+def test_fetch_with_a_league_lays_its_clubs_over_the_first_free_slots(tmp_path, monkeypatch):
+    from retro_roster_patcher.core import league_slots
+
+    monkeypatch.setattr(league_slots, "fetch", lambda names, season, *a, **k: [_liiga_roster()])
+    p = NHL94GenesisPatcher(cache_dir=tmp_path / "cache", provider="liiga")
+    p.api = FakeApi(_teams())
+    data = p.fetch(season=2026)
+    by_slot = {r.team.slot_code: r.team for r in data.teams}
+    assert by_slot["ANA"].name == "Tappara"
+    assert by_slot["BOS"].name == "Boston Bruins" and by_slot["CHI"].league == ""
+    assert data.league.name == "Liiga"
+
+
+def test_a_foreign_club_maps_to_the_slot_it_took(patcher):
+    data = LeagueData(
+        league=League(id=0, name="Liiga", season=2026), teams=[_liiga_roster(slot_code="BOS")]
+    )
+    mapped = patcher.map_rosters(data)
+    slot = patcher.mapper.get_team_slot("BOS")
+    assert mapped.teams[slot].team.name == "Tappara"
+
+
+def test_each_league_ranks_against_itself(patcher):
+    nhl = _league_data(
+        [Player(id=k, name=f"N{k}", position="C", number=k + 1) for k in range(2)], code="CHI"
+    )
+    nhl.teams[0].extra["leaders"] = {
+        "0": {"GP": 20, "G": 30, "A": 30, "PTS": 60},
+        "1": {"GP": 20, "G": 15, "A": 15, "PTS": 30},
+    }
+    nhl.teams.append(_liiga_roster(slot_code="BOS"))
+    mapped = patcher.map_rosters(nhl)
+    best_nhl = mapped.teams[patcher.mapper.get_team_slot("CHI")][0]
+    best_liiga = mapped.teams[patcher.mapper.get_team_slot("BOS")][0]
+    assert best_liiga.attributes == best_nhl.attributes
+
+
+def test_a_foreign_club_is_written_as_itself_even_without_logos(patcher):
+    import types
+
+    from retro_roster_patcher.games.nhl94_genesis import identity
+    from retro_roster_patcher.games.nhl94_genesis.models import NHL94GenRoster
+    from tests.games.nhl94_genesis.test_identity import _strings
+
+    cartridge = synthetic_rom.build_nhl94_genesis_cartridge()
+    identity.expand(cartridge)
+    team = _liiga_roster(slot_code="SEA").team
+    rosters = MappedRosters(game_id="nhl94-genesis", teams={29: NHL94GenRoster([], team=team)})
+    patcher._write_identity(types.SimpleNamespace(data=cartridge), rosters, [29], logos=False)
+    assert _strings(cartridge, 29)[:3] == ["Tampere", "TAP", "Tappara"]

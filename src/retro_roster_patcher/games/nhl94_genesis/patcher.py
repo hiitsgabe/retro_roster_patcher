@@ -8,6 +8,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
+from ...core import league_slots
 from ...core.assets import crest_png
 from ...core.concurrency import parallel_map
 from ...core.errors import ApiError, MappingError, RomError, as_rom_error
@@ -65,7 +66,7 @@ def _starting_six_first(ordered: list[Player]) -> list[Player]:
     platform="genesis",
     sport="hockey",
     requires_slot_mapping=False,
-    providers=("espn", "nhl"),
+    providers=("espn", "nhl", *league_slots.PROVIDERS),
 )
 class NHL94GenesisPatcher(Patcher):
     """Teams map to ROM slots by three-letter code, so no manual mapping step.
@@ -76,6 +77,7 @@ class NHL94GenesisPatcher(Patcher):
 
     #: Screen art `patch(images={name: png})` can replace; `export_images`
     #: writes the cartridge's current art for each. See `screens.SLOTS`.
+    league_providers = league_slots.PROVIDERS
     image_slots: tuple[str, ...] = screens.IMAGE_SLOT_NAMES
     fixes: tuple[str, ...] = tuple(FIXES)
     #: `patch` draws each written player's card (Game Setup, Matchups, Player
@@ -188,13 +190,22 @@ class NHL94GenesisPatcher(Patcher):
                 )
             )
 
+        name = "NHL"
+        if self.leagues:
+            self.status(f"Fetching {', '.join(n.upper() for n in self.leagues)}...")
+            foreign = league_slots.fetch(
+                self.leagues, season, str(self.cache_dir), self.on_status, self._transport
+            )
+            codes = [identity.SLOT_CODES[slot] for slot in range(identity.CLUB_SLOTS)]
+            rosters = league_slots.assign(foreign, rosters, codes, self.mapper.get_team_slot)
+            name = " + ".join(league_slots.NAMES[n] for n in self.leagues)
         if on_progress is not None:
             on_progress(1.0, "Complete")
         # No league endpoint for this game, so every field but `season` is synthesised.
         return LeagueData(
             league=League(
                 id=0,
-                name="NHL",
+                name=name,
                 country="USA",
                 country_code="US",
                 logo_url="",
@@ -223,14 +234,19 @@ class NHL94GenesisPatcher(Patcher):
         self.check_slot_mapping(slot_mapping)
         # Every fetched player is the league each one's ratings rank against
         # (`stat_mapper`), those whose team has no slot among them.
-        league = LeagueStats.from_lines(
-            (player, (roster.extra.get("leaders") or {}).get(str(player.id)) or {})
-            for roster in data.teams
-            for player in roster.players
-        )
+        leagues = {
+            key: LeagueStats.from_lines(
+                (player, (roster.extra.get("leaders") or {}).get(str(player.id)) or {})
+                for roster in data.teams
+                if roster.team.league == key
+                for player in roster.players
+            )
+            for key in {roster.team.league for roster in data.teams}
+        }
         teams: dict[int, list[NHL94GenPlayerRecord]] = {}
         for roster in data.teams:
-            slot = self.mapper.get_team_slot(roster.team.code)
+            slot = self.mapper.get_team_slot(roster.team.slot_code or roster.team.code)
+            league = leagues[roster.team.league]
             if slot is None or not 0 <= slot < TEAM_COUNT:
                 continue
             leaders = roster.extra.get("leaders") or {}
@@ -294,19 +310,37 @@ class NHL94GenesisPatcher(Patcher):
         if data is None or not identity.expanded(data):
             return
         teams = {}
-        for slot in targets:
-            club = getattr(rosters.teams[slot], "team", None)
-            if club is not None:
-                team = identity.identity_of(club.code, club.color, club.alternate_color)
-                if team is not None:
-                    teams[slot] = team
+        clubs = {
+            slot: club
+            for slot in targets
+            if (club := getattr(rosters.teams[slot], "team", None)) is not None
+        }
+        # Another league's club takes its colours from its logo, so its logo is
+        # read even when none is drawn.
+        foreign = sorted(slot for slot, club in clubs.items() if club.league)
+        pictures = dict(
+            zip(
+                foreign,
+                parallel_map(
+                    lambda slot: crest_png(
+                        self.assets_dir, clubs[slot].id, clubs[slot].logo_url, self._transport
+                    ),
+                    foreign,
+                ),
+                strict=True,
+            )
+        )
+        for slot, club in clubs.items():
+            team = identity.of_team(club, pictures.get(slot))
+            if team is not None:
+                teams[slot] = team
         if not teams:
             return
         if logos and importlib.util.find_spec("PIL") is None:
             self.status("Pillow is not installed; team logos skipped")
         elif logos:
             self.status("Loading team logos...")
-            slots = sorted(teams)
+            slots = sorted(slot for slot in teams if slot not in pictures)
             pngs = parallel_map(
                 lambda slot: crest_png(
                     self.assets_dir,
@@ -316,7 +350,7 @@ class NHL94GenesisPatcher(Patcher):
                 ),
                 slots,
             )
-            for slot, png in zip(slots, pngs, strict=True):
+            for slot, png in [*zip(slots, pngs, strict=True), *pictures.items()]:
                 teams[slot] = replace(teams[slot], logo=png)
         identity.write(data, teams, self.status)
         self.status(f"Team identity written: {len(teams)}")
