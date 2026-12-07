@@ -218,7 +218,10 @@ def test_the_sport_is_hockey():
 
 
 def test_both_hockey_providers_are_offered():
-    assert NHL07PSPPatcher.providers == ("espn", "nhl")
+    assert NHL07PSPPatcher.providers == (
+        "espn", "nhl", "ahl", "ohl", "whl", "qmjhl", "echl", "liiga", "shl",
+    )  # fmt: skip
+    assert NHL07PSPPatcher.league_providers == NHL07PSPPatcher.providers[2:]
 
 
 def test_no_slot_mapping_is_required():
@@ -1933,3 +1936,35 @@ def test_a_skater_row_with_no_ratings_row_takes_no_one():
     )
     assert pid not in [slot.player_id for slot in skaters]
     assert fixture.rost_position(0, 5) in rows
+
+
+HERSHEY = Team(
+    id=319,
+    name="Hershey Bears",
+    code="HER",
+    league="ahl",
+    slot_code="BOS",
+    city="Hershey",
+    nickname="Bears",
+    logo_url="https://example.invalid/her.png",
+)
+
+
+def test_map_rosters_keeps_the_club_of_each_slot_another_league_took(tmp_path):
+    teams = [t for t in default_teams() if t.code != "BOS"] + [HERSHEY]
+    mapped = build(tmp_path, FakeApi()).map_rosters(league(teams=teams))
+    slot = build(tmp_path, FakeApi()).mapper.get_team_slot("BOS")
+    assert mapped.clubs == {slot: HERSHEY}
+    assert mapped.teams[slot]
+
+
+def test_fetch_with_a_league_lays_its_clubs_over_the_slots(tmp_path, monkeypatch):
+    from retro_roster_patcher.core import league_slots
+
+    foreign = league(teams=[HERSHEY]).teams
+    monkeypatch.setattr(league_slots, "fetch", lambda names, season, *a, **k: foreign)
+    patcher = build(tmp_path, FakeApi(), provider="ahl")
+    data = patcher.fetch(season=2026)
+    by_slot = {r.team.slot_code: r.team for r in data.teams}
+    assert by_slot["BOS"].name == "Hershey Bears"
+    assert data.league.name == "AHL"

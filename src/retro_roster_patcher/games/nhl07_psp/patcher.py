@@ -37,7 +37,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from ...core import hockey_ratings, nhl_career, nhl_clubs
+from ...core import hockey_ratings, league_slots, nhl_career, nhl_clubs
 from ...core.assets import crest_png
 from ...core.concurrency import parallel_map
 from ...core.errors import ApiError, CapabilityError, RomError, as_rom_error
@@ -57,7 +57,7 @@ from ...core.registry import register
 from ...formats.ea_tdb import EaTdbError, TDBFile, TDBTable, bigf_parse
 from ...sports import _http
 from ...sports.espn import EspnClient
-from ...sports.models import League, LeagueData, TeamRoster
+from ...sports.models import League, LeagueData, Team, TeamRoster
 from ...sports.nhl import NhlApiClient
 from . import ice, jerseys, logos, looks, teams
 from .faces import (
@@ -71,6 +71,7 @@ from .faces import (
 )
 from .models import (
     ALL_STAR_SLOTS,
+    MODERN_NHL_TO_NHL07,
     NHL07_TEAM_NAMES,
     SLOT_COUNT,
     TDB_BIOATT,
@@ -352,7 +353,7 @@ class _MirrorTables:
     platform="psp",
     sport="hockey",
     requires_slot_mapping=False,
-    providers=("espn", "nhl"),
+    providers=("espn", "nhl", *league_slots.PROVIDERS),
 )
 class NHL07PSPPatcher(Patcher):
     """Teams map to ROM slots by abbreviation, so no manual mapping step.
@@ -365,6 +366,7 @@ class NHL07PSPPatcher(Patcher):
 
     #: Screen art `patch(images={name: png})` can replace; `export_images`
     #: writes the disc's current art for each. See `screens.SLOTS`.
+    league_providers = league_slots.PROVIDERS
     image_slots: tuple[str, ...] = IMAGE_SLOT_NAMES
     supports_looks: bool = True
 
@@ -498,6 +500,18 @@ class NHL07PSPPatcher(Patcher):
                 )
             )
 
+        name = "NHL"
+        if self.leagues:
+            self.status(f"Fetching {', '.join(n.upper() for n in self.leagues)}...")
+            foreign = league_slots.fetch(
+                self.leagues, season, str(self.cache_dir), self.on_status, self._transport
+            )
+            codes = [
+                next(c for c, s in MODERN_NHL_TO_NHL07.items() if s == slot)
+                for slot in range(SLOT_COUNT)
+            ]
+            rosters = league_slots.assign(foreign, rosters, codes, self.mapper.get_team_slot)
+            name = " + ".join(league_slots.NAMES[n] for n in self.leagues)
         if on_progress is not None:
             on_progress(1.0, "Complete")
         # Every field but `season` is synthesised: this game has no league
@@ -507,7 +521,7 @@ class NHL07PSPPatcher(Patcher):
         return LeagueData(
             league=League(
                 id=0,
-                name="NHL",
+                name=name,
                 country="USA",
                 country_code="US",
                 logo_url="",
@@ -658,8 +672,16 @@ class NHL07PSPPatcher(Patcher):
             urls: dict[int, str] = {}
             for team in self.api.get_nhl_teams():
                 slot = self.mapper.get_team_slot(team.code)
-                if slot is not None and slot in rosters.teams and team.logo_url:
+                if (
+                    slot is not None
+                    and slot in rosters.teams
+                    and slot not in rosters.clubs
+                    and team.logo_url
+                ):
                     urls[slot] = team.logo_url
+            for slot, club in rosters.clubs.items():
+                if club.logo_url and slot in rosters.teams:
+                    urls[slot] = club.logo_url
             if not urls:
                 self.status("Team logos skipped: the provider has no crests")
                 return {}
@@ -769,19 +791,27 @@ class NHL07PSPPatcher(Patcher):
         self.check_slot_mapping(slot_mapping)
         # Every fetched player is the league each one's ratings rank against
         # (`stat_mapper.SOURCES`), those whose team has no slot among them.
-        league = hockey_ratings.League.from_lines(
-            (
-                (player, (roster.extra.get("leaders") or {}).get(str(player.id)) or {})
-                for roster in data.teams
-                for player in roster.players
-            ),
-            SOURCES,
-        )
+        leagues = {
+            key: hockey_ratings.League.from_lines(
+                (
+                    (player, (roster.extra.get("leaders") or {}).get(str(player.id)) or {})
+                    for roster in data.teams
+                    if roster.team.league == key
+                    for player in roster.players
+                ),
+                SOURCES,
+            )
+            for key in {roster.team.league for roster in data.teams}
+        }
         teams: dict[int, list[NHL07PlayerRecord]] = {}
+        clubs: dict[int, Team] = {}
         for roster in data.teams:
-            slot = self.mapper.get_team_slot(roster.team.code)
+            slot = self.mapper.get_team_slot(roster.team.slot_code or roster.team.code)
             if slot is None or not 0 <= slot < SLOT_COUNT:
                 continue
+            league = leagues[roster.team.league]
+            if roster.team.league:
+                clubs[slot] = roster.team
             leaders = roster.extra.get("leaders") or {}
             # `order_as_given`: the writer splits goalies from skaters itself and
             # keeps list order within each, so the caller's list goes as is.
@@ -814,7 +844,7 @@ class NHL07PSPPatcher(Patcher):
             if not records and teams.get(slot):
                 continue
             teams[slot] = records
-        return MappedRosters(game_id=self.game_id, teams=teams)
+        return MappedRosters(game_id=self.game_id, teams=teams, clubs=clubs)
 
     def patch(
         self,
@@ -892,7 +922,11 @@ class NHL07PSPPatcher(Patcher):
             # ponytail: renames go by slot, as on NHL 2005, so an NHL API season
             # from before the move (Atlanta to 2011, Arizona to 2024) is renamed
             # too; carry each slot's team code in MappedRosters if that matters.
-            renamed = teams.rename_tables(master_tdb, rosters.teams)
+            renamed = teams.rename_tables(
+                master_tdb,
+                rosters.teams,
+                {slot: nhl_clubs.club_identity(club) for slot, club in rosters.clubs.items()},
+            )
             for rename in renamed:
                 self.status(f"Club renamed: {rename.old.full} is now {rename.new.full}")
             if options.get("jerseys", True):
