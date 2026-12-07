@@ -114,7 +114,10 @@ def rename_tables(
             continue
         city = plain(row.get("SNME", ""))
         full = plain(row.get("FNME", ""))
-        nick = full[len(city) :].strip() if full.startswith(city) else full
+        if full.startswith(city):
+            nick = full[len(city) :].strip()
+        else:
+            nick = full.removesuffix(f" of {city}")
         old = Identity(full, city, nick, plain(row.get("ABBR", "")), "", "")
         # Not `ABBR`: the disc names its arena, logo and sound files by it.
         stea.write_record(i, {"FNME": new.full, "SNME": new.city})
@@ -179,9 +182,11 @@ def _replacements(renames: Iterable[Rename], spellings: Mapping[int, str]) -> di
             (r.old.full, r.new.full),
             (r.old.nick, r.new.nick),
             (r.old.city, r.new.city),
+            # The short nickname the front end also shows ("Ducks", "Leafs").
+            (r.old.nick.split()[-1] if " " in r.old.nick else "", r.new.nick),
         ):
             if old:
-                out[old] = new
+                out.setdefault(old, new)
         for abbr in (r.old.abbr, spellings.get(r.slot, "")):
             if len(abbr) >= 2:
                 out[abbr] = r.new.abbr

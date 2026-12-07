@@ -210,3 +210,44 @@ def test_utahs_abbreviation_replaces_the_front_ends_and_the_scoreboard_finds_it(
     texts = _table(new, "frontenglish.bin")
     assert texts[front] == "UTA" and texts[ea_hash("TEAM_ABBR_PHX")] == "UTA"
     assert texts[0x1234] == "Utah Mammoth"
+
+
+def test_the_mighty_ducks_short_nickname_is_renamed_too():
+    from retro_roster_patcher.core.nhl_clubs import Identity, Rename, rename_entries
+
+    old = Identity("Mighty Ducks of Anaheim", "Anaheim", "Mighty Ducks", "ANA", "", "")
+    new = Identity("San Diego Gulls", "San Diego", "Gulls", "SD", "", "")
+    entries = [(1, "Ducks™"), (2, "Mighty Ducks"), (3, "Anaheim"), (4, "Ducks are birds")]
+    rename_entries(entries, [Rename(0, old, new)], {})
+    assert [t for _, t in entries] == ["Gulls", "Gulls", "San Diego", "Ducks are birds"]
+
+
+def test_a_name_of_the_form_nickname_of_city_reads_its_nickname():
+    from retro_roster_patcher.core.nhl_clubs import Identity, rename_tables
+
+    class Table:
+        num_records = capacity = 1
+
+        def __init__(self):
+            self.row = {
+                "INDX": 0,
+                "FNME": "Mighty Ducks of Anaheim",
+                "SNME": "Anaheim",
+                "ABBR": "ANA",
+            }
+
+        def read_record(self, i):
+            return dict(self.row)
+
+        def write_record(self, i, values):
+            self.row.update(values)
+
+    class Tdb:
+        stea = Table()
+
+        def get_table(self, name):
+            return self.stea if name == "STEA" else None
+
+    new = Identity("San Diego Gulls", "San Diego", "Gulls", "SD", "", "")
+    (rename,) = rename_tables(Tdb(), [0], {0: new})
+    assert rename.old.nick == "Mighty Ducks"
