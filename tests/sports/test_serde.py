@@ -364,3 +364,24 @@ def test_a_leagues_extra_round_trips():
         teams=[],
     )
     assert round_trip(data).league.extra == {"free_agents": {"players": [], "stats": {}}}
+
+
+def test_a_teams_league_slot_and_identity_round_trip():
+    team = Team(
+        id=7,
+        name="Tappara",
+        code="TAP",
+        league="liiga",
+        slot_code="BOS",
+        city="Tampere",
+        nickname="Tappara",
+        arena="Nokia Arena",
+    )
+    original = LeagueData(league=League(id=0, name="Liiga"), teams=[TeamRoster(team=team)])
+    assert round_trip(original).teams[0].team == team
+
+
+def test_an_old_file_without_a_teams_league_loads_as_the_nhl():
+    raw = {"league": {"id": 0, "name": "NHL"}, "teams": [{"team": {"id": 1, "name": "Bruins"}}]}
+    team = league_data_from_dict(raw).teams[0].team
+    assert (team.league, team.slot_code, team.city, team.nickname, team.arena) == ("",) * 5

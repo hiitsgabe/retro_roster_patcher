@@ -107,6 +107,14 @@ class Team:
     country: str = ""
     color: str = ""  # Primary hex color (e.g. "C60000")
     alternate_color: str = ""  # Secondary hex color
+    # The league a team comes from: "" for the NHL (and every league before
+    # other leagues), else a provider name such as "liiga".
+    league: str = ""
+    # The code of the game slot this team takes, when it is not its own `code`.
+    slot_code: str = ""
+    city: str = ""
+    nickname: str = ""
+    arena: str = ""
 
 
 @dataclass
