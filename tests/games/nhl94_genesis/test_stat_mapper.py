@@ -379,3 +379,13 @@ def test_a_name_longer_than_the_rom_record_is_cut_to_fourteen_characters(mapper)
 
     assert record.name == "ALEKSANDER BAR"
     assert len(record.name) == 14
+
+
+def test_a_name_with_diacritics_is_folded_to_ascii():
+    from retro_roster_patcher.games.nhl94_genesis.stat_mapper import NHL94GenStatMapper
+    from retro_roster_patcher.sports.models import Player
+
+    record = NHL94GenStatMapper().map_player(
+        Player(id=1, name="Aatu Jämsen", position="LW"), "TOR", {}
+    )
+    assert record.name == "Aatu Jamsen"

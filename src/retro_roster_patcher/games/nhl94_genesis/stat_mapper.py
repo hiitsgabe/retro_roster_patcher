@@ -34,6 +34,7 @@ from ...core.hockey import (
     shrunk,
     stat,
 )
+from ...core.text import to_ascii
 from ...sports.models import Player
 from .models import (
     MODERN_NHL_TO_NHL94_GEN,
@@ -430,7 +431,7 @@ class NHL94GenStatMapper:
             hand = 1
 
         return NHL94GenPlayerRecord(
-            name=player.name[:14],
+            name=to_ascii(player.name)[:14],
             position=pos,
             jersey_number=jersey,
             weight_class=weight_class,
