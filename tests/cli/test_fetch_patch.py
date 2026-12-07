@@ -293,11 +293,11 @@ def test_a_league_data_partial_is_serialised_before_it_reaches_the_json_stream(
         '"teams":[{"team":'
         '{"id":33,"name":"Team A","short_name":"","code":"","logo_url":"","country":"",'
         '"color":"","alternate_color":"","league":"","slot_code":"","city":"",'
-            '"nickname":"","arena":""},"players":[],"player_stats":{},"loading":true,'
+        '"nickname":"","arena":""},"players":[],"player_stats":{},"loading":true,'
         '"error":"","extra":{}},{"team":'
         '{"id":34,"name":"Team B","short_name":"","code":"","logo_url":"","country":"",'
         '"color":"","alternate_color":"","league":"","slot_code":"","city":"",'
-            '"nickname":"","arena":""},"players":[],"player_stats":{},"loading":true,'
+        '"nickname":"","arena":""},"players":[],"player_stats":{},"loading":true,'
         '"error":"","extra":{}}]}}'
     )
 
