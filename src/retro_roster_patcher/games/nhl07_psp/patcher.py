@@ -834,10 +834,11 @@ class NHL07PSPPatcher(Patcher):
             careers = roster.extra.get("careers") or {}
             # The start year: ESPN numbers a season by the year it ends in.
             season = data.league.season - (self.provider != "nhl")
+            code = roster.team.slot_code or roster.team.code
             records = [
                 self.mapper.map_player(
                     player,
-                    roster.team.code,
+                    code,
                     leaders.get(str(player.id), {}),
                     league,
                     careers.get(str(player.id))

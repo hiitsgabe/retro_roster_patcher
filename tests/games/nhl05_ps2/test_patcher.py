@@ -1395,6 +1395,7 @@ def test_map_rosters_keeps_the_club_of_each_slot_another_league_took(tmp_path):
     mapped = build(tmp_path, FakeApi()).map_rosters(league(teams=teams))
     assert mapped.clubs == {2: PROVIDENCE}
     assert mapped.teams[2]
+    assert {r.team_index for r in mapped.teams[2]} == {2}
 
 
 def test_fetch_with_a_league_lays_its_clubs_over_the_slots(tmp_path, monkeypatch):
