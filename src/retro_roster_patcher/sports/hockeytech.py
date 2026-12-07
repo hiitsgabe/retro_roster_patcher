@@ -9,7 +9,7 @@ from typing import Any
 from urllib.parse import urlencode
 
 from ..core.errors import ApiError
-from .leagues import LeagueClient, goalie_line, inches, need, skater_line
+from .leagues import LeagueClient, goalie_line, inches, need, skater_line, split_forwards
 from .models import Player, Team
 
 FEED = "https://lscluster.hockeytech.com/feed/index.php"
@@ -125,6 +125,16 @@ class HockeyTechClient(LeagueClient):
                     height=inches(str(row.get("height", ""))),
                     handedness=str(row.get("shoots", "") or row.get("catches", "")),
                 )
+            )
+        if any(p.position == "F" for p in players):
+            lines = self.leaders(team, season)
+            split_forwards(
+                players,
+                {
+                    p.id: lines.get(str(p.id), {}).get("A", 0)
+                    / (lines.get(str(p.id), {}).get("GP") or 1)
+                    for p in players
+                },
             )
         return players
 

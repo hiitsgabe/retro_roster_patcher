@@ -97,3 +97,11 @@ def test_missing_keys_raise_api_error_naming_the_url(tmp_path):
 
     with pytest.raises(ApiError, match="liiga.fi"):
         _client(tmp_path, empty).teams(2026)
+
+
+def test_codes_are_ascii_and_none_reads_as_a_rude_word():
+    from retro_roster_patcher.sports.liiga import ascii_code
+
+    assert ascii_code("ÄSS") == "ASA"
+    assert ascii_code("KÄR") == "KAR"
+    assert ascii_code("TAP") == "TAP"

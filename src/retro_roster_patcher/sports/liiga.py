@@ -11,12 +11,19 @@ from collections import defaultdict
 from typing import Any
 
 from ..core.errors import ApiError
+from ..core.text import to_ascii
 from .leagues import LeagueClient, goalie_line, need, skater_line
 from .models import Player, Team
 
 API = "https://liiga.fi/api/v2"
 CM, KG = 1 / 2.54, 2.20462
 POSITIONS = {"GOALIE": "G", "DEFENSEMAN": "D"}
+#: Codes whose letters fold into something they should not read as.
+CODES = {"ÄSS": "ASA"}
+
+
+def ascii_code(code: str) -> str:
+    return CODES.get(code) or to_ascii(code).upper()
 
 
 def _team_id(value: Any) -> int:
@@ -58,7 +65,7 @@ class LiigaClient(LeagueClient):
                 id=team_id,
                 name=name,
                 short_name=name[:12],
-                code=codes.get(team_id, name[:3].upper()),
+                code=ascii_code(codes.get(team_id, name[:3].upper())),
                 logo_url=str((home.get("logos") or {}).get("lightBg") or ""),
                 league=self.league,
                 city=str(rink.get("city", "")).title(),

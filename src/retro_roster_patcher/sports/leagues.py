@@ -18,6 +18,7 @@ from typing import Any
 from ..core.concurrency import emit_status
 from ..core.errors import ApiError, ensure_cache_dir
 from . import _http
+from .models import Player
 
 
 def skater_line(
@@ -77,6 +78,20 @@ def inches(feet_inches: str) -> float:
     """`6-3` -> 75."""
     feet, _, rest = str(feet_inches or "").partition("-")
     return float(_int(feet) * 12 + _int(rest)) if feet.strip().isdigit() else 0.0
+
+
+def split_forwards(players: list[Player], assists: Mapping[int, float]) -> None:
+    """Give each forward filed only as a forward ("F") a line position: the
+    ones with the most `assists` a game centre, until a third of the forwards
+    are centres, and the rest the wing their hand suits."""
+    forwards = [p for p in players if p.position not in ("D", "G")]
+    loose = sorted((p for p in forwards if p.position == "F"), key=lambda p: -assists.get(p.id, 0))
+    wanted = round(len(forwards) / 3) - sum(p.position == "C" for p in forwards)
+    for k, player in enumerate(loose):
+        if k < wanted:
+            player.position = "C"
+        else:
+            player.position = {"L": "LW", "R": "RW"}.get(player.handedness, ("LW", "RW")[k % 2])
 
 
 def need(data: Any, url: str, *keys: str) -> Any:

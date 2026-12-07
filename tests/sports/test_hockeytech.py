@@ -91,3 +91,25 @@ def test_missing_keys_raise_api_error_naming_the_url(tmp_path):
 
     with pytest.raises(ApiError, match="lscluster.hockeytech.com"):
         _client(tmp_path, empty).teams(2026)
+
+
+def test_forwards_filed_as_f_are_split_so_a_third_play_centre(tmp_path, routed):
+    import json
+
+    def all_f(url, headers, timeout):
+        body = routed(url, headers, timeout)
+        if "view=roster" not in url:
+            return body
+        data = json.loads(body)
+        for row in data["SiteKit"]["Roster"]:
+            if isinstance(row, dict) and row.get("position") in ("C", "LW", "RW"):
+                row["position"] = "F"
+        return json.dumps(data).encode()
+
+    players = _client(tmp_path, all_f).squad(ABBOTSFORD, 2026)
+    forwards = [p for p in players if p.position not in ("D", "G")]
+    assert {p.position for p in forwards} <= {"C", "LW", "RW"}
+    assert len([p for p in forwards if p.position == "C"]) == round(len(forwards) / 3)
+    assert all(
+        p.position == {"L": "LW", "R": "RW"}[p.handedness] for p in forwards if p.position != "C"
+    )
