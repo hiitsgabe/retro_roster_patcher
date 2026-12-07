@@ -14,6 +14,7 @@ from retro_roster_patcher.formats.ea_tdb import (
     refpack_compress,
     refpack_decompress,
 )
+from retro_roster_patcher.games.nhl05_ps2.jerseys import DONOR
 from retro_roster_patcher.games.nhl07_psp import jerseys, screens
 from tests.fixtures import synthetic_shpm as synthetic
 
@@ -121,3 +122,18 @@ def test_a_menu_picture_is_drawn_at_its_own_size():
     copy = screens.Copy(jerseys.PICTURES, e.name, f"{name}.msh", "1")
     out = screens.read_picture(edited[e.offset : e.offset + e.size], copy)
     assert out.size == (128, 128) and max(out.getpixel((5, 5))[:3]) < 60
+
+
+def test_a_club_in_the_donors_own_slot_leaves_the_others_on_the_donors_jersey():
+    members = {}
+    for art in (DONOR, 11):
+        for n in (0, 1):
+            members[f"uni{art:03d}_{n}.msh"] = _packed(_uniform())
+            members[f"num{art:03d}_{n}.msh"] = _packed(_numbers())
+            members[f"letters_{art:03d}_{n}.msh"] = _packed(_numbers())
+    archive = _archive(members)
+    styles = jerseys.styles({DONOR: (255, 200, 30), 11: (0, 40, 200)})
+    crests = {DONOR: crest(), 11: crest()}
+    both, *_ = jerseys.dress(archive, _archive({}), [DONOR, 11], crests, styles)
+    alone, *_ = jerseys.dress(archive, _archive({}), [11], crests, styles)
+    assert bigf_extract(both, "uni011_1.msh") == bigf_extract(alone, "uni011_1.msh")

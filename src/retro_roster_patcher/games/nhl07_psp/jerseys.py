@@ -95,7 +95,9 @@ def _uniform(data: bytes, style: Restyle, crest: bytes, colours: int) -> bytes:
     return shpm.build(parsed)
 
 
-def restyle(archive: bytes, style: Restyle, crest: bytes) -> tuple[bytes, int]:
+def restyle(
+    archive: bytes, style: Restyle, crest: bytes, original: bytes | None = None
+) -> tuple[bytes, int]:
     """`archive` (`JERSEYS.VIV`) with the style's jerseys drawn in place, and
     how many. A jersey whose uniform fits its member at no palette size stays
     whole, numbers included."""
@@ -112,7 +114,9 @@ def restyle(archive: bytes, style: Restyle, crest: bytes) -> tuple[bytes, int]:
             for name in names:
                 entry = entries[name]
                 read = entries[source] if name.startswith("uni") else entry
-                data = refpack_decompress(archive[read.offset : read.offset + read.size])
+                data = refpack_decompress(
+                    (original or archive)[read.offset : read.offset + read.size]
+                )
                 if name.startswith("uni"):
                     new = next(
                         (
@@ -165,11 +169,12 @@ def dress(
             drawings[(abbr, n)] = (src_abbr, src_n)
     jerseys, changed = share(jerseys, moves, PARTS)
     entries = {e.name.lower(): e for e in bigf_parse(pictures)}
+    original = jerseys
     for slot in slots:
         style, crest = others.get(slot) or RESTYLED.get(slot), crests.get(slot)
         if style is None or crest is None:
             continue
-        jerseys, drawn = restyle(jerseys, style, crest)
+        jerseys, drawn = restyle(jerseys, style, crest, original)
         changed += drawn
         for n in style.jerseys:
             copy = _picture_copy(style.source_abbr or style.abbr, n)

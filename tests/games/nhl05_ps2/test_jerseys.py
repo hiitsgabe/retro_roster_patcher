@@ -282,3 +282,17 @@ def test_another_leagues_club_offers_its_two_drawn_jerseys_alone():
     tdb = TDBFile.parse(build_tdb([TableSpec("STEA", fields, 2, 2, 2, data)]))
     jerseys.limit(tdb, [2, 3], {2})
     assert [tdb.get_table("STEA").read_record(i)["JRSY"] for i in range(2)] == [2, 4]
+
+
+def test_a_club_in_the_donors_own_slot_leaves_the_others_on_the_donors_jersey():
+    members = {
+        e.name: bigf_extract(a, e.name)
+        for a in (utah_archive(jerseys.DONOR), utah_archive(11))
+        for e in bigf_parse(a)
+    }
+    archive = bigf_build([BigfEntry(n, 0, 0) for n in members], members)
+    styles = jerseys.styles({jerseys.DONOR: (255, 200, 30), 11: (0, 40, 200)})
+    crests = {jerseys.DONOR: utah_crest(), 11: utah_crest()}
+    both, *_ = jerseys.dress(archive, pictures(), [jerseys.DONOR, 11], crests, styles)
+    alone, *_ = jerseys.dress(archive, pictures(), [11], crests, styles)
+    assert bigf_extract(both, "uni011_1.ssh") == bigf_extract(alone, "uni011_1.ssh")
