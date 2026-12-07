@@ -683,3 +683,14 @@ def test_a_foreign_banner_too_wide_gives_way_to_the_nickname():
 
 def test_an_nhl_banner_is_its_city_as_before():
     assert identity.banner_name(identity.identity_of(_record(26, SEA))) == "Seattle"
+
+
+def test_a_foreign_city_longer_than_the_menus_row_gives_way_to_the_nickname():
+    from dataclasses import replace as swap
+
+    wide = swap(TAPPARA, league="ahl", city="Wilkes-Barre/Scranton", nickname="Penguins")
+    assert identity.identity_of(_record(26, wide)).club.city == "Penguins"
+    assert (
+        identity.identity_of(_record(26, swap(TAPPARA, league="ahl", city="Abbotsford"))).club.city
+        == "Abbotsford"
+    )

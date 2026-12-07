@@ -69,7 +69,7 @@ from __future__ import annotations
 
 import struct
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from ...core.errors import RomError
 from ...core.logo_colors import colors
@@ -145,6 +145,8 @@ def club_code(code: str) -> str | None:
     return code if code in CLUBS else None
 
 
+#: The longest city Game Setup's Home and Visitor rows hold ("Philadelphia").
+CITY_MAX = 12
 #: The leagues whose clubs are known by name rather than by city.
 BY_NAME = ("liiga", "shl")
 
@@ -327,6 +329,9 @@ def identity_of(record: NHL94TeamRecord, logo: bytes | None = None) -> Identity 
         return None
     if record.team.league:
         hud, own = foreign_club(record.team, logo)
+        if len(own.city) > CITY_MAX:
+            fits = [n for n in (own.nickname, hud) if len(n) <= CITY_MAX]
+            own = replace(own, city=fits[0] if fits else own.city[:CITY_MAX])
         main, other = _hex(own.color), _hex(own.alternate)
         assert main is not None and other is not None
         return Identity(hud, own, main, other, logo)
