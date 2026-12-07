@@ -37,7 +37,7 @@ from . import screens
 if TYPE_CHECKING:
     from PIL import Image
 
-__all__ = ["ARCHIVE", "BH_NAME", "PICTURES", "dress", "limit", "restyle", "styles", "torsos"]
+__all__ = ["ARCHIVE", "BH_NAME", "PICTURES", "dress", "limit", "restyle", "styles"]
 
 ARCHIVE = "PSP_GAME/USRDIR/GAMEDATA/JERSEYS.VIV"
 PICTURES = "PSP_GAME/USRDIR/FE/JERAPT.VIV"
@@ -95,27 +95,6 @@ def _uniform(data: bytes, style: Restyle, crest: bytes, colours: int) -> bytes:
     return shpm.build(parsed)
 
 
-def torsos(archive: bytes, art: int) -> list[Image.Image]:
-    """The `TORS` of each jersey (0 and 1) art id `art` has in `JERSEYS.VIV`."""
-    entries = {e.name: e for e in bigf_parse(archive)}
-    out = []
-    for n in (0, 1):
-        entry = entries.get(PARTS[0].format(art, n))
-        if entry is None:
-            continue
-        try:
-            data = refpack_decompress(archive[entry.offset : entry.offset + entry.size])
-            shapes = shpm.parse(data).shapes
-            out += [
-                shpm.decode_shape(shape)[0]
-                for shape in shapes
-                if shape.name.rstrip(b" \0") == b"TORS"
-            ]
-        except (EaTdbError, shpm.ShpmError, ValueError, IndexError):
-            continue
-    return out
-
-
 def restyle(archive: bytes, style: Restyle, crest: bytes) -> tuple[bytes, int]:
     """`archive` (`JERSEYS.VIV`) with the style's jerseys drawn in place, and
     how many. A jersey whose uniform fits its member at no palette size stays
@@ -125,13 +104,15 @@ def restyle(archive: bytes, style: Restyle, crest: bytes) -> tuple[bytes, int]:
     drawn = 0
     for n in style.jerseys:
         names = [part.format(style.art, n) for part in PARTS]
-        if not all(name in entries for name in names):
+        source = PARTS[0].format(style.art if style.source is None else style.source, n)
+        if not all(name in entries for name in [*names, source]):
             continue
         writes = []
         try:
             for name in names:
                 entry = entries[name]
-                data = refpack_decompress(archive[entry.offset : entry.offset + entry.size])
+                read = entries[source] if name.startswith("uni") else entry
+                data = refpack_decompress(archive[read.offset : read.offset + read.size])
                 if name.startswith("uni"):
                     new = next(
                         (
@@ -191,7 +172,7 @@ def dress(
         jerseys, drawn = restyle(jerseys, style, crest)
         changed += drawn
         for n in style.jerseys:
-            copy = _picture_copy(style.abbr, n)
+            copy = _picture_copy(style.source_abbr or style.abbr, n)
             entry = entries.get(copy.member.lower())
             old = (
                 screens.read_picture(pictures[entry.offset : entry.offset + entry.size], copy)

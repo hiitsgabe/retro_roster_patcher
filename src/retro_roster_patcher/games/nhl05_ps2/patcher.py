@@ -1062,7 +1062,7 @@ class NHL05PS2Patcher(Patcher):
             colours = {
                 slot: _rgb(colors(crests[slot])[0]) for slot in clubs or {} if slot in crests
             }
-            others = jerseys.styles(colours, lambda slot: jerseys.torsos(before[0], slot))
+            others = jerseys.styles(colours)
             *after, changed, drawn = jerseys.dress(before[0], before[1], renamed, crests, others)
             for (entry, _), old, new in zip((uniforms, pictures), before, after, strict=True):
                 if new != old:

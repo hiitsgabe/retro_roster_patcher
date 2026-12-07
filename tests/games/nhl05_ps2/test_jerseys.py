@@ -253,51 +253,26 @@ def test_dress_draws_seattle_and_vegas_from_the_all_star_jerseys():
         )
 
 
-def test_template_reads_a_jerseys_main_hue_and_lightness():
-    from PIL import Image
+def test_a_style_for_another_leagues_club_draws_its_slot_on_the_donors_jerseys():
+    from retro_roster_patcher.games.nhl05_ps2 import logos
 
-    from retro_roster_patcher.games.nhl05_ps2.jerseys import template
-
-    red = Image.new("RGBA", (64, 64), (200, 20, 20, 255))
-    red.paste((255, 255, 255, 255), (0, 0, 64, 20))
-    hue, lightness = template([red])
-    assert abs(hue - 0.0) < 0.03 or abs(hue - 1.0) < 0.03
-    assert 180 <= lightness <= 210
-
-
-def test_template_of_a_black_and_white_jersey_is_none():
-    from PIL import Image
-
-    from retro_roster_patcher.games.nhl05_ps2.jerseys import template
-
-    plain = Image.new("RGBA", (64, 64), (10, 10, 10, 255))
-    plain.paste((255, 255, 255, 255), (0, 0, 64, 32))
-    assert template([plain]) is None
-
-
-def test_a_style_for_another_leagues_club_takes_its_slots_art_and_its_colour():
-    from PIL import Image
-
-    from retro_roster_patcher.games.nhl05_ps2 import jerseys, logos
-
-    blue = Image.new("RGBA", (64, 64), (20, 40, 200, 255))
-    styles = jerseys.styles({2: (200, 30, 30)}, lambda slot: [blue])
-    style = styles[2]
+    style = jerseys.styles({2: (200, 30, 30)})[2]
     assert (style.art, style.abbr, style.jerseys, style.colour) == (
-        2,
-        logos.SLOT_FILES[2],
-        (0, 1),
-        (200, 30, 30),
-    )
-    assert abs(style.hue - 0.65) < 0.05
+        2, logos.SLOT_FILES[2], (0, 1), (200, 30, 30),
+    )  # fmt: skip
+    assert (style.source, style.source_abbr) == (jerseys.DONOR, jerseys.DONOR_ABBR)
 
 
-def test_dress_draws_another_leagues_club_from_its_slots_jerseys_and_not_the_classics():
-    archive = utah_archive(1)
-    style = jerseys.Restyle(1, "ATL", (1,), 352 / 360, (0, 40, 200))
-    edited, _, drawn, _ = jerseys.dress(archive, pictures(), [1], {1: utah_crest()}, {1: style})
+def test_dress_draws_another_leagues_club_on_the_donors_jersey_not_its_slots():
+    donor = utah_archive(jerseys.DONOR)
+    own = utah_archive(1)
+    members = {e.name: bigf_extract(a, e.name) for a in (donor, own) for e in bigf_parse(a)}
+    archive = bigf_build([BigfEntry(n, 0, 0) for n in members], members)
+    styles = jerseys.styles({1: (0, 40, 200)})
+    edited, _, drawn, _ = jerseys.dress(archive, pictures(), [1], {1: utah_crest()}, styles)
     assert drawn == 1
     assert bigf_extract(edited, "uni001_1.ssh") != bigf_extract(archive, "uni001_1.ssh")
+    assert bigf_extract(edited, "uni010_1.ssh") == bigf_extract(archive, "uni010_1.ssh")
 
 
 def test_another_leagues_club_offers_its_two_drawn_jerseys_alone():
@@ -307,18 +282,3 @@ def test_another_leagues_club_offers_its_two_drawn_jerseys_alone():
     tdb = TDBFile.parse(build_tdb([TableSpec("STEA", fields, 2, 2, 2, data)]))
     jerseys.limit(tdb, [2, 3], {2})
     assert [tdb.get_table("STEA").read_record(i)["JRSY"] for i in range(2)] == [2, 4]
-
-
-def test_torsos_reads_a_slots_jerseys_from_the_archive():
-    torsos = jerseys.torsos(utah_archive(4), 4)
-    assert len(torsos) == 1 and torsos[0].size == (512, 512)
-    assert jerseys.torsos(utah_archive(4), 5) == []
-
-
-def test_another_leagues_club_in_the_rangers_slot_loses_rangers_down_the_front():
-    from PIL import Image
-
-    blue = Image.new("RGBA", (64, 64), (20, 40, 200, 255))
-    style = jerseys.styles({19: (200, 30, 30)}, lambda slot: [blue])[19]
-    assert style.lettering == jerseys.LETTERING[19][0]
-    assert style.picture_lettering == jerseys.LETTERING[19][1]
