@@ -259,3 +259,9 @@ def test_a_european_club_goes_by_its_name_where_an_ahl_club_goes_by_its_city():
     assert identity.of_team(TAPPARA).club.city == "Tappara"
     ahl = replace(TAPPARA, league="ahl", city="Abbotsford", nickname="Canucks")
     assert identity.of_team(ahl).club.city == "Abbotsford"
+
+
+def test_a_name_with_a_letter_the_banner_font_lacks_gives_way():
+    glyphs = {c: [[1] * 5] * 8 for c in "ABCDEFGHIJKLMNOPQRSTUVWYZ"}
+    vaxjo = identity.of_team(replace(TAPPARA, league="shl", nickname="Växjö", code="VLH"))
+    assert identity.banner_name(vaxjo, glyphs) == "VLH"

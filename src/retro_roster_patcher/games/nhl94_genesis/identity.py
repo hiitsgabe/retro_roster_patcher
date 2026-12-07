@@ -362,10 +362,14 @@ def banner_text(club: Club) -> str:
 
 
 def banner_name(team: Identity, glyphs: Mapping[str, Grid]) -> str:
-    """The club's city on its banner; a city too wide gives way to the
-    nickname, then the code."""
+    """The club's city on its banner; a city too wide, or with a letter the
+    banner font lacks, gives way to the nickname, then the code."""
     names = (banner_text(team.club), team.club.nickname.upper(), team.code)
-    fits = [n for n in names if _text_width(n, glyphs) <= BANNER_WIDTH - 4]
+    fits = [
+        n
+        for n in names
+        if _text_width(n, glyphs) <= BANNER_WIDTH - 4 and all(c == " " or c in glyphs for c in n)
+    ]
     return fits[0] if fits else names[0]
 
 
