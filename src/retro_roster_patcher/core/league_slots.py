@@ -1,0 +1,75 @@
+"""Other leagues' clubs laid over a hockey game's NHL slots.
+
+An AHL club takes its NHL parent's slot (`Team.slot_code` arrives set); every
+other league's clubs take the first slots no other club holds, league by
+league in the order named and by name within one; today's NHL clubs keep the
+slots left. Each roster comes back with `team.slot_code` the game's own code
+for its slot.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Sequence
+from dataclasses import replace
+from typing import Any
+
+from ..sports.hockeytech import LEAGUES, HockeyTechClient
+from ..sports.liiga import LiigaClient
+from ..sports.models import TeamRoster
+from ..sports.shl import ShlClient
+from .errors import CapabilityError
+
+PROVIDERS = (*LEAGUES, "liiga", "shl")
+
+
+def client(
+    name: str, cache_dir: str, on_status: Callable[[str], None] | None = None, transport: Any = None
+) -> HockeyTechClient | LiigaClient | ShlClient:
+    if name in LEAGUES:
+        return HockeyTechClient(name, cache_dir, on_status, transport)
+    if name == "liiga":
+        return LiigaClient(cache_dir, on_status, transport)
+    if name == "shl":
+        return ShlClient(cache_dir, on_status, transport)
+    raise ValueError(f"No client for league {name!r}")
+
+
+def _with_slot(roster: TeamRoster, code: str) -> TeamRoster:
+    return replace(roster, team=replace(roster.team, slot_code=code))
+
+
+def assign(
+    foreign: Sequence[TeamRoster],
+    nhl: Sequence[TeamRoster],
+    slot_codes: Sequence[str],
+    slot_of: Callable[[str], int | None],
+) -> list[TeamRoster]:
+    taken: dict[int, TeamRoster] = {}
+    waiting = []
+    for roster in foreign:
+        slot = slot_of(roster.team.slot_code) if roster.team.slot_code else None
+        if slot is None or slot in taken:
+            waiting.append(roster)
+        else:
+            taken[slot] = roster
+    leagues = list(dict.fromkeys(r.team.league for r in waiting))
+    waiting.sort(key=lambda r: (leagues.index(r.team.league), r.team.name))
+    free = (slot for slot in range(len(slot_codes)) if slot not in taken)
+    left_out = []
+    for roster in waiting:
+        slot = next(free, None)
+        if slot is None:
+            left_out.append(roster.team.name)
+        else:
+            taken[slot] = roster
+    if left_out:
+        raise CapabilityError(
+            f"{len(left_out)} clubs do not fit the game's {len(slot_codes)} slots: "
+            f"{', '.join(left_out)}. Name fewer leagues, or place clubs with --slot-map"
+        )
+    out = {slot: _with_slot(r, slot_codes[slot]) for slot, r in taken.items()}
+    for roster in nhl:
+        slot = slot_of(roster.team.code)
+        if slot is not None and slot not in out:
+            out[slot] = _with_slot(roster, slot_codes[slot])
+    return [out[slot] for slot in sorted(out)]
