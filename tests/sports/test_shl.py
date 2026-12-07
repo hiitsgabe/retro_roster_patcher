@@ -76,6 +76,7 @@ def test_leaders_use_the_nhl_clients_keys(tmp_path, routed):
         "SV%": pytest.approx(0.895),
         "SO": 0,
         "SV": 213,
+        "GA": 25,
     }
 
 

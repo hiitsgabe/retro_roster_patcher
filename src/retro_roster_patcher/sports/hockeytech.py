@@ -177,6 +177,7 @@ class HockeyTechClient(LeagueClient):
                             row.get("save_percentage"),
                             row.get("shutouts"),
                             row.get("saves"),
+                            row.get("goals_against"),
                         )
                     lines[str(row.get("player_id", ""))] = line
         lines.pop("", None)

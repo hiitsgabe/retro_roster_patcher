@@ -176,5 +176,6 @@ class ShlClient(LeagueClient):
                 r.get("SVSPerc"),
                 r.get("SO"),
                 r.get("SVS"),
+                r.get("GA"),
             )
         return lines

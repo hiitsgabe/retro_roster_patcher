@@ -193,7 +193,8 @@ def test_the_patcher_is_registered_with_its_capabilities():
     assert cls.platform == "snes"
     assert cls.sport == "hockey"
     assert cls.requires_slot_mapping is False
-    assert cls.providers == ("espn", "nhl")
+    assert cls.providers == ("espn", "nhl", "ahl", "ohl", "whl", "qmjhl", "echl", "liiga", "shl")
+    assert cls.league_providers == cls.providers[2:]
 
 
 def test_importing_the_package_root_is_what_registers_the_game(tmp_path):
@@ -1238,3 +1239,49 @@ def test_an_accented_name_reaches_the_image_as_ascii(patcher, rom, tmp_path):
     patcher.patch(rom_path=rom, output_path=out, rosters=patcher.map_rosters(data))
     names, _ = _read_back(out, BOS_SLOT)
     assert "Tim Stutzle" in names
+
+
+def _liiga_roster(name="Tappara", slot_code="", points=(20, 10)):
+    team = Team(
+        id=900,
+        name=name,
+        code=name[:3].upper(),
+        league="liiga",
+        slot_code=slot_code,
+        city="Tampere",
+        nickname=name,
+    )
+    players = [
+        Player(id=9000 + k, name=f"L{k}", position="C", number=k + 1) for k in range(len(points))
+    ]
+    players += [Player(id=9100 + k, name=f"G{k}", position="G", number=30 + k) for k in range(2)]
+    leaders = {
+        str(9000 + k): {"GP": 20, "G": p // 2, "A": p - p // 2, "PTS": p}
+        for k, p in enumerate(points)
+    }
+    leaders |= {
+        str(9100 + k): {"GP": 10, "W": 5, "GA": 25, "GAA": 2.5, "SV%": 0.9} for k in range(2)
+    }
+    return TeamRoster(team=team, players=players, extra={"leaders": leaders})
+
+
+def test_fetch_with_a_league_lays_its_clubs_over_the_first_free_slots(tmp_path, monkeypatch):
+    from retro_roster_patcher.core import league_slots
+
+    rosters = [_liiga_roster(), _liiga_roster("Ilves")]
+    monkeypatch.setattr(league_slots, "fetch", lambda names, season, *a, **k: rosters)
+    p = NHL94SNESPatcher(cache_dir=tmp_path / "cache", provider="liiga", transport=_standings({}))
+    p.api = FakeApi(_teams())
+    data = p.fetch(season=2026)
+    by_slot = {r.team.slot_code: r for r in data.teams}
+    assert by_slot["ANA"].team.name == "Ilves" and by_slot["BOS"].team.name == "Tappara"
+    assert by_slot["CHI"].team.league == ""
+    assert isinstance(by_slot["ANA"].extra.get("strength"), int)
+
+
+def test_a_foreign_club_maps_to_the_slot_it_took_and_ranks_in_its_league(patcher):
+    data = _league_data(("CHI", 15))
+    data.teams.append(_liiga_roster(slot_code="BOS"))
+    mapped = patcher.map_rosters(data)
+    record = mapped.teams[patcher.mapper.get_team_slot("BOS")]
+    assert record.team.name == "Tappara"

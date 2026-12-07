@@ -225,6 +225,21 @@ WHITE: RGB = (232, 232, 232)
 GREY: RGB = (160, 160, 160)
 
 
+def banner_name(team: Identity) -> str:
+    """The name on a club's banner: its city; for a club from another league,
+    a city too wide for the banner, or with a letter its font lacks, gives way
+    to the nickname, then the code."""
+    if CLUBS.get(team.code) is team.club:
+        return team.club.city
+    names = (team.club.city, team.club.nickname, team.code)
+    fits = [
+        n
+        for n in names
+        if banner_width(n) <= BANNER_MAX_WIDTH and all(c.upper() in BANNER_WIDTHS for c in n)
+    ]
+    return fits[0] if fits else names[0]
+
+
 def banner_width(text: str) -> int:
     """How wide the banner font draws `text`, in pixels."""
     return sum(BANNER_WIDTHS.get(c, 5) for c in text.upper())
@@ -310,6 +325,11 @@ def identity_of(record: NHL94TeamRecord, logo: bytes | None = None) -> Identity 
     for a record with no team or one this module does not know."""
     if record.team is None:
         return None
+    if record.team.league:
+        hud, own = foreign_club(record.team, logo)
+        main, other = _hex(own.color), _hex(own.alternate)
+        assert main is not None and other is not None
+        return Identity(hud, own, main, other, logo)
     code = club_code(record.team.code)
     if code is None:
         return None
@@ -467,7 +487,7 @@ def _write_banners(rom: bytearray, teams: Mapping[int, Identity], status: Status
     starts = [BANK_9C + _u16(rom, BANNER_POINTERS + 2 * slot) - 0x8000 for slot in range(SLOTS)]
     names = [bytes(rom[at : rom.find(b"\0", at, end)]) for at in starts]
     for slot, team in teams.items():
-        names[slot] = team.club.city.encode("ascii", "replace")
+        names[slot] = banner_name(team).encode("ascii", "replace")
     # A list an earlier patch moved to the end of the bank is this one's to reuse.
     tail = min((at for at in starts if at >= BANNER_LIST.stop), default=end)
     rom[tail:end] = b"\xff" * (end - tail)

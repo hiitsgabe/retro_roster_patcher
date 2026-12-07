@@ -651,3 +651,35 @@ def test_a_stream_never_crosses_a_bank():
     assert rom[0x108000:0x108014] == b"\2" * 20
     with pytest.raises(RomError):
         region.put(bytes(identity.BANK + 1))
+
+
+TAPPARA = Team(
+    id=5,
+    name="Tappara",
+    code="TAP",
+    league="liiga",
+    slot_code="SEA",
+    city="Tampere",
+    nickname="Tappara",
+    arena="Kansi Areena",
+)
+
+
+def test_a_foreign_club_plays_as_itself(rom_path):
+    rom = bytearray(rom_path.read_bytes())
+    identity.write(rom, {26: identity.identity_of(_record(26, TAPPARA))}, print)
+    assert _strings(rom, 26) == ["Tappara", "TAP", "Tappara", "Kansi Areena"]
+    assert "TAPPARA" in _banners(rom)[26:27] or _banners(rom)[26] == "Tappara"
+
+
+def test_a_foreign_banner_too_wide_gives_way_to_the_nickname():
+    from dataclasses import replace as swap
+
+    wide = swap(TAPPARA, league="ahl", city="Wilkes-Barre/Scranton", nickname="Penguins")
+    assert identity.banner_name(identity.identity_of(_record(26, wide))) == "Penguins"
+    hv71 = swap(TAPPARA, league="shl", nickname="HV71", code="HV71")
+    assert identity.banner_name(identity.identity_of(_record(26, hv71))) == "HV71"
+
+
+def test_an_nhl_banner_is_its_city_as_before():
+    assert identity.banner_name(identity.identity_of(_record(26, SEA))) == "Seattle"

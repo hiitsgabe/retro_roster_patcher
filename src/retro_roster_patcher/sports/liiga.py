@@ -143,5 +143,6 @@ class LiigaClient(LeagueClient):
                     row.get("savePercentage"),
                     row.get("shutOut"),
                     row.get("blockedOrSavedShots"),
+                    row.get("goalsAgainst"),
                 )
         return lines

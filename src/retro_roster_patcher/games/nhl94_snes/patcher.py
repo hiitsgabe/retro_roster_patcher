@@ -36,6 +36,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
+from ...core import league_slots
 from ...core.concurrency import parallel_map
 from ...core.errors import ApiError, MappingError, RomError, as_rom_error
 from ...core.fixes import set_fix
@@ -61,6 +62,7 @@ from . import identity, league, portraits, screens
 from .models import (
     CARTRIDGE_TEAMS,
     DEFAULT_ROSTER_COUNTS,
+    MODERN_NHL_TO_NHL94,
     NHL94_TEAM_ORDER,
     RETAIL_ROSTER_COUNTS,
     TEAM_COUNT,
@@ -205,7 +207,7 @@ def _looks_like_nhl94_snes(reader: NHL94SNESRomReader) -> bool:
     platform="snes",
     sport="hockey",
     requires_slot_mapping=False,
-    providers=("espn", "nhl"),
+    providers=("espn", "nhl", *league_slots.PROVIDERS),
 )
 class NHL94SNESPatcher(Patcher):
     """Teams map to ROM slots by three-letter code, so no manual mapping step.
@@ -217,6 +219,7 @@ class NHL94SNESPatcher(Patcher):
 
     #: Screen art `patch(images={name: png})` can replace; `export_images`
     #: writes the cartridge's current art for each. See `screens.SLOTS`.
+    league_providers = league_slots.PROVIDERS
     image_slots: tuple[str, ...] = screens.IMAGE_SLOT_NAMES
     fixes: tuple[str, ...] = tuple(FIXES)
     #: `patch` draws each mapped team's logo (Game Setup and the other menus,
@@ -356,13 +359,17 @@ class NHL94SNESPatcher(Patcher):
             if roster.team.code in strengths:
                 roster.extra["strength"] = strengths[roster.team.code]
 
+        name = "NHL"
+        if self.leagues:
+            rosters = self._lay_leagues(rosters, season)
+            name = " + ".join(league_slots.NAMES[n] for n in self.leagues)
         if on_progress is not None:
             on_progress(1.0, "Complete")
         # No league endpoint for this game, so every field but `season` is synthesised.
         return LeagueData(
             league=League(
                 id=0,
-                name="NHL",
+                name=name,
                 country="USA",
                 country_code="US",
                 logo_url="",
@@ -371,6 +378,30 @@ class NHL94SNESPatcher(Patcher):
             ),
             teams=rosters,
         )
+
+    def _lay_leagues(self, nhl: list[TeamRoster], season: int) -> list[TeamRoster]:
+        """`self.leagues`' clubs over the slots, each league's strengths ranked
+        within it, and today's NHL in the slots left."""
+        self.status(f"Fetching {', '.join(n.upper() for n in self.leagues)}...")
+        foreign = league_slots.fetch(
+            self.leagues, season, str(self.cache_dir), self.on_status, self._transport
+        )
+        for name in self.leagues:
+            clubs = [r for r in foreign if r.team.league == name]
+            rates = {
+                r.team.code: rate
+                for r in clubs
+                if (rate := _goal_rates(r.extra.get("leaders") or {})) is not None
+            }
+            strengths = _strengths(rates)
+            for roster in clubs:
+                if roster.team.code in strengths:
+                    roster.extra["strength"] = strengths[roster.team.code]
+        codes = [
+            next(c for c, s in MODERN_NHL_TO_NHL94.items() if s == slot and c in identity.CLUBS)
+            for slot in range(TEAM_COUNT)
+        ]
+        return league_slots.assign(foreign, nhl, codes, self.mapper.get_team_slot)
 
     def _espn_standings(self, season: int) -> dict[str, tuple[float, float]]:
         """`{code: (goals for, goals against) per game}` for `season` from ESPN's
@@ -433,14 +464,19 @@ class NHL94SNESPatcher(Patcher):
         counts = self._resolve_roster_counts(roster_counts)
         # Every fetched player is the league each one's ratings rank against
         # (`stat_mapper`), those whose team has no slot among them.
-        league = LeagueStats.from_lines(
-            (player, (roster.extra.get("leaders") or {}).get(str(player.id)) or {})
-            for roster in data.teams
-            for player in roster.players
-        )
+        leagues = {
+            key: LeagueStats.from_lines(
+                (player, (roster.extra.get("leaders") or {}).get(str(player.id)) or {})
+                for roster in data.teams
+                if roster.team.league == key
+                for player in roster.players
+            )
+            for key in {roster.team.league for roster in data.teams}
+        }
         teams: dict[int, NHL94TeamRecord] = {}
         for roster in data.teams:
-            slot = self.mapper.get_team_slot(roster.team.code)
+            slot = self.mapper.get_team_slot(roster.team.slot_code or roster.team.code)
+            league = leagues[roster.team.league]
             if slot is None or not 0 <= slot < TEAM_COUNT:
                 continue
             leaders = roster.extra.get("leaders") or {}
@@ -602,11 +638,23 @@ class NHL94SNESPatcher(Patcher):
         """Each target slot's club as the game shows it: names, banner, colours,
         uniforms and, with `logos`, its logo (`identity`). A slot whose record
         names no club keeps the cartridge's."""
+        # Another league's club takes its colours from its logo, so its logo is
+        # read even when none is drawn.
+        foreign = [s for s in targets if getattr(rosters.teams[s].team, "league", "")]
+        pictures = dict(
+            zip(
+                foreign,
+                parallel_map(lambda s: self._logo_png(rosters.teams[s], None), foreign),
+                strict=True,
+            )
+        )
         teams = {
             slot: team
             for slot in targets
-            if (team := identity.identity_of(rosters.teams[slot])) is not None
+            if (team := identity.identity_of(rosters.teams[slot], pictures.get(slot))) is not None
         }
+        if not logos:
+            teams = {slot: replace(team, logo=None) for slot, team in teams.items()}
         if not teams or writer.data is None:
             return
         base = writer.reader.header_offset
@@ -617,7 +665,7 @@ class NHL94SNESPatcher(Patcher):
             self.status("Pillow is not installed; team logos skipped")
         elif logos:
             self.status("Loading team logos...")
-            slots = sorted(teams)
+            slots = sorted(slot for slot in teams if slot not in pictures)
             pngs = parallel_map(
                 lambda slot: self._logo_png(rosters.teams[slot], teams[slot]), slots
             )
@@ -628,7 +676,7 @@ class NHL94SNESPatcher(Patcher):
         writer.data[base:] = rom
         self.status(f"Team identity written: {len(teams)}")
 
-    def _logo_png(self, record: NHL94TeamRecord, team: identity.Identity) -> bytes | None:
+    def _logo_png(self, record: NHL94TeamRecord, team: identity.Identity | None) -> bytes | None:
         """The club's logo: `assets_dir/logos/<team_id>.png`, else the provider's
         (ESPN's for a provider that sends none), downloaded once into
         `cache_dir/logos`. None, with a status line, when it cannot be had."""
@@ -637,7 +685,11 @@ class NHL94SNESPatcher(Patcher):
             override = self.assets_dir / "logos" / f"{club.id}.png"
             if override.is_file():
                 return override.read_bytes()
-        url = (club.logo_url if club is not None else "") or identity.logo_url(team.code)
+        url = (club.logo_url if club is not None else "") or (
+            identity.logo_url(team.code) if team is not None else ""
+        )
+        if not url:
+            return None
         cache = self.cache_dir / "logos" / f"{hashlib.sha1(url.encode()).hexdigest()}.png"
         if cache.is_file():
             return cache.read_bytes()
@@ -647,7 +699,7 @@ class NHL94SNESPatcher(Patcher):
             cache.write_bytes(png)
             return png
         except Exception as exc:  # noqa: BLE001 - a logo costs a picture, never the patch
-            self.status(f"{team.club.city}: logo skipped: {exc}")
+            self.status(f"{club.name if club is not None else url}: logo skipped: {exc}")
             return None
 
     def export_images(self, rom_path: Path, out_dir: Path) -> list[Path]:

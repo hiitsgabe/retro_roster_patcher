@@ -43,7 +43,14 @@ def skater_line(
 
 
 def goalie_line(
-    gp: Any, w: Any, losses: Any, gaa: Any, sv: Any, so: Any = 0, saves: Any = None
+    gp: Any,
+    w: Any,
+    losses: Any,
+    gaa: Any,
+    sv: Any,
+    so: Any = 0,
+    saves: Any = None,
+    against: Any = None,
 ) -> dict[str, Any]:
     save = _float(sv)
     line: dict[str, Any] = {
@@ -57,6 +64,8 @@ def goalie_line(
     }
     if saves is not None:
         line["SV"] = _int(saves)
+    if against is not None:
+        line["GA"] = _int(against)
     return line
 
 
