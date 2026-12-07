@@ -109,3 +109,22 @@ def assert_public_members_are_classified():
         assert public == set(network_calls) | set(offline_members)
 
     return _assert
+
+
+@pytest.fixture
+def routed():
+    """A transport serving each fixture at the URL `record.py` recorded it
+    from, so a client making several calls gets each its own body, and a URL
+    no fixture was recorded from fails the test."""
+    from tests.fixtures.api.record import SOURCES
+
+    by_url = {url: name for name, url in SOURCES.items()}
+
+    def transport(url, headers, timeout):
+        transport.calls.append(url)
+        if url not in by_url:
+            raise AssertionError(f"no fixture recorded from {url}")
+        return (FIXTURES / by_url[url]).read_bytes()
+
+    transport.calls = []
+    return transport

@@ -52,6 +52,18 @@ SOURCES = {
         "https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1"
         "/seasons/2025/types/1/teams/364/athletes/304901/statistics"
     ),
+    # The AHL through HockeyTech: Abbotsford (440) in 2026-27 (season 94).
+    "hockeytech_ahl_seasons.json": "https://lscluster.hockeytech.com/feed/index.php?fmt=json&lang=en&feed=modulekit&view=seasons&key=50c2cd9b5e18e390&client_code=ahl",
+    "hockeytech_ahl_teams.json": "https://lscluster.hockeytech.com/feed/index.php?fmt=json&lang=en&feed=modulekit&view=teamsbyseason&season_id=94&key=50c2cd9b5e18e390&client_code=ahl",
+    "hockeytech_ahl_roster.json": "https://lscluster.hockeytech.com/feed/index.php?fmt=json&lang=en&feed=modulekit&view=roster&team_id=440&season_id=94&key=50c2cd9b5e18e390&client_code=ahl",
+    "hockeytech_ahl_skaters.jsonp": (
+        "https://lscluster.hockeytech.com/feed/index.php?fmt=json&lang=en&feed=statviewfeed&view=players&season=94&team=440&position=skaters"
+        "&statsType=standard&qualified=all&league_id=4&limit=500&key=50c2cd9b5e18e390&client_code=ahl"
+    ),
+    "hockeytech_ahl_goalies.jsonp": (
+        "https://lscluster.hockeytech.com/feed/index.php?fmt=json&lang=en&feed=statviewfeed&view=players&season=94&team=440&position=goalies"
+        "&statsType=standard&qualified=all&league_id=4&limit=500&key=50c2cd9b5e18e390&client_code=ahl"
+    ),
 }
 
 
@@ -66,7 +78,8 @@ def record(name: str) -> int:
     """
     body = _http.default_transport(SOURCES[name], {}, _http.DEFAULT_TIMEOUT)
     try:
-        json.loads(body)
+        # HockeyTech's stats feed wraps its JSON in parentheses (JSONP).
+        json.loads(body[1:-1] if name.endswith(".jsonp") else body)
     except ValueError as exc:
         raise ValueError(f"not JSON ({exc}); body starts {body[:120]!r}") from exc
     (HERE / name).write_bytes(body)
