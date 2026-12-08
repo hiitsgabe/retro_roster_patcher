@@ -76,6 +76,12 @@ SOURCES = {
     "statsapi_fielding.json": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=fielding&season=2026&sportId=11&teamId=512&playerPool=All&limit=1000",
     "statsapi_hitting_splits.json": "https://statsapi.mlb.com/api/v1/stats?stats=statSplits&sitCodes=vl,vr&group=hitting&season=2026&sportId=11&teamId=512&playerPool=All&limit=1000",
     "statsapi_pitching_splits.json": "https://statsapi.mlb.com/api/v1/stats?stats=statSplits&sitCodes=vl,vr&group=pitching&season=2026&sportId=11&teamId=512&playerPool=All&limit=1000",
+    # NPB's English pages: the Giants' 2026 roster and lines, and 2025's batting
+    # page, which lays its rows out differently.
+    "npb_roster_g.html": "https://npb.jp/bis/eng/teams/rst_g.html",
+    "npb_batting_g.html": "https://npb.jp/bis/eng/2026/stats/idb1_g.html",
+    "npb_pitching_g.html": "https://npb.jp/bis/eng/2026/stats/idp1_g.html",
+    "npb_batting_g_2025.html": "https://npb.jp/bis/eng/2025/stats/idb1_g.html",
     "liiga_games.json": "https://liiga.fi/api/v2/games?tournament=runkosarja&season=2027",
     "liiga_players.json": "https://liiga.fi/api/v2/players/info?tournament=runkosarja&fromSeason=2027&toSeason=2027",
     "liiga_skaters.json": (
@@ -108,11 +114,15 @@ def record(name: str) -> int:
     somewhere else, as a bewildering assertion failure in a client test.
     """
     body = _http.default_transport(SOURCES[name], {}, _http.DEFAULT_TIMEOUT)
-    try:
-        # HockeyTech's stats feed wraps its JSON in parentheses (JSONP).
-        json.loads(body[1:-1] if name.endswith(".jsonp") else body)
-    except ValueError as exc:
-        raise ValueError(f"not JSON ({exc}); body starts {body[:120]!r}") from exc
+    if name.endswith(".html"):
+        if b"<table" not in body:
+            raise ValueError(f"no table in the page; body starts {body[:120]!r}")
+    else:
+        try:
+            # HockeyTech's stats feed wraps its JSON in parentheses (JSONP).
+            json.loads(body[1:-1] if name.endswith(".jsonp") else body)
+        except ValueError as exc:
+            raise ValueError(f"not JSON ({exc}); body starts {body[:120]!r}") from exc
     (HERE / name).write_bytes(body)
     return len(body)
 

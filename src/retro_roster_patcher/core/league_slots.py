@@ -16,6 +16,7 @@ from typing import Any
 from ..sports.hockeytech import LEAGUES, HockeyTechClient
 from ..sports.liiga import LiigaClient
 from ..sports.models import TeamRoster
+from ..sports.npb import NpbClient
 from ..sports.shl import ShlClient
 from ..sports.statsapi import SPORTS, StatsApiClient
 from .errors import CapabilityError
@@ -45,11 +46,13 @@ def client(
 
 def baseball_client(
     name: str, cache_dir: str, on_status: Callable[[str], None] | None = None, transport: Any = None
-) -> StatsApiClient:
+) -> StatsApiClient | NpbClient:
     """A baseball league's client: it answers the ESPN baseball calls a
     patcher makes of a club (`get_baseball_squad`, ...)."""
     if name in SPORTS:
         return StatsApiClient(name, cache_dir, on_status, transport)
+    if name == "npb":
+        return NpbClient(cache_dir, on_status, transport)
     raise ValueError(f"No client for league {name!r}")
 
 

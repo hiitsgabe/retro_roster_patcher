@@ -155,3 +155,23 @@ class LeagueClient:
         with open(path, "w") as f:
             json.dump(data, f)
         return data
+
+    def text(self, url: str) -> str:
+        """A page's text, cached like `get`."""
+        digest = hashlib.sha1(url.encode()).hexdigest()[:16]
+        path = os.path.join(self.cache_dir, f"{self.league}_{digest}.html")
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                return f.read()
+        emit_status(self.on_status, f"Fetching {url}...")
+        tx = self._transport or _http.default_transport
+        try:
+            body = tx(url, {}, _http.DEFAULT_TIMEOUT)
+        except ApiError:
+            raise
+        except Exception as exc:
+            raise ApiError(f"GET {url} failed: {exc}") from exc
+        page = body.decode("utf-8", errors="replace")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(page)
+        return page

@@ -99,3 +99,11 @@ def test_the_client_for_each_statsapi_league(tmp_path):
 
     for name in ("aaa", "aa", "a+", "a", "lmb"):
         assert isinstance(league_slots.baseball_client(name, str(tmp_path)), StatsApiClient)
+
+
+def test_the_npb_client(tmp_path):
+    from retro_roster_patcher.sports.npb import NpbClient
+
+    assert isinstance(league_slots.baseball_client("npb", str(tmp_path)), NpbClient)
+    with pytest.raises(ValueError):
+        league_slots.baseball_client("kbo", str(tmp_path))
