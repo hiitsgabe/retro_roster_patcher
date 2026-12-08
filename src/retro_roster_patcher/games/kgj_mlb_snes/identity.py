@@ -264,7 +264,6 @@ def write_names(rom: bytearray, teams: Mapping[int, tuple[str, str, str]]) -> No
     _NICK.write(rom, nick)
 
 
-
 def _fit_names(
     rom: bytearray, teams: Mapping[int, tuple[str, str, str]], foreign: Collection[int] = ()
 ) -> None:
@@ -272,7 +271,8 @@ def _fit_names(
     fit the cartridge's tables: another league's (`foreign`) first, an MLB
     club's only when theirs alone do not do it. The minors' and the Mexican
     League's names run longer than MLB's."""
-    caps = [(None, None), *((cap, None) for cap in range(12, 3, -1))]
+    caps: list[tuple[int | None, int | None]] = [(None, None)]
+    caps += [(cap, None) for cap in range(12, 3, -1)]
     caps += [(4, cap) for cap in range(12, 3, -1)]
     for own, mlb in caps:
         trial = bytearray(rom)

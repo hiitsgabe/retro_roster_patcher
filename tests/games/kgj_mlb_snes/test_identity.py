@@ -561,7 +561,9 @@ def test_divisions_follow_the_slot_code_of_a_foreign_club():
 
 def test_names_too_long_for_the_tables_are_cut_until_they_fit():
     rom = _cartridge()
-    teams = {s: _record(s, "SCRANTON WILKES BARRE", "SPACE COWBOYS", f"T{s:02d}") for s in range(30)}
+    teams = {
+        s: _record(s, "SCRANTON WILKES BARRE", "SPACE COWBOYS", f"T{s:02d}") for s in range(30)
+    }
     assert identity.write(rom, teams, {}) == []
     printed = identity.names(rom)
     assert all(city and nick for city, nick in printed)
@@ -571,7 +573,9 @@ def test_names_too_long_for_the_tables_are_cut_until_they_fit():
 
 def test_another_leagues_names_are_cut_before_an_mlb_clubs():
     rom = _cartridge()
-    teams = {s: _record(s, "SCRANTON WILKES BARRE", "SPACE COWBOYS", f"T{s:02d}") for s in range(20)}
+    teams = {
+        s: _record(s, "SCRANTON WILKES BARRE", "SPACE COWBOYS", f"T{s:02d}") for s in range(20)
+    }
     for record in teams.values():
         record.division_code = "DET"
     teams |= {s: _record(s, "PITTSBURGH", "PIRATES", "PIT") for s in range(20, 30)}
