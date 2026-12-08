@@ -70,11 +70,13 @@ def test_athlete_stats_use_espn_keys(tmp_path, routed):
     assert {"ERA", "K", "BB", "SV", "L", "TBF"} <= set(pitching)
 
 
-def test_splits_repeat_the_season_line(tmp_path, routed):
+def test_splits_share_out_the_season_line(tmp_path, routed):
     client, _, players = _giants(tmp_path, routed)
     splits = client.get_baseball_splits(players["Bobby Dalbec"].id, SEASON)
-    assert splits["vs. Left"] == splits["vs. Right"]
-    assert splits["vs. Left"]["AB"] == 492 and splits["vs. Left"]["AVG"] == pytest.approx(0.252)
+    left, right = splits["vs. Left"], splits["vs. Right"]
+    assert left["AB"] == round(492 * 0.28) and left["AB"] + right["AB"] == 492
+    assert left["HR"] + right["HR"] == 25
+    assert left["AVG"] == right["AVG"] == pytest.approx(0.252)
 
 
 def test_team_leaders_are_flat_season_lines(tmp_path, routed):

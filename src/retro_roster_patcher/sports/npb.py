@@ -93,6 +93,10 @@ PITCHING = {
     "ERA": ("ERA", ""),
 }
 SPLIT_KEYS = "AB R H 2B 3B HR RBI BB HBP SO SB CS AVG OBP SLG".split()
+#: The pages give no splits: a season's counts go to each hand in the share of
+#: plate appearances a batter usually gets against it, its rates to both.
+LEFT_SHARE = 0.28
+RATES = ("AVG", "OBP", "SLG")
 INFIELD = ("1B", "3B", "SS", "2B")
 OUTFIELD = ("CF", "RF", "LF")
 
@@ -305,8 +309,13 @@ class NpbClient(LeagueClient):
         own = line.get("batting") if "batting" in line and "pitching" not in line else None
         if own is None:
             return {}
-        same = {k: own[k] for k in SPLIT_KEYS if k in own}
-        return {"vs. Left": same, "vs. Right": dict(same)}
+        left = {
+            k: own[k] if k in RATES else float(round(own[k] * LEFT_SHARE))
+            for k in SPLIT_KEYS
+            if k in own
+        }
+        right = {k: own[k] if k in RATES else own[k] - left[k] for k in left}
+        return {"vs. Left": left, "vs. Right": right}
 
     def get_baseball_career(self, athlete_id: int, season: int) -> dict[str, dict]:
         return {}
