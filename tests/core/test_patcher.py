@@ -358,3 +358,15 @@ def test_a_slot_map_with_other_leagues_is_refused_not_ignored():
     patcher = LeaguePatcher(cache_dir="/tmp/cache", provider="liiga")
     with pytest.raises(CapabilityError, match="does not use slot mappings"):
         patcher.check_slot_mapping([SlotMapping(slot_index=0, team_id=1)])
+
+
+class BaseballLeaguePatcher(FakePatcher):
+    game_id = "fake-baseball-leagues"
+    sport = "baseball"
+    providers = ("espn", "aaa", "npb")
+    league_providers = ("aaa", "npb")
+
+
+def test_a_baseball_patcher_names_the_mlb_fill():
+    with pytest.raises(CapabilityError, match="MLB fill always comes from ESPN"):
+        BaseballLeaguePatcher(cache_dir="/tmp/cache", provider="aaa,espn")

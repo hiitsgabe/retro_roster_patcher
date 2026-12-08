@@ -116,6 +116,10 @@ class Patcher(ABC):
         #: today's NHL (`provider`) filling the rest.
         self.leagues = tuple(name for name in names if name in self.league_providers)
         if self.leagues and len(self.leagues) != len(names):
+            if self.sport == "baseball":
+                raise CapabilityError(
+                    "The MLB fill always comes from ESPN; name only the leagues, e.g. aaa,npb"
+                )
             raise CapabilityError(
                 "The NHL fill always comes from ESPN; name only the leagues, e.g. liiga,shl"
             )

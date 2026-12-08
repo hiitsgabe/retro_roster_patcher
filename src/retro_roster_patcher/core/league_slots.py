@@ -22,6 +22,9 @@ from .errors import CapabilityError
 PROVIDERS = (*LEAGUES, "liiga", "shl")
 NAMES = {"ahl": "AHL", "ohl": "OHL", "whl": "WHL", "qmjhl": "QMJHL", "echl": "ECHL"}
 NAMES |= {"liiga": "Liiga", "shl": "SHL"}
+BASEBALL = ("aaa", "aa", "a+", "a", "lmb", "npb")
+NAMES |= {"aaa": "Triple-A", "aa": "Double-A", "a+": "High-A", "a": "Single-A"}
+NAMES |= {"lmb": "LMB", "npb": "NPB"}
 #: The leagues whose clubs are known by name rather than by city: two can
 #: share a city (Tappara and Ilves are both Tampere's).
 BY_NAME = ("liiga", "shl")

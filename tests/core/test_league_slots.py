@@ -87,3 +87,8 @@ def test_the_client_for_each_league(tmp_path):
     assert isinstance(league_slots.client("shl", str(tmp_path)), ShlClient)
     with pytest.raises(ValueError):
         league_slots.client("khl", str(tmp_path))
+
+
+def test_baseball_league_names():
+    assert league_slots.BASEBALL == ("aaa", "aa", "a+", "a", "lmb", "npb")
+    assert all(name in league_slots.NAMES for name in league_slots.BASEBALL)
