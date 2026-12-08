@@ -502,3 +502,58 @@ def test_an_unknown_cartridge_keeps_its_identity_with_a_note(tmp_path):
     data, messages = _patch(tmp_path, fixture.build_kgj_rom(), {1: _record(1, "B", "R", "BOS")})
     assert len(data) == fixture.ROM_SIZE
     assert "not the cartridge this patcher knows" in messages[2]
+
+
+def test_a_foreign_club_stamps_its_own_names_and_the_slots_division():
+    record = KGJTeamRecord(index=6, name="Detroit Tigers")
+    toledo = Team(
+        id=512,
+        name="Toledo Mud Hens",
+        code="TOL",
+        city="Toledo",
+        nickname="Mud Hens",
+        league="aaa",
+        slot_code="DET",
+    )
+    identity.stamp(record, toledo)
+    assert (record.city, record.nickname, record.code) == ("TOLEDO", "MUD HENS", "TOL")
+    assert record.division_code == "DET" and record.colors == () and record.team_id == 512
+
+
+def test_a_foreign_code_equal_to_an_mlb_code_is_not_that_club():
+    record = KGJTeamRecord(index=7, name="Milwaukee Brewers")
+    sugar = Team(
+        id=5434,
+        name="Sugar Land Space Cowboys",
+        code="HOU",
+        city="Sugar Land",
+        nickname="Space Cowboys",
+        league="aaa",
+        slot_code="HOU",
+    )
+    identity.stamp(record, sugar)
+    assert record.name == "Milwaukee Brewers" and record.city == "SUGAR LAND"
+    columbus = KGJTeamRecord(index=0, name="")
+    identity.stamp(
+        columbus,
+        Team(
+            id=445,
+            name="Columbus Clippers",
+            code="COL",
+            city="Columbus",
+            nickname="Clippers",
+            league="aaa",
+            slot_code="CLE",
+        ),
+    )
+    assert columbus.division_code == "CLE"
+
+
+def test_divisions_follow_the_slot_code_of_a_foreign_club():
+    rom = _cartridge()
+    record = _record(0, "TOLEDO", "MUD HENS", "TOL")
+    record.division_code = "DET"
+    identity.write(rom, {fx_slot: record for fx_slot in (6,)}, {})
+    t = next(t for t in range(28) if identity.team_of(6) == t)
+    word = struct.unpack_from("<H", rom, fx.DIVISIONS + 2 * t)[0]
+    assert word & 0x7FFF == 2  # Detroit's, the Central

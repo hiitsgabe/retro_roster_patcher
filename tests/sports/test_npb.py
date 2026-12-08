@@ -24,7 +24,7 @@ def test_twelve_clubs_with_codes_and_logos(tmp_path, routed):
     giants = next(t for t in teams if t.code == "YOM")
     assert (giants.name, giants.city, giants.nickname, giants.league) == (
         "Yomiuri Giants",
-        "Tokyo",
+        "Yomiuri",
         "Giants",
         "npb",
     )

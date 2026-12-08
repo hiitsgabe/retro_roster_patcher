@@ -26,20 +26,21 @@ SITE = "https://npb.jp/bis/eng"
 LOGO = "https://p.npb.jp/img/common/logo/{season}/logo_{page}_l.gif"
 PHOTO = "https://p.npb.jp/players_photo/{season}/180/{page}/{number:03d}_{id}.jpg"
 CM, KG = 1 / 2.54, 2.20462
-#: page code -> (code, city, nickname, full name)
+#: page code -> (code, name before the nickname, nickname, full name). Japanese
+#: clubs go by their owner's name, not a city: two are Tokyo's.
 CLUBS = {
-    "g": ("YOM", "Tokyo", "Giants", "Yomiuri Giants"),
+    "g": ("YOM", "Yomiuri", "Giants", "Yomiuri Giants"),
     "t": ("HAN", "Hanshin", "Tigers", "Hanshin Tigers"),
-    "db": ("DEN", "Yokohama", "BayStars", "Yokohama DeNA BayStars"),
+    "db": ("DEN", "DeNA", "BayStars", "Yokohama DeNA BayStars"),
     "c": ("HIR", "Hiroshima", "Carp", "Hiroshima Toyo Carp"),
-    "s": ("YAK", "Tokyo", "Swallows", "Tokyo Yakult Swallows"),
-    "d": ("CHU", "Nagoya", "Dragons", "Chunichi Dragons"),
-    "h": ("SOF", "Fukuoka", "Hawks", "Fukuoka SoftBank Hawks"),
-    "f": ("NIP", "Hokkaido", "Fighters", "Hokkaido Nippon-Ham Fighters"),
-    "m": ("LOT", "Chiba", "Marines", "Chiba Lotte Marines"),
-    "e": ("RAK", "Sendai", "Eagles", "Tohoku Rakuten Golden Eagles"),
-    "b": ("ORX", "Osaka", "Buffaloes", "Orix Buffaloes"),
-    "l": ("SEI", "Saitama", "Lions", "Saitama Seibu Lions"),
+    "s": ("YAK", "Yakult", "Swallows", "Tokyo Yakult Swallows"),
+    "d": ("CHU", "Chunichi", "Dragons", "Chunichi Dragons"),
+    "h": ("SOF", "SoftBank", "Hawks", "Fukuoka SoftBank Hawks"),
+    "f": ("NIP", "Nippon-Ham", "Fighters", "Hokkaido Nippon-Ham Fighters"),
+    "m": ("LOT", "Lotte", "Marines", "Chiba Lotte Marines"),
+    "e": ("RAK", "Rakuten", "Eagles", "Tohoku Rakuten Golden Eagles"),
+    "b": ("ORX", "Orix", "Buffaloes", "Orix Buffaloes"),
+    "l": ("SEI", "Seibu", "Lions", "Saitama Seibu Lions"),
 }
 PAGES = list(CLUBS)
 TEAM_ID_BASE = 900000

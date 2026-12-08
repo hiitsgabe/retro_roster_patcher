@@ -143,6 +143,13 @@ def stamp(record: KGJTeamRecord, team: Team) -> None:
     """Put `team`'s identity on `record`, for `write`. A club whose slot moved
     takes its own 1994 name along (the Astros in the Brewers' slot are
     'Houston Astros')."""
+    if team.league:
+        record.nickname = clean(team.nickname or team.name)
+        record.city = clean(team.city) or record.nickname
+        record.code, record.division_code = clean(team.code), team.slot_code
+        record.colors = tuple(c for c in map(_hex_colour, (team.color, team.alternate_color)) if c)
+        record.team_id, record.logo_url = team.id, team.logo_url
+        return
     nickname = clean(team.short_name or team.name)
     city = CITY.get(team.code.upper()) or clean(clean(team.name).removesuffix(nickname))
     record.city, record.nickname = city or nickname, nickname
@@ -649,9 +656,9 @@ def write(
         return ["Team names, logos and colours left alone: not the cartridge this patcher knows"]
     if named:
         write_names(rom, {t: (r.city, r.nickname, r.code) for t, r in named.items()})
-        write_divisions(rom, {t: r.code for t, r in named.items()})
+        write_divisions(rom, {t: r.division_code or r.code for t, r in named.items()})
         sort_grid(rom)
-        keep_logos(rom, {t: r.code for t, r in named.items()})
+        keep_logos(rom, {t: r.code for t, r in named.items() if not r.division_code})
     if coloured or drawn:
         snes.grow(rom, _SIZE)
     if drawn:

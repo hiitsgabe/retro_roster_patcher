@@ -372,6 +372,9 @@ class KGJTeamRecord:
     colors: tuple[tuple[int, int, int], ...] = ()
     team_id: int | None = None
     logo_url: str = ""
+    # Another league's club: the MLB code of the slot it took, whose division
+    # it plays in. Empty for an MLB club.
+    division_code: str = ""
 
 
 @dataclass

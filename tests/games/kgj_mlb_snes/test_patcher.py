@@ -228,8 +228,9 @@ def test_the_patcher_maps_teams_without_a_slot_mapping():
     assert KGJMLBPatcher.requires_slot_mapping is False
 
 
-def test_the_patcher_declares_espn_as_its_only_provider():
-    assert KGJMLBPatcher.providers == ("espn",)
+def test_the_patcher_takes_espn_and_the_baseball_leagues():
+    assert KGJMLBPatcher.providers == ("espn", "aaa", "aa", "a+", "a", "lmb", "npb")
+    assert KGJMLBPatcher.league_providers == KGJMLBPatcher.providers[1:]
 
 
 def test_registering_this_game_makes_espns_mlb_methods_reachable():
@@ -1382,3 +1383,86 @@ def test_a_patched_seattle_frees_number_24_from_griffeys_head(
     rosters = patcher.map_rosters(_league_data(*((code, 25) for code in codes)))
     patcher.patch(rom_path=griffey_rom, output_path=out, rosters=rosters, **options)
     assert out.read_bytes()[GRIFFEY_JERSEY] == jersey
+
+
+class FakeLeague(FakeApi):
+    """A league client: its clubs, then the calls `FakeApi` answers."""
+
+    def __init__(self, clubs, **kwargs):
+        super().__init__([], **kwargs)
+        self._clubs = clubs
+
+    def teams(self, season):
+        return list(self._clubs)
+
+
+GIANTS = Team(
+    id=900000, name="Yomiuri Giants", code="YOM", city="Yomiuri", nickname="Giants", league="npb"
+)
+TACOMA = Team(
+    id=529,
+    name="Tacoma Rainiers",
+    code="TAC",
+    city="Tacoma",
+    nickname="Rainiers",
+    league="aaa",
+    slot_code="SEA",
+)
+
+
+def _league_patcher(tmp_path, provider, clubs):
+    p = KGJMLBPatcher(cache_dir=tmp_path / "cache", provider=provider)
+    p.api = FakeApi(_teams())
+    p.league_api = {provider: FakeLeague(clubs)}
+    return p
+
+
+def test_npb_clubs_take_the_first_free_slots_and_their_names(tmp_path):
+    p = _league_patcher(tmp_path, "npb", [GIANTS])
+    data = p.fetch(season=2026)
+    by_name = {r.team.name: r for r in data.teams}
+    giants = by_name["Yomiuri Giants"]
+    assert p.mapper.get_team_slot(giants.team.slot_code) == 0
+    assert len(giants.players) == 25
+    assert p.mapper.get_team_slot(by_name["Seattle Mariners"].team.slot_code) == SEA_SLOT
+    assert "NPB" in data.league.name
+    record = p.map_rosters(data).teams[0]
+    assert (record.city, record.nickname, record.code) == ("YOMIURI", "GIANTS", "YOM")
+
+
+def test_a_triple_a_club_takes_its_parents_slot(tmp_path):
+    p = _league_patcher(tmp_path, "aaa", [TACOMA])
+    data = p.fetch(season=2026)
+    assert [
+        r.team.name for r in data.teams if p.mapper.get_team_slot(r.team.slot_code) == SEA_SLOT
+    ] == ["Tacoma Rainiers"]
+    assert p.map_rosters(data).teams[SEA_SLOT].nickname == "RAINIERS"
+
+
+def test_a_league_clubs_squad_and_lines_come_from_its_league(tmp_path):
+    p = _league_patcher(tmp_path, "npb", [GIANTS])
+    p.fetch(season=2026)
+    assert (900000, 2026) in p.league_api["npb"].squad_calls
+    assert (900000, 2026) not in p.api.squad_calls
+
+
+def test_an_mlb_only_fetch_leaves_slot_codes_empty(patcher):
+    assert all(r.team.slot_code == "" for r in patcher.fetch(season=2026).teams)
+
+
+def test_espn_named_with_a_league_is_refused(tmp_path):
+    with pytest.raises(CapabilityError, match="MLB fill"):
+        KGJMLBPatcher(cache_dir=tmp_path / "cache", provider="npb,espn")
+
+
+def test_a_foreign_club_without_colours_wears_its_logos(tmp_path):
+    pytest.importorskip("PIL")
+    from PIL import Image
+
+    logos = tmp_path / "assets" / "logos"
+    logos.mkdir(parents=True)
+    Image.new("RGB", (40, 40), (200, 16, 46)).save(logos / "529.png")
+    p = KGJMLBPatcher(cache_dir=tmp_path / "cache", assets_dir=tmp_path / "assets")
+    record = KGJTeamRecord(index=SEA_SLOT, name="", code="TAC", team_id=529)
+    p._logos(MappedRosters(game_id=p.game_id, teams={SEA_SLOT: record}))
+    assert record.colors and record.colors[0] == (200, 16, 46)

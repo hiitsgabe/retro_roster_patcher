@@ -23,9 +23,11 @@ from __future__ import annotations
 import copy
 import hashlib
 import io
+from functools import partial
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from ...core import league_slots, logo_colors
 from ...core.concurrency import parallel_map
 from ...core.errors import ApiError, RomError, as_rom_error
 from ...core.headshots import measure_faces
@@ -44,7 +46,7 @@ from ...core.registry import register
 from ...core.skin import tone
 from ...sports import _http
 from ...sports.espn import EspnClient
-from ...sports.models import League, LeagueData, TeamRoster
+from ...sports.models import League, LeagueData, Team, TeamRoster
 from . import expansion, identity, looks, screens
 from .models import (
     AL_TEAMS,
@@ -107,6 +109,10 @@ def _derby(rosters: MappedRosters) -> tuple[list[KGJPlayerRecord], list[KGJPlaye
     return nl, al
 
 
+def _line(api: Any, season: int, player: Any) -> dict[str, dict]:
+    return api.get_baseball_athlete_stats(player.id, season)
+
+
 def _stats(roster: TeamRoster) -> dict:
     """The fetched season lines by player id (str). `leaders` is what fetches
     before full stat lines stored there."""
@@ -152,7 +158,7 @@ def _lineup_positions(own: list[str], wanted: tuple[str, ...]) -> list[str]:
     platform="snes",
     sport="baseball",
     requires_slot_mapping=False,
-    providers=("espn",),
+    providers=("espn", *league_slots.BASEBALL),
 )
 class KGJMLBPatcher(Patcher):
     """Teams map to ROM slots by abbreviation, so no manual mapping step.
@@ -168,6 +174,7 @@ class KGJMLBPatcher(Patcher):
     #: abbreviations, divisions and uniform colours are always the club's.
     supports_logos: bool = True
     supports_looks: bool = True
+    league_providers = league_slots.BASEBALL
     #: Screen art `patch(images={name: png})` can replace; `export_images`
     #: writes the cartridge's current art for each. See `screens.SLOTS`.
     image_slots: tuple[str, ...] = screens.IMAGE_SLOT_NAMES
@@ -194,6 +201,8 @@ class KGJMLBPatcher(Patcher):
         self._transport = transport
         self.mapper = KGJStatMapper()
         self.api = EspnClient(str(self.cache_dir), on_status, transport=transport)
+        #: Each named league's client, built on first use.
+        self.league_api: dict[str, Any] = {}
 
     # -- analyze ------------------------------------------------------------
 
@@ -245,8 +254,10 @@ class KGJMLBPatcher(Patcher):
         if not teams:
             raise ApiError("The provider returned no MLB teams")
 
+        if self.leagues:
+            teams = self._with_leagues(teams, season)
         # Only teams that exist as a slot in the 1994 ROM are worth fetching.
-        mapped = [(t, s) for t in teams if (s := self.mapper.get_team_slot(t.code)) is not None]
+        mapped = [(t, s) for t in teams if (s := self._slot(t)) is not None]
         if not mapped:
             raise ApiError("No fetched team matches a Ken Griffey Jr. MLB ROM slot")
 
@@ -257,13 +268,12 @@ class KGJMLBPatcher(Patcher):
             # The squad endpoint has no season in its URL but does have one in
             # its cache key, so the season must be passed here too or the first
             # season ever fetched is served forever.
-            players = self.api.get_baseball_squad(team.id, season) or []
+            api = self.league_api[team.league] if team.league else self.api
+            players = api.get_baseball_squad(team.id, season) or []
             # Each player's whole season line, one request each (cached): the
             # pitching line for a pitcher, the batting and fielding lines for
             # anyone else.
-            lines = parallel_map(
-                lambda p: self.api.get_baseball_athlete_stats(p.id, season), players
-            )
+            lines = parallel_map(partial(_line, api, season), players)
             stats = {
                 str(p.id): line[kind]
                 for p, line in zip(players, lines, strict=True)
@@ -284,7 +294,7 @@ class KGJMLBPatcher(Patcher):
                     extra={
                         "stats": stats,
                         "fielding": fielding,
-                        "lineup": self.api.get_baseball_lineup(team.id, season),
+                        "lineup": api.get_baseball_lineup(team.id, season),
                         "lineup_size": len(_lineup(slot)),
                     },
                 )
@@ -298,7 +308,11 @@ class KGJMLBPatcher(Patcher):
         return LeagueData(
             league=League(
                 id=0,
-                name="MLB",
+                name=" + ".join(
+                    [*(league_slots.NAMES[n] for n in self.leagues), "MLB"]
+                    if self.leagues
+                    else ["MLB"]
+                ),
                 country="USA",
                 country_code="US",
                 logo_url="",
@@ -307,6 +321,29 @@ class KGJMLBPatcher(Patcher):
             ),
             teams=rosters,
         )
+
+    def _slot(self, team: Team) -> int | None:
+        return self.mapper.get_team_slot(team.slot_code or team.code)
+
+    def _with_leagues(self, mlb: list[Team], season: int) -> list[Team]:
+        """The named leagues' clubs laid over the slots (`league_slots.assign`),
+        today's MLB clubs keeping the rest; each with `slot_code` its slot's."""
+        foreign = []
+        for name in self.leagues:
+            if name not in self.league_api:
+                self.league_api[name] = league_slots.baseball_client(
+                    name, str(self.cache_dir), self.on_status, self._transport
+                )
+            self.status(f"Fetching {league_slots.NAMES[name]} clubs...")
+            foreign += [TeamRoster(team=t) for t in self.league_api[name].teams(season)]
+        codes = [
+            next(c for c, s in MODERN_MLB_TO_KGJ.items() if s == slot)
+            for slot in range(expansion.TEAMS)
+        ]
+        home = [TeamRoster(team=t) for t in mlb]
+        return [
+            r.team for r in league_slots.assign(foreign, home, codes, self.mapper.get_team_slot)
+        ]
 
     # -- map ----------------------------------------------------------------
 
@@ -319,7 +356,7 @@ class KGJMLBPatcher(Patcher):
     def _groups(self, roster: TeamRoster) -> tuple[list, list, list]:
         """`select_roster_groups` for one fetched club; the one selection both
         `suggest_squad_order` and `map_rosters` make, so the two agree."""
-        slot = self.mapper.get_team_slot(roster.team.code)
+        slot = self._slot(roster.team)
         return self.mapper.select_roster_groups(
             roster.players,
             _stats(roster),
@@ -354,7 +391,7 @@ class KGJMLBPatcher(Patcher):
         )
         teams: dict[int, KGJTeamRecord] = {}
         for roster in data.teams:
-            slot = self.mapper.get_team_slot(roster.team.code)
+            slot = self._slot(roster.team)
             if slot is None or not 0 <= slot < expansion.TEAMS:
                 continue
             stats = _stats(roster)
@@ -589,6 +626,12 @@ class KGJMLBPatcher(Patcher):
                 self.status(f"{record.name}: logo skipped: {exc}")
                 continue
             pictures[slot] = picture
+            if not record.colors:
+                # Another league's club comes with no colours; its logo's stand in.
+                record.colors = tuple(
+                    (int(h[:2], 16), int(h[2:4], 16), int(h[4:], 16))
+                    for h in logo_colors.colors(png)
+                )
         return pictures
 
     def _load_logo(self, url: str) -> bytes:
