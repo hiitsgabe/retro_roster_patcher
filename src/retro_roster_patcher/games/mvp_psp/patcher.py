@@ -20,6 +20,7 @@ See `_HashPool`.
 from __future__ import annotations
 
 import os
+from collections.abc import Collection
 from dataclasses import replace
 from datetime import date
 from itertools import zip_longest
@@ -536,22 +537,25 @@ class MVPPSPPatcher(Patcher):
     def _with_leagues(self, mlb: list[Team], season: int) -> list[Team]:
         """The named leagues' clubs laid over the slots, today's MLB clubs
         keeping the rest; each with `slot_code` its slot's."""
-        foreign = []
         for name in self.leagues:
             if name not in self.league_api:
                 self.league_api[name] = league_slots.baseball_client(
                     name, str(self.cache_dir), self.on_status, self._transport
                 )
-            self.status(f"Fetching {league_slots.NAMES[name]} clubs...")
-            foreign += [TeamRoster(team=t) for t in self.league_api[name].teams(season)]
+        self.status(f"Fetching {', '.join(league_slots.NAMES[n] for n in self.leagues)} clubs...")
         codes = [
             next(c for c in MODERN_MLB_TO_MVP if self.mapper.get_team_slot(c) == slot)
             for slot in range(TEAM_COUNT)
         ]
-        home = [TeamRoster(team=t) for t in mlb]
-        return [
-            r.team for r in league_slots.assign(foreign, home, codes, self.mapper.get_team_slot)
-        ]
+        return league_slots.baseball_clubs(
+            self.leagues,
+            self.league_api,
+            mlb,
+            season,
+            codes,
+            self.mapper.get_team_slot,
+            self.on_status,
+        )
 
     def suggest_squad_order(self, team_roster):
         """`select_roster`'s order with the nine starters in the batting order
@@ -769,6 +773,8 @@ class MVPPSPPatcher(Patcher):
                 self._portraits(writer, rosters, rom_path)
             if options.get("logos", True):
                 self._logos(writer, rosters, rom_path)
+            else:
+                self._note_bare_logos(rosters, set())
 
             self.status("Saving patched ISO...")
             if on_progress is not None:
@@ -912,14 +918,27 @@ class MVPPSPPatcher(Patcher):
             )
         return teams_patched, players_patched
 
+    def _note_bare_logos(self, rosters: MappedRosters, drawn: Collection[int]) -> None:
+        """Name every other league's club whose own logo was not drawn: it
+        shows its slot's MLB club's."""
+        bare = [
+            rosters.clubs[slot].name
+            for slot, record in rosters.teams.items()
+            if slot in rosters.clubs and slot not in drawn
+        ]
+        if bare:
+            self.status(f"No logo drawn for {', '.join(bare)}: they show their slot's MLB logo")
+
     def _logos(self, writer: MVPPSPRomWriter, rosters: MappedRosters, rom_path: Path) -> None:
         """Each patched club's current crest over its team-select logo (`logos`)."""
         teams = writer.reader.records.get("team", {})
         urls = {}
+        slots = {}
         for slot, url in self._logo_urls(rosters).items():
             artid = teams.get(TEAM_HASHES[MVP_TEAM_ABBREVS[slot]], {}).get(TEAM_ARTID, "")
             if artid.strip().isdigit():
                 urls[int(artid)] = url
+                slots[int(artid)] = slot
         crests = dict(
             zip(
                 urls,
@@ -929,6 +948,7 @@ class MVPPSPPatcher(Patcher):
                 strict=True,
             )
         )
+        self._note_bare_logos(rosters, {slots[a] for a, png in crests.items() if png is not None})
         with open(rom_path, "rb") as f:
             writer.edits += logos.edits(
                 f, {a: png for a, png in crests.items() if png is not None}, self.status

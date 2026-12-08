@@ -136,3 +136,36 @@ def test_every_call_threads_the_transport(tmp_path, monkeypatch):
     client.teams(SEASON)
     client.get_baseball_squad(512, SEASON)
     assert urls[0].endswith("teams?sportId=11&season=2026") and len(urls) == 8
+
+
+def test_a_player_on_two_clubs_reads_each_clubs_own_line(tmp_path):
+    import json
+
+    def body(url):
+        team = 1 if "teamId=1&" in url or "/teams/1/" in url else 2
+        if "/roster" in url:
+            return {
+                "roster": [
+                    {"person": {"id": 7, "fullName": "Seven"}, "position": {"abbreviation": "SS"}}
+                ]
+            }
+        if "group=fielding" in url:
+            stat = {"gamesPlayed": 5 * team, "putOuts": 10 * team}
+            pos = {"abbreviation": "SS" if team == 1 else "2B"}
+            return {"stats": [{"splits": [{"player": {"id": 7}, "stat": stat, "position": pos}]}]}
+        if "stats=season&group=hitting" in url:
+            return {"stats": [{"splits": [{"player": {"id": 7}, "stat": {"homeRuns": team}}]}]}
+        return {"stats": [{"splits": []}]}
+
+    def transport(url, headers, timeout):
+        return json.dumps(body(url)).encode()
+
+    client = _client(tmp_path, transport)
+    client.get_baseball_squad(1, SEASON)
+    client.get_baseball_squad(2, SEASON)
+    client.get_baseball_squad(1, SEASON)
+    line = client.get_baseball_athlete_stats(7, SEASON)
+    assert line["batting"]["HR"] == 1 and line["fielding"]["putouts"] == 10
+    assert "As 2B" not in client.get_baseball_splits(7, SEASON)
+    client.get_baseball_squad(2, SEASON)
+    assert client.get_baseball_athlete_stats(7, SEASON)["fielding"]["putouts"] == 20

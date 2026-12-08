@@ -95,7 +95,7 @@ def test_the_2025_page_layout_parses_too():
     assert okamoto["G"] == 69 and okamoto["HR"] == 15 and okamoto["AVG"] == pytest.approx(0.327)
 
 
-def test_a_season_with_no_pages_gives_no_clubs_and_says_so(tmp_path):
+def test_a_season_with_no_pages_gives_empty_squads_and_says_so(tmp_path):
     said = []
 
     def transport(url, headers, timeout):
@@ -114,3 +114,22 @@ def test_a_changed_page_raises_api_error_naming_the_url(tmp_path):
     client = _client(tmp_path, transport)
     with pytest.raises(ApiError, match="npb.jp"):
         client.get_baseball_squad(client.teams(SEASON)[0].id, SEASON)
+
+
+def test_a_player_on_two_clubs_reads_each_clubs_own_line(tmp_path, monkeypatch):
+    import retro_roster_patcher.sports.npb as npb
+
+    def rows(page):
+        if "idb1_" not in page:
+            return {}
+        return {"Doe, John": {"G": 10.0, "PA": 40.0, "HR": 1.0 if "idb1_g" in page else 2.0}}
+
+    monkeypatch.setattr(npb, "stat_rows", rows)
+    client = _client(tmp_path, lambda url, headers, timeout: url.encode())
+    giants, tigers = (t for t in client.teams(SEASON) if t.code in ("YOM", "HAN"))
+    (doe,) = client.get_baseball_squad(giants.id, SEASON)
+    client.get_baseball_squad(tigers.id, SEASON)
+    client.get_baseball_squad(giants.id, SEASON)
+    assert client.get_baseball_athlete_stats(doe.id, SEASON)["batting"]["HR"] == 1
+    client.get_baseball_squad(tigers.id, SEASON)
+    assert client.get_baseball_athlete_stats(doe.id, SEASON)["batting"]["HR"] == 2

@@ -23,6 +23,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import io
+from collections.abc import Collection
 from functools import partial
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -328,22 +329,25 @@ class KGJMLBPatcher(Patcher):
     def _with_leagues(self, mlb: list[Team], season: int) -> list[Team]:
         """The named leagues' clubs laid over the slots (`league_slots.assign`),
         today's MLB clubs keeping the rest; each with `slot_code` its slot's."""
-        foreign = []
         for name in self.leagues:
             if name not in self.league_api:
                 self.league_api[name] = league_slots.baseball_client(
                     name, str(self.cache_dir), self.on_status, self._transport
                 )
-            self.status(f"Fetching {league_slots.NAMES[name]} clubs...")
-            foreign += [TeamRoster(team=t) for t in self.league_api[name].teams(season)]
+        self.status(f"Fetching {', '.join(league_slots.NAMES[n] for n in self.leagues)} clubs...")
         codes = [
             next(c for c, s in MODERN_MLB_TO_KGJ.items() if s == slot)
             for slot in range(expansion.TEAMS)
         ]
-        home = [TeamRoster(team=t) for t in mlb]
-        return [
-            r.team for r in league_slots.assign(foreign, home, codes, self.mapper.get_team_slot)
-        ]
+        return league_slots.baseball_clubs(
+            self.leagues,
+            self.league_api,
+            mlb,
+            season,
+            codes,
+            self.mapper.get_team_slot,
+            self.on_status,
+        )
 
     # -- map ----------------------------------------------------------------
 
@@ -529,6 +533,7 @@ class KGJMLBPatcher(Patcher):
 
         # Names, divisions, the team-select order, logos and uniform colours.
         pictures = self._logos(rosters) if options.get("logos", True) else {}
+        self._note_bare_logos(rosters, set(pictures))
         for note in identity.draw(writer.data, rosters.teams, pictures):
             self.status(note)
 
@@ -590,6 +595,17 @@ class KGJMLBPatcher(Patcher):
             return screens.export(Path(rom_path), Path(out_dir))
 
     # -- logos --------------------------------------------------------------
+
+    def _note_bare_logos(self, rosters: MappedRosters, drawn: Collection[int]) -> None:
+        """Name every other league's club whose own logo was not drawn: it
+        shows its slot's MLB club's."""
+        bare = [
+            f"{record.city} {record.nickname}"
+            for slot, record in rosters.teams.items()
+            if record.division_code and slot not in drawn
+        ]
+        if bare:
+            self.status(f"No logo drawn for {', '.join(bare)}: they show their slot's MLB logo")
 
     def _logos(self, rosters: MappedRosters) -> dict[int, Image.Image]:
         """Each mapped slot's logo: `assets_dir/logos/<team_id>.png`, else the

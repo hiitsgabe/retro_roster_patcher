@@ -173,6 +173,8 @@ class WRTeamRecord:
     colors: tuple[tuple[int, int, int], ...] = ()
     team_id: int | None = None
     logo_url: str = ""
+    #: Another league's provider name for its club; empty for an MLB club.
+    league: str = ""
 
 
 @dataclass

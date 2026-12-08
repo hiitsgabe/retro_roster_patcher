@@ -9,16 +9,17 @@ for its slot.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import replace
 from typing import Any
 
 from ..sports.hockeytech import LEAGUES, HockeyTechClient
 from ..sports.liiga import LiigaClient
-from ..sports.models import TeamRoster
+from ..sports.models import Team, TeamRoster
 from ..sports.npb import NpbClient
 from ..sports.shl import ShlClient
 from ..sports.statsapi import SPORTS, StatsApiClient
+from .concurrency import emit_status
 from .errors import CapabilityError
 
 PROVIDERS = (*LEAGUES, "liiga", "shl")
@@ -54,6 +55,32 @@ def baseball_client(
     if name == "npb":
         return NpbClient(cache_dir, on_status, transport)
     raise ValueError(f"No client for league {name!r}")
+
+
+def baseball_clubs(
+    names: Sequence[str],
+    clients: Mapping[str, Any],
+    mlb: Sequence[Team],
+    season: int,
+    slot_codes: Sequence[str],
+    slot_of: Callable[[str], int | None],
+    on_status: Callable[[str], None] | None = None,
+) -> list[Team]:
+    """The leagues `names`' clubs with players in `season` laid over a
+    baseball game's slots (`assign`), today's MLB clubs (`mlb`) keeping the
+    rest; each with `slot_code` its slot's. A club with no players that
+    season takes no slot, and a league left with none says so."""
+    foreign = []
+    for name in names:
+        source = clients[name]
+        clubs = [t for t in source.teams(season) if source.get_baseball_squad(t.id, season)]
+        if not clubs:
+            emit_status(
+                on_status, f"{NAMES[name]} {season}: no clubs with players; MLB keeps their slots"
+            )
+        foreign += [TeamRoster(team=t) for t in clubs]
+    home = [TeamRoster(team=t) for t in mlb]
+    return [r.team for r in assign(foreign, home, slot_codes, slot_of)]
 
 
 def fetch(

@@ -1912,3 +1912,12 @@ def test_foreign_logos_come_from_the_fetched_teams(tmp_path):
     rosters = patcher.map_rosters(patcher.fetch(season=2026))
     urls = patcher._logo_urls(rosters)
     assert urls[0] == SALTILLO.logo_url
+
+
+def test_a_foreign_club_left_without_a_logo_is_named(tmp_path):
+    said = []
+    patcher = _league_patcher(tmp_path, SALTILLO, full_squad(5000))
+    patcher.on_status = said.append
+    rosters = patcher.map_rosters(patcher.fetch(season=2026))
+    patcher._note_bare_logos(rosters, set())
+    assert any("Saraperos de Saltillo" in line for line in said)

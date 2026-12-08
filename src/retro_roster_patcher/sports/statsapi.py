@@ -166,6 +166,10 @@ class StatsApiClient(LeagueClient):
         self.league = league
         self.sport = SPORTS[league]
         super().__init__(cache_dir, on_status, transport)
+        # Each club's own lines and splits by player: a man traded inside the
+        # league has a line at each club, and reads the one of the club whose
+        # squad was asked for last.
+        self._loaded: dict[int, tuple[dict, dict]] = {}
         self._lines: dict[int, dict[str, dict[str, float]]] = {}
         self._splits: dict[int, dict[str, dict[str, float]]] = {}
         self._squads: dict[int, list[Player]] = {}
@@ -215,6 +219,8 @@ class StatsApiClient(LeagueClient):
         return list(stats[0].get("splits") or []) if stats else []
 
     def _load(self, team_id: int, season: int) -> None:
+        self._lines, self._splits = {}, {}
+        self._loaded[team_id] = (self._lines, self._splits)
         for group, keys in (("hitting", BATTING), ("pitching", PITCHING)):
             category = "batting" if group == "hitting" else "pitching"
             for row in self._stats(team_id, season, "season", group):
@@ -245,6 +251,7 @@ class StatsApiClient(LeagueClient):
 
     def get_baseball_squad(self, team_id: int, season: int | None = None) -> list[Player]:
         if team_id in self._squads:
+            self._lines, self._splits = self._loaded[team_id]
             return self._squads[team_id]
         year = int(season or 0)
         url = f"{API}/teams/{team_id}/roster?rosterType=fullSeason&season={year}&hydrate=person"

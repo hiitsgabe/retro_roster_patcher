@@ -195,6 +195,9 @@ class NpbClient(LeagueClient):
         transport: Any = None,
     ) -> None:
         super().__init__(cache_dir, on_status, transport)
+        # Each club's own lines: a man traded inside the league is on two clubs'
+        # pages and reads the line of the club whose squad was asked for last.
+        self._loaded: dict[int, dict[int, dict[str, dict[str, float]]]] = {}
         self._lines: dict[int, dict[str, dict[str, float]]] = {}
         self._squads: dict[int, list[Player]] = {}
 
@@ -223,7 +226,9 @@ class NpbClient(LeagueClient):
 
     def get_baseball_squad(self, team_id: int, season: int | None = None) -> list[Player]:
         if team_id in self._squads:
+            self._lines = self._loaded.get(team_id, {})
             return self._squads[team_id]
+        self._lines = self._loaded[team_id] = {}
         page, year = PAGES[team_id - TEAM_ID_BASE], int(season or 0)
         urls = [f"{SITE}/{year}/stats/idb1_{page}.html", f"{SITE}/{year}/stats/idp1_{page}.html"]
         pages = [self._page(url) for url in urls]

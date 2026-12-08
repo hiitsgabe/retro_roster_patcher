@@ -1466,3 +1466,27 @@ def test_a_foreign_club_without_colours_wears_its_logos(tmp_path):
     record = KGJTeamRecord(index=SEA_SLOT, name="", code="TAC", team_id=529)
     p._logos(MappedRosters(game_id=p.game_id, teams={SEA_SLOT: record}))
     assert record.colors and record.colors[0] == (200, 16, 46)
+
+
+def test_a_league_season_without_players_leaves_every_slot_to_mlb(tmp_path):
+    said = []
+    p = KGJMLBPatcher(cache_dir=tmp_path / "cache", provider="npb", on_status=said.append)
+    p.api = FakeApi(_teams())
+    p.league_api = {"npb": FakeLeague([GIANTS], squad_size=0)}
+    data = p.fetch(season=2027)
+    assert all(not r.team.league for r in data.teams)
+    assert (
+        p.mapper.get_team_slot(next(r for r in data.teams if r.team.code == "SEA").team.slot_code)
+        == SEA_SLOT
+    )
+    assert any("NPB 2027" in line for line in said)
+
+
+def test_a_foreign_club_left_without_a_logo_is_named(tmp_path):
+    said = []
+    p = KGJMLBPatcher(cache_dir=tmp_path / "cache", on_status=said.append)
+    toledo = KGJTeamRecord(index=6, name="", city="TOLEDO", nickname="MUD HENS", code="TOL")
+    toledo.division_code = "DET"
+    detroit = KGJTeamRecord(index=7, name="", city="DETROIT", nickname="TIGERS", code="DET")
+    p._note_bare_logos(MappedRosters(game_id=p.game_id, teams={6: toledo, 7: detroit}), set())
+    assert any("TOLEDO MUD HENS" in line and "DETROIT" not in line for line in said)

@@ -13,6 +13,7 @@ import hashlib
 import importlib.util
 import io
 import itertools
+from collections.abc import Collection
 from functools import partial
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -79,6 +80,7 @@ def _lineup(slot: int) -> tuple[str, ...]:
 def _stamp(record: WRTeamRecord, team: Team) -> None:
     record.team_id, record.logo_url = team.id, team.logo_url
     if team.league:
+        record.league = team.league
         record.nickname = clean(team.nickname or team.name)
         record.city = clean(team.city) or record.nickname
         record.code = clean(team.code)
@@ -222,24 +224,27 @@ class KGJWRPatcher(Patcher):
     def _with_leagues(self, mlb: list[Team], season: int) -> list[Team]:
         """The named leagues' clubs laid over the club slots (never the
         All-Stars'), today's MLB clubs keeping the rest."""
-        foreign = []
         for name in self.leagues:
             if name not in self.league_api:
                 self.league_api[name] = league_slots.baseball_client(
                     name, str(self.cache_dir), self.on_status, self._transport
                 )
-            self.status(f"Fetching {league_slots.NAMES[name]} clubs...")
-            foreign += [TeamRoster(team=t) for t in self.league_api[name].teams(season)]
+        self.status(f"Fetching {', '.join(league_slots.NAMES[n] for n in self.leagues)} clubs...")
         codes = [
             next((c for c, s in MODERN_MLB_TO_WR.items() if s == slot), "")
             if slot in _PATCHABLE
             else ""
             for slot in range(max(_PATCHABLE) + 1)
         ]
-        home = [TeamRoster(team=t) for t in mlb]
-        return [
-            r.team for r in league_slots.assign(foreign, home, codes, self.mapper.get_team_slot)
-        ]
+        return league_slots.baseball_clubs(
+            self.leagues,
+            self.league_api,
+            mlb,
+            season,
+            codes,
+            self.mapper.get_team_slot,
+            self.on_status,
+        )
 
     def _groups(self, roster: TeamRoster) -> tuple[list[Player], list[Player], list[Player]]:
         slot = self._slot(roster.team)
@@ -359,6 +364,7 @@ class KGJWRPatcher(Patcher):
         for note in identity.draw(writer.data, clubs):
             self.status(note)
         pictures = self._logos(rosters) if options.get("logos", True) else {}
+        self._note_bare_logos(rosters, set(pictures))
         screen_art = screens.load_images(options.get("images"), self.status)
         start = header_size(len(writer.data))
         body = bytearray(writer.data[start:])
@@ -391,6 +397,17 @@ class KGJWRPatcher(Patcher):
         if not Path(rom_path).exists():
             raise RomError(f"ROM not found: {rom_path}")
         return screens.export(Path(rom_path), Path(out_dir))
+
+    def _note_bare_logos(self, rosters: MappedRosters, drawn: Collection[int]) -> None:
+        """Name every other league's club whose own logo was not drawn: it
+        shows its slot's MLB club's."""
+        bare = [
+            f"{record.city} {record.nickname}"
+            for slot, record in rosters.teams.items()
+            if record.league and slot not in drawn
+        ]
+        if bare:
+            self.status(f"No logo drawn for {', '.join(bare)}: they show their slot's MLB logo")
 
     def _logos(self, rosters: MappedRosters) -> dict[int, Image.Image]:
         """Each mapped coin slot's logo: `assets_dir/logos/<team_id>.png`, else

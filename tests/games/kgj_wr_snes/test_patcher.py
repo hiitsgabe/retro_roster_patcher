@@ -410,3 +410,13 @@ def test_a_parent_slot_is_kept_for_the_minors(tmp_path):
     assert [r.team.name for r in data.teams if p.mapper.get_team_slot(r.team.slot_code) == sea] == [
         "Tacoma Rainiers"
     ]
+
+
+def test_a_foreign_club_left_without_a_logo_is_named(tmp_path):
+    said = []
+    p = _league_patcher(tmp_path, _npb(1))
+    p.on_status = said.append
+    data = p.fetch(season=2026)
+    rosters = p.map_rosters(data)
+    p._note_bare_logos(rosters, set())
+    assert any("NICK 0" in line for line in said)
