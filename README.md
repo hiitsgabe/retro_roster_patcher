@@ -24,9 +24,9 @@ you already own — so a 1994 cartridge lines up with a 2025 season.
 | International Superstar Soccer Deluxe (SNES) | `iss-deluxe-snes` | `snes` | `soccer` | `espn` |
 | International Superstar Soccer (SNES) | `iss-snes` | `snes` | `soccer` | `espn` |
 | International Superstar Soccer 2000 (N64) | `iss2000-n64` | `n64` | `soccer` | `espn` |
-| Ken Griffey Jr. Presents MLB (SNES) | `kgj-mlb-snes` | `snes` | `baseball` | `espn` |
-| Ken Griffey Jr.'s Winning Run (SNES) | `kgj-wr-snes` | `snes` | `baseball` | `espn` |
-| MVP Baseball (PSP) | `mvp-psp` | `psp` | `baseball` | `espn` |
+| Ken Griffey Jr. Presents MLB (SNES) | `kgj-mlb-snes` | `snes` | `baseball` | `espn`, `aaa`, `aa`, `a+`, `a`, `lmb`, `npb` |
+| Ken Griffey Jr.'s Winning Run (SNES) | `kgj-wr-snes` | `snes` | `baseball` | `espn`, `aaa`, `aa`, `a+`, `a`, `lmb`, `npb` |
+| MVP Baseball (PSP) | `mvp-psp` | `psp` | `baseball` | `espn`, `aaa`, `aa`, `a+`, `a`, `lmb`, `npb` |
 | NBA Live 95 (Genesis) | `nbalive95-genesis` | `genesis` | `basketball` | `espn` |
 | NHL 2005 (PS2) | `nhl05-ps2` | `ps2` | `hockey` | `espn`, `nhl`, `ahl`, `ohl`, `whl`, `qmjhl`, `echl`, `liiga`, `shl` |
 | NHL 07 (PSP) | `nhl07-psp` | `psp` | `hockey` | `espn`, `nhl`, `ahl`, `ohl`, `whl`, `qmjhl`, `echl`, `liiga`, `shl` |
@@ -343,6 +343,23 @@ An AHL club takes its NHL parent club's slot (the Marlies Toronto's, the Checker
 In the 16-bit games a club gets its city, nickname, arena and abbreviation, its logo on the menus and at centre ice, and banners and uniforms in its logo's colours. In NHL 2005 and NHL 07 it gets its names in the team tables and the front end's strings, its crest on the menus and at centre ice, and its two jerseys drawn on Detroit's (the cleanest on the disc, nothing written down the front) in its logo's main colour with its crest.
 
 Checked in emulators (mednafen for the 16-bit games, PPSSPP for NHL 07, PCSX2 for NHL 2005) with 10 or more clubs of each of the AHL, the Liiga and the SHL: logos, names, rosters, photos and in-game uniforms.
+
+### Other baseball leagues
+
+The three baseball games (`kgj-mlb-snes`, `kgj-wr-snes`, `mvp-psp`) take their clubs from another league, or several, instead of MLB: `fetch --provider aaa`, `--provider npb`, `--provider npb,lmb`. Each club plays as itself, with its own name, abbreviation, logo, roster and season stats, and today's MLB (from ESPN) fills the slots left. Ratings rank every player against all the clubs fetched. `--season` is the year the season is played in, as for MLB.
+
+| Provider | League | Source |
+| --- | --- | --- |
+| `aaa` | Triple-A (International and Pacific Coast Leagues) | MLB's StatsAPI |
+| `lmb` | Liga Mexicana de Beisbol | MLB's StatsAPI |
+| `npb` | Nippon Professional Baseball (Japan) | npb.jp's English pages |
+| `aa`, `a+`, `a` | Double-A, High-A, Single-A | MLB's StatsAPI, as Triple-A (patched once each, not checked screen by screen) |
+
+A minor-league club takes its MLB parent club's slot (Toledo Detroit's, Tacoma Seattle's). The LMB's and NPB's clubs take the slots in order, league by league as named and by name within one; MLB clubs keep the rest, and in Winning Run the two All-Star slots take no club. A club plays by its slot's league rule (the DH in an American League slot) and in its slot's division. A squad is everyone who played for the club in the season. NPB's pages give no fielding positions and no games started: a pitcher averaging three innings a game starts, an infielder's position follows his power (the most home runs a plate appearance at first base, then third, short, second) and the outfielders with the most steals a game play centre; NPB clubs go by their owner's name (Yomiuri Giants, SoftBank Hawks) and have no batting splits (the season line stands for both). No league here has a recent batting order, so each club bats by the patchers' own order.
+
+In Ken Griffey Jr. Presents MLB a club gets its city, nickname and abbreviation, its logo, and uniforms in its logo's colours (needs the `images` extra); names longer than the cartridge's tables hold are cut, another league's first (the LMB's to eight letters). In Winning Run it gets its nickname, abbreviation, VS-screen wordmarks and spinning coin; uniforms stay the cartridge's. In MVP Baseball it gets its location, nickname and abbreviation in the disc's team table (cut to the disc's longest, 13 and 12 letters, in plain letters), its crest on team select and its players' head shots; its uniforms, ballpark and the in-game scoreboard's abbreviation stay the slot's MLB club's.
+
+Checked in emulators (mednafen for the SNES games, PPSSPP for MVP Baseball) with 10 or more clubs of each of Triple-A, the LMB and NPB: logos, names, rosters and, in Griffey, in-game uniforms.
 
 ## Library
 

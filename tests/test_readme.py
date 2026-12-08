@@ -521,7 +521,7 @@ def test_the_games_table_matches_the_registry():
             row[1].strip("`"),
             row[2].strip("`"),
             row[3].strip("`"),
-            tuple(_NAME.findall(row[4])),
+            tuple(re.findall(r"`([A-Za-z_+][A-Za-z0-9_+]*)`", row[4])),
         )
         for row in rows
     ]
