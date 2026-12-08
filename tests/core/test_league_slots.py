@@ -92,3 +92,10 @@ def test_the_client_for_each_league(tmp_path):
 def test_baseball_league_names():
     assert league_slots.BASEBALL == ("aaa", "aa", "a+", "a", "lmb", "npb")
     assert all(name in league_slots.NAMES for name in league_slots.BASEBALL)
+
+
+def test_the_client_for_each_statsapi_league(tmp_path):
+    from retro_roster_patcher.sports.statsapi import StatsApiClient
+
+    for name in ("aaa", "aa", "a+", "a", "lmb"):
+        assert isinstance(league_slots.baseball_client(name, str(tmp_path)), StatsApiClient)

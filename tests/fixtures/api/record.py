@@ -66,6 +66,16 @@ SOURCES = {
     ),
     # The Liiga, 2026-27 (its own label: 2027). The games list is trimmed by hand
     # to each club's first home game, which carries its logo, city and rink.
+    # StatsAPI: Triple-A and the Mexican League in 2026; Toledo (512) for a club.
+    "statsapi_aaa_teams.json": "https://statsapi.mlb.com/api/v1/teams?sportId=11&season=2026",
+    "statsapi_mlb_teams.json": "https://statsapi.mlb.com/api/v1/teams?sportId=1&season=2026",
+    "statsapi_lmb_teams.json": "https://statsapi.mlb.com/api/v1/teams?sportId=23&season=2026",
+    "statsapi_roster.json": "https://statsapi.mlb.com/api/v1/teams/512/roster?rosterType=fullSeason&season=2026&hydrate=person",
+    "statsapi_hitting.json": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2026&sportId=11&teamId=512&playerPool=All&limit=1000",
+    "statsapi_pitching.json": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2026&sportId=11&teamId=512&playerPool=All&limit=1000",
+    "statsapi_fielding.json": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=fielding&season=2026&sportId=11&teamId=512&playerPool=All&limit=1000",
+    "statsapi_hitting_splits.json": "https://statsapi.mlb.com/api/v1/stats?stats=statSplits&sitCodes=vl,vr&group=hitting&season=2026&sportId=11&teamId=512&playerPool=All&limit=1000",
+    "statsapi_pitching_splits.json": "https://statsapi.mlb.com/api/v1/stats?stats=statSplits&sitCodes=vl,vr&group=pitching&season=2026&sportId=11&teamId=512&playerPool=All&limit=1000",
     "liiga_games.json": "https://liiga.fi/api/v2/games?tournament=runkosarja&season=2027",
     "liiga_players.json": "https://liiga.fi/api/v2/players/info?tournament=runkosarja&fromSeason=2027&toSeason=2027",
     "liiga_skaters.json": (

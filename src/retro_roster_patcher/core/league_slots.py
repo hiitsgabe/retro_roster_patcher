@@ -17,6 +17,7 @@ from ..sports.hockeytech import LEAGUES, HockeyTechClient
 from ..sports.liiga import LiigaClient
 from ..sports.models import TeamRoster
 from ..sports.shl import ShlClient
+from ..sports.statsapi import SPORTS, StatsApiClient
 from .errors import CapabilityError
 
 PROVIDERS = (*LEAGUES, "liiga", "shl")
@@ -39,6 +40,16 @@ def client(
         return LiigaClient(cache_dir, on_status, transport)
     if name == "shl":
         return ShlClient(cache_dir, on_status, transport)
+    raise ValueError(f"No client for league {name!r}")
+
+
+def baseball_client(
+    name: str, cache_dir: str, on_status: Callable[[str], None] | None = None, transport: Any = None
+) -> StatsApiClient:
+    """A baseball league's client: it answers the ESPN baseball calls a
+    patcher makes of a club (`get_baseball_squad`, ...)."""
+    if name in SPORTS:
+        return StatsApiClient(name, cache_dir, on_status, transport)
     raise ValueError(f"No client for league {name!r}")
 
 

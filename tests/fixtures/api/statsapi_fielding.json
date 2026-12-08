@@ -1,0 +1,989 @@
+{
+ "copyright": "Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this page acknowledges agreement to the terms posted here http://gdx.mlb.com/components/copyright.txt",
+ "stats": [
+  {
+   "type": {
+    "displayName": "season"
+   },
+   "group": {
+    "displayName": "fielding"
+   },
+   "totalSplits": 156,
+   "exemptions": [],
+   "splits": [
+    {
+     "season": "2026",
+     "stat": {
+      "age": 27,
+      "gamesPlayed": 1,
+      "gamesStarted": 0,
+      "assists": 0,
+      "putOuts": 1,
+      "errors": 0,
+      "chances": 1,
+      "fielding": "1.000",
+      "rangeFactorPerGame": "1.00",
+      "rangeFactorPer9Inn": "9.00",
+      "innings": "1.0",
+      "games": 1,
+      "doublePlays": 0,
+      "triplePlays": 0,
+      "throwingErrors": 0
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 669360,
+      "fullName": "Trei Cruz",
+      "link": "/api/v1/people/669360",
+      "firstName": "Trei",
+      "lastName": "Cruz",
+      "nameSlug": "trei-cruz-669360"
+     },
+     "league": {
+      "id": 117,
+      "name": "INT",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "abbreviation": "AAA"
+     },
+     "numTeams": 1,
+     "rank": 1,
+     "position": {
+      "code": "4",
+      "name": "Second Base",
+      "type": "Infielder",
+      "abbreviation": "2B"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "age": 27,
+      "gamesPlayed": 13,
+      "gamesStarted": 13,
+      "assists": 0,
+      "putOuts": 16,
+      "errors": 0,
+      "chances": 16,
+      "fielding": "1.000",
+      "rangeFactorPerGame": "1.23",
+      "rangeFactorPer9Inn": "1.30",
+      "innings": "111.0",
+      "games": 13,
+      "doublePlays": 0,
+      "triplePlays": 0,
+      "throwingErrors": 0
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 669360,
+      "fullName": "Trei Cruz",
+      "link": "/api/v1/people/669360",
+      "firstName": "Trei",
+      "lastName": "Cruz",
+      "nameSlug": "trei-cruz-669360"
+     },
+     "league": {
+      "id": 117,
+      "name": "INT",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "abbreviation": "AAA"
+     },
+     "numTeams": 1,
+     "rank": 1,
+     "position": {
+      "code": "7",
+      "name": "Outfielder",
+      "type": "Outfielder",
+      "abbreviation": "LF"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "age": 27,
+      "gamesPlayed": 20,
+      "gamesStarted": 18,
+      "assists": 0,
+      "putOuts": 38,
+      "errors": 0,
+      "chances": 38,
+      "fielding": "1.000",
+      "rangeFactorPerGame": "1.90",
+      "rangeFactorPer9Inn": "2.16",
+      "innings": "158.0",
+      "games": 20,
+      "doublePlays": 0,
+      "triplePlays": 0,
+      "throwingErrors": 0
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 669360,
+      "fullName": "Trei Cruz",
+      "link": "/api/v1/people/669360",
+      "firstName": "Trei",
+      "lastName": "Cruz",
+      "nameSlug": "trei-cruz-669360"
+     },
+     "league": {
+      "id": 117,
+      "name": "INT",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "abbreviation": "AAA"
+     },
+     "numTeams": 1,
+     "rank": 1,
+     "position": {
+      "code": "9",
+      "name": "Outfielder",
+      "type": "Outfielder",
+      "abbreviation": "RF"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "age": 25,
+      "gamesPlayed": 55,
+      "gamesStarted": 50,
+      "assists": 30,
+      "putOuts": 355,
+      "errors": 1,
+      "chances": 386,
+      "fielding": ".997",
+      "rangeFactorPerGame": "7.00",
+      "rangeFactorPer9Inn": "7.89",
+      "innings": "439.0",
+      "games": 55,
+      "doublePlays": 22,
+      "triplePlays": 1,
+      "throwingErrors": 0
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 690291,
+      "fullName": "Jace Jung",
+      "link": "/api/v1/people/690291",
+      "firstName": "Jace",
+      "lastName": "Jung",
+      "nameSlug": "jace-jung-690291"
+     },
+     "league": {
+      "id": 117,
+      "name": "INT",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "abbreviation": "AAA"
+     },
+     "numTeams": 1,
+     "rank": 73,
+     "position": {
+      "code": "3",
+      "name": "First Base",
+      "type": "Infielder",
+      "abbreviation": "1B"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "age": 24,
+      "gamesPlayed": 71,
+      "gamesStarted": 69,
+      "assists": 165,
+      "putOuts": 84,
+      "errors": 3,
+      "chances": 252,
+      "fielding": ".988",
+      "rangeFactorPerGame": "3.51",
+      "rangeFactorPer9Inn": "3.74",
+      "innings": "599.0",
+      "games": 71,
+      "doublePlays": 32,
+      "triplePlays": 1,
+      "throwingErrors": 2
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 801194,
+      "fullName": "Max Anderson",
+      "link": "/api/v1/people/801194",
+      "firstName": "Max",
+      "lastName": "Anderson",
+      "nameSlug": "max-anderson-801194"
+     },
+     "league": {
+      "id": 117,
+      "name": "INT",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "abbreviation": "AAA"
+     },
+     "numTeams": 1,
+     "rank": 80,
+     "position": {
+      "code": "4",
+      "name": "Second Base",
+      "type": "Infielder",
+      "abbreviation": "2B"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "age": 30,
+      "gamesPlayed": 27,
+      "gamesStarted": 27,
+      "assists": 0,
+      "putOuts": 61,
+      "errors": 1,
+      "chances": 62,
+      "fielding": ".984",
+      "rangeFactorPerGame": "2.26",
+      "rangeFactorPer9Inn": "2.36",
+      "innings": "233.0",
+      "games": 27,
+      "doublePlays": 0,
+      "triplePlays": 0,
+      "throwingErrors": 1
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 667452,
+      "fullName": "Corey Julks",
+      "link": "/api/v1/people/667452",
+      "firstName": "Corey",
+      "lastName": "Julks",
+      "nameSlug": "corey-julks-667452"
+     },
+     "league": {
+      "id": 117,
+      "name": "INT",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "abbreviation": "AAA"
+     },
+     "numTeams": 1,
+     "rank": 82,
+     "position": {
+      "code": "9",
+      "name": "Outfielder",
+      "type": "Outfielder",
+      "abbreviation": "RF"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "age": 25,
+      "gamesPlayed": 37,
+      "gamesStarted": 37,
+      "assists": 81,
+      "putOuts": 45,
+      "errors": 3,
+      "chances": 129,
+      "fielding": ".977",
+      "rangeFactorPerGame": "3.41",
+      "rangeFactorPer9Inn": "3.59",
+      "innings": "316.1",
+      "games": 37,
+      "doublePlays": 21,
+      "triplePlays": 0,
+      "throwingErrors": 2
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 690291,
+      "fullName": "Jace Jung",
+      "link": "/api/v1/people/690291",
+      "firstName": "Jace",
+      "lastName": "Jung",
+      "nameSlug": "jace-jung-690291"
+     },
+     "league": {
+      "id": 117,
+      "name": "INT",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "abbreviation": "AAA"
+     },
+     "numTeams": 1,
+     "rank": 88,
+     "position": {
+      "code": "4",
+      "name": "Second Base",
+      "type": "Infielder",
+      "abbreviation": "2B"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "age": 30,
+      "gamesPlayed": 28,
+      "gamesStarted": 28,
+      "assists": 1,
+      "putOuts": 39,
+      "errors": 1,
+      "chances": 41,
+      "fielding": ".976",
+      "rangeFactorPerGame": "1.43",
+      "rangeFactorPer9Inn": "1.51",
+      "innings": "239.1",
+      "games": 28,
+      "doublePlays": 0,
+      "triplePlays": 0,
+      "throwingErrors": 1
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 667452,
+      "fullName": "Corey Julks",
+      "link": "/api/v1/people/667452",
+      "firstName": "Corey",
+      "lastName": "Julks",
+      "nameSlug": "corey-julks-667452"
+     },
+     "league": {
+      "id": 117,
+      "name": "INT",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "abbreviation": "AAA"
+     },
+     "numTeams": 1,
+     "rank": 89,
+     "position": {
+      "code": "7",
+      "name": "Outfielder",
+      "type": "Outfielder",
+      "abbreviation": "LF"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "age": 27,
+      "gamesPlayed": 23,
+      "gamesStarted": 22,
+      "assists": 41,
+      "putOuts": 24,
+      "errors": 2,
+      "chances": 67,
+      "fielding": ".970",
+      "rangeFactorPerGame": "2.83",
+      "rangeFactorPer9Inn": "3.13",
+      "innings": "187.2",
+      "games": 23,
+      "doublePlays": 7,
+      "triplePlays": 0,
+      "throwingErrors": 0
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 669360,
+      "fullName": "Trei Cruz",
+      "link": "/api/v1/people/669360",
+      "firstName": "Trei",
+      "lastName": "Cruz",
+      "nameSlug": "trei-cruz-669360"
+     },
+     "league": {
+      "id": 117,
+      "name": "INT",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "abbreviation": "AAA"
+     },
+     "numTeams": 1,
+     "rank": 90,
+     "position": {
+      "code": "6",
+      "name": "Shortstop",
+      "type": "Infielder",
+      "abbreviation": "SS"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "age": 24,
+      "gamesPlayed": 30,
+      "gamesStarted": 30,
+      "assists": 46,
+      "putOuts": 20,
+      "errors": 3,
+      "chances": 69,
+      "fielding": ".957",
+      "rangeFactorPerGame": "2.20",
+      "rangeFactorPer9Inn": "2.32",
+      "innings": "256.2",
+      "games": 30,
+      "doublePlays": 1,
+      "triplePlays": 0,
+      "throwingErrors": 2
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 801194,
+      "fullName": "Max Anderson",
+      "link": "/api/v1/people/801194",
+      "firstName": "Max",
+      "lastName": "Anderson",
+      "nameSlug": "max-anderson-801194"
+     },
+     "league": {
+      "id": 117,
+      "name": "INT",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "abbreviation": "AAA"
+     },
+     "numTeams": 1,
+     "rank": 93,
+     "position": {
+      "code": "5",
+      "name": "Third Base",
+      "type": "Infielder",
+      "abbreviation": "3B"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "age": 25,
+      "gamesPlayed": 40,
+      "gamesStarted": 39,
+      "assists": 48,
+      "putOuts": 37,
+      "errors": 5,
+      "chances": 90,
+      "fielding": ".944",
+      "rangeFactorPerGame": "2.13",
+      "rangeFactorPer9Inn": "2.30",
+      "innings": "333.0",
+      "games": 40,
+      "doublePlays": 4,
+      "triplePlays": 0,
+      "throwingErrors": 1
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 690291,
+      "fullName": "Jace Jung",
+      "link": "/api/v1/people/690291",
+      "firstName": "Jace",
+      "lastName": "Jung",
+      "nameSlug": "jace-jung-690291"
+     },
+     "league": {
+      "id": 117,
+      "name": "INT",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "abbreviation": "AAA"
+     },
+     "numTeams": 1,
+     "rank": 98,
+     "position": {
+      "code": "5",
+      "name": "Third Base",
+      "type": "Infielder",
+      "abbreviation": "3B"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "age": 27,
+      "gamesPlayed": 12,
+      "gamesStarted": 11,
+      "assists": 1,
+      "putOuts": 30,
+      "errors": 2,
+      "chances": 33,
+      "fielding": ".939",
+      "rangeFactorPerGame": "2.58",
+      "rangeFactorPer9Inn": "2.94",
+      "innings": "95.0",
+      "games": 12,
+      "doublePlays": 0,
+      "triplePlays": 0,
+      "throwingErrors": 1
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 669360,
+      "fullName": "Trei Cruz",
+      "link": "/api/v1/people/669360",
+      "firstName": "Trei",
+      "lastName": "Cruz",
+      "nameSlug": "trei-cruz-669360"
+     },
+     "league": {
+      "id": 117,
+      "name": "INT",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "abbreviation": "AAA"
+     },
+     "numTeams": 1,
+     "rank": 99,
+     "position": {
+      "code": "8",
+      "name": "Outfielder",
+      "type": "Outfielder",
+      "abbreviation": "CF"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "age": 27,
+      "gamesPlayed": 26,
+      "gamesStarted": 24,
+      "assists": 33,
+      "putOuts": 15,
+      "errors": 4,
+      "chances": 52,
+      "fielding": ".923",
+      "rangeFactorPerGame": "1.85",
+      "rangeFactorPer9Inn": "2.04",
+      "innings": "212.0",
+      "games": 26,
+      "doublePlays": 4,
+      "triplePlays": 0,
+      "throwingErrors": 2
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 669360,
+      "fullName": "Trei Cruz",
+      "link": "/api/v1/people/669360",
+      "firstName": "Trei",
+      "lastName": "Cruz",
+      "nameSlug": "trei-cruz-669360"
+     },
+     "league": {
+      "id": 117,
+      "name": "INT",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "abbreviation": "AAA"
+     },
+     "numTeams": 1,
+     "rank": 102,
+     "position": {
+      "code": "5",
+      "name": "Third Base",
+      "type": "Infielder",
+      "abbreviation": "3B"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "age": 34,
+      "gamesPlayed": 20,
+      "gamesStarted": 11,
+      "assists": 6,
+      "putOuts": 8,
+      "errors": 2,
+      "chances": 16,
+      "fielding": ".875",
+      "rangeFactorPerGame": "0.70",
+      "rangeFactorPer9Inn": "1.62",
+      "innings": "78.0",
+      "games": 20,
+      "doublePlays": 2,
+      "triplePlays": 0,
+      "throwingErrors": 2
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 605218,
+      "fullName": "Carl Edwards Jr.",
+      "link": "/api/v1/people/605218",
+      "firstName": "Carl",
+      "lastName": "Edwards",
+      "nameSlug": "carl-edwards-605218"
+     },
+     "league": {
+      "id": 117,
+      "name": "INT",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "abbreviation": "AAA"
+     },
+     "numTeams": 1,
+     "rank": 105,
+     "position": {
+      "code": "1",
+      "name": "Pitcher",
+      "type": "Pitcher",
+      "abbreviation": "P"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "age": 24,
+      "gamesPlayed": 8,
+      "gamesStarted": 8,
+      "assists": 0,
+      "putOuts": 0,
+      "errors": 0,
+      "chances": 0,
+      "fielding": ".000",
+      "rangeFactorPerGame": "0.00",
+      "rangeFactorPer9Inn": "-.--",
+      "innings": "0.0",
+      "games": 8,
+      "doublePlays": 0,
+      "triplePlays": 0,
+      "throwingErrors": 0
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 801194,
+      "fullName": "Max Anderson",
+      "link": "/api/v1/people/801194",
+      "firstName": "Max",
+      "lastName": "Anderson",
+      "nameSlug": "max-anderson-801194"
+     },
+     "league": {
+      "id": 117,
+      "name": "INT",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "abbreviation": "AAA"
+     },
+     "numTeams": 1,
+     "rank": 113,
+     "position": {
+      "code": "10",
+      "name": "Designated Hitter",
+      "type": "Hitter",
+      "abbreviation": "DH"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "age": 27,
+      "gamesPlayed": 8,
+      "gamesStarted": 8,
+      "assists": 0,
+      "putOuts": 0,
+      "errors": 0,
+      "chances": 0,
+      "fielding": ".000",
+      "rangeFactorPerGame": "0.00",
+      "rangeFactorPer9Inn": "-.--",
+      "innings": "0.0",
+      "games": 8,
+      "doublePlays": 0,
+      "triplePlays": 0,
+      "throwingErrors": 0
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 669360,
+      "fullName": "Trei Cruz",
+      "link": "/api/v1/people/669360",
+      "firstName": "Trei",
+      "lastName": "Cruz",
+      "nameSlug": "trei-cruz-669360"
+     },
+     "league": {
+      "id": 117,
+      "name": "INT",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "abbreviation": "AAA"
+     },
+     "numTeams": 1,
+     "rank": 113,
+     "position": {
+      "code": "10",
+      "name": "Designated Hitter",
+      "type": "Hitter",
+      "abbreviation": "DH"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "age": 23,
+      "gamesPlayed": 10,
+      "gamesStarted": 0,
+      "assists": 0,
+      "putOuts": 0,
+      "errors": 0,
+      "chances": 0,
+      "fielding": ".000",
+      "rangeFactorPerGame": "0.00",
+      "rangeFactorPer9Inn": "0.00",
+      "innings": "9.1",
+      "games": 10,
+      "doublePlays": 0,
+      "triplePlays": 0,
+      "throwingErrors": 0
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 692414,
+      "fullName": "Yoniel Curet",
+      "link": "/api/v1/people/692414",
+      "firstName": "Yoniel",
+      "lastName": "Curet",
+      "nameSlug": "yoniel-curet-692414"
+     },
+     "league": {
+      "id": 117,
+      "name": "INT",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "abbreviation": "AAA"
+     },
+     "numTeams": 1,
+     "rank": 113,
+     "position": {
+      "code": "1",
+      "name": "Pitcher",
+      "type": "Pitcher",
+      "abbreviation": "P"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "age": 30,
+      "gamesPlayed": 48,
+      "gamesStarted": 48,
+      "assists": 0,
+      "putOuts": 0,
+      "errors": 0,
+      "chances": 0,
+      "fielding": ".000",
+      "rangeFactorPerGame": "0.00",
+      "rangeFactorPer9Inn": "-.--",
+      "innings": "0.0",
+      "games": 48,
+      "doublePlays": 0,
+      "triplePlays": 0,
+      "throwingErrors": 0
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 667452,
+      "fullName": "Corey Julks",
+      "link": "/api/v1/people/667452",
+      "firstName": "Corey",
+      "lastName": "Julks",
+      "nameSlug": "corey-julks-667452"
+     },
+     "league": {
+      "id": 117,
+      "name": "INT",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "abbreviation": "AAA"
+     },
+     "numTeams": 1,
+     "rank": 113,
+     "position": {
+      "code": "10",
+      "name": "Designated Hitter",
+      "type": "Hitter",
+      "abbreviation": "DH"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "age": 25,
+      "gamesPlayed": 5,
+      "gamesStarted": 5,
+      "assists": 0,
+      "putOuts": 0,
+      "errors": 0,
+      "chances": 0,
+      "fielding": ".000",
+      "rangeFactorPerGame": "0.00",
+      "rangeFactorPer9Inn": "-.--",
+      "innings": "0.0",
+      "games": 5,
+      "doublePlays": 0,
+      "triplePlays": 0,
+      "throwingErrors": 0
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 690291,
+      "fullName": "Jace Jung",
+      "link": "/api/v1/people/690291",
+      "firstName": "Jace",
+      "lastName": "Jung",
+      "nameSlug": "jace-jung-690291"
+     },
+     "league": {
+      "id": 117,
+      "name": "INT",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "abbreviation": "AAA"
+     },
+     "numTeams": 1,
+     "rank": 113,
+     "position": {
+      "code": "10",
+      "name": "Designated Hitter",
+      "type": "Hitter",
+      "abbreviation": "DH"
+     }
+    }
+   ],
+   "splitsTiedWithOffset": [],
+   "splitsTiedWithLimit": [],
+   "playerPool": "ALL"
+  }
+ ]
+}

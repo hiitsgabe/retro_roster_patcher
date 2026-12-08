@@ -1,0 +1,2148 @@
+{
+ "copyright": "Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this page acknowledges agreement to the terms posted here http://gdx.mlb.com/components/copyright.txt",
+ "teams": [
+  {
+   "allStarStatus": "N",
+   "id": 513,
+   "name": "Billings Mustangs",
+   "season": 2026,
+   "teamCode": "bil",
+   "fileCode": "t513",
+   "abbreviation": "BIL",
+   "teamName": "Mustangs",
+   "locationName": "Billings ",
+   "firstYearOfPlay": "1948",
+   "league": {
+    "id": 128,
+    "name": "Pioneer League",
+    "link": "/api/v1/league/128"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Billings",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Billings",
+   "clubName": "Mustangs",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 515,
+   "name": "Modesto Roadsters",
+   "season": 2026,
+   "teamCode": "mod",
+   "fileCode": "t515",
+   "abbreviation": "MOD",
+   "teamName": "Roadsters",
+   "locationName": "Modesto",
+   "firstYearOfPlay": "1946",
+   "league": {
+    "id": 128,
+    "name": "Pioneer League",
+    "link": "/api/v1/league/128"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Modesto",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Modesto",
+   "clubName": "Roadsters",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 5508,
+   "name": "Gastonia Ghost Peppers",
+   "season": 2026,
+   "teamCode": "gas",
+   "fileCode": "t5508",
+   "abbreviation": "GAS",
+   "teamName": "Ghost Peppers",
+   "locationName": "Gastonia",
+   "firstYearOfPlay": "2021",
+   "league": {
+    "id": 436,
+    "name": "Atlantic League",
+    "link": "/api/v1/league/436"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Gastonia",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Gastonia",
+   "clubName": "Ghost Peppers",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 1926,
+   "name": "Pennsylvania Road Warriors",
+   "season": 2026,
+   "teamCode": "pnr",
+   "fileCode": "t1926",
+   "abbreviation": "PRW",
+   "teamName": "Road Warriors",
+   "locationName": "United States",
+   "league": {
+    "link": "/api/v1/league/null"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Pennsylvania",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Pennsylvania",
+   "clubName": "Road Warriors",
+   "active": false
+  },
+  {
+   "allStarStatus": "N",
+   "id": 518,
+   "name": "Missoula PaddleHeads",
+   "season": 2026,
+   "teamCode": "mis",
+   "fileCode": "t518",
+   "abbreviation": "MIS",
+   "teamName": "PaddleHeads",
+   "locationName": "Missoula",
+   "firstYearOfPlay": "1999",
+   "league": {
+    "id": 128,
+    "name": "Pioneer League",
+    "link": "/api/v1/league/128"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Missoula",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Missoula",
+   "clubName": "PaddleHeads",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 520,
+   "name": "Pericos de Puebla",
+   "season": 2026,
+   "teamCode": "pue",
+   "fileCode": "t520",
+   "abbreviation": "PUE",
+   "teamName": "Pericos",
+   "locationName": "Puebla",
+   "firstYearOfPlay": "1960",
+   "league": {
+    "id": 125,
+    "name": "Mexican League",
+    "link": "/api/v1/league/125"
+   },
+   "division": {
+    "id": 223,
+    "name": "Mexican League Sur",
+    "link": "/api/v1/divisions/223"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Puebla",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Puebla",
+   "clubName": "Pericos",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 523,
+   "name": "Piratas de Campeche",
+   "season": 2026,
+   "teamCode": "cam",
+   "fileCode": "t523",
+   "abbreviation": "CAM",
+   "teamName": "Piratas",
+   "locationName": "Campeche",
+   "firstYearOfPlay": "1960",
+   "league": {
+    "id": 125,
+    "name": "Mexican League",
+    "link": "/api/v1/league/125"
+   },
+   "division": {
+    "id": 223,
+    "name": "Mexican League Sur",
+    "link": "/api/v1/divisions/223"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Campeche",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Campeche",
+   "clubName": "Piratas",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 1932,
+   "name": "Quebec Capitales",
+   "season": 2026,
+   "teamCode": "que",
+   "fileCode": "t1932",
+   "abbreviation": "QUE",
+   "teamName": "Capitales",
+   "locationName": "United States",
+   "firstYearOfPlay": "1999",
+   "league": {
+    "id": 442,
+    "name": "Frontier League",
+    "link": "/api/v1/league/442"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Quebec",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Quebec",
+   "clubName": "Capitales",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 525,
+   "name": "Charleston Dirty Birds",
+   "season": 2026,
+   "teamCode": "wva",
+   "fileCode": "t525",
+   "abbreviation": "CWV",
+   "teamName": "Dirty Birds",
+   "locationName": "Charleston",
+   "firstYearOfPlay": "1949",
+   "league": {
+    "id": 436,
+    "name": "Atlantic League",
+    "link": "/api/v1/league/436"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Charleston",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Charleston",
+   "clubName": "Dirty Birds",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 528,
+   "name": "Rieleros de Aguascalientes",
+   "season": 2026,
+   "teamCode": "ags",
+   "fileCode": "t528",
+   "abbreviation": "AGS",
+   "teamName": "Rieleros",
+   "locationName": "Aguascalientes",
+   "firstYearOfPlay": "1960",
+   "league": {
+    "id": 125,
+    "name": "Mexican League",
+    "link": "/api/v1/league/125"
+   },
+   "division": {
+    "id": 222,
+    "name": "Mexican League Norte",
+    "link": "/api/v1/divisions/222"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Aguascalientes",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Aguascalientes",
+   "clubName": "Rieleros",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 5010,
+   "name": "Toros de Tijuana",
+   "season": 2026,
+   "teamCode": "tij",
+   "fileCode": "t5010",
+   "abbreviation": "TIJ",
+   "teamName": "Toros",
+   "locationName": "Tijuana",
+   "firstYearOfPlay": "2014",
+   "league": {
+    "id": 125,
+    "name": "Mexican League",
+    "link": "/api/v1/league/125"
+   },
+   "division": {
+    "id": 222,
+    "name": "Mexican League Norte",
+    "link": "/api/v1/divisions/222"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Tijuana",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Tijuana",
+   "clubName": "Toros",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 530,
+   "name": "Ogden Raptors",
+   "season": 2026,
+   "teamCode": "ogd",
+   "fileCode": "t530",
+   "abbreviation": "OGD",
+   "teamName": "Raptors",
+   "locationName": "Ogden",
+   "firstYearOfPlay": "1994",
+   "league": {
+    "id": 128,
+    "name": "Pioneer League",
+    "link": "/api/v1/league/128"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Ogden",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Ogden",
+   "clubName": "Raptors",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 532,
+   "name": "Diablos Rojos del Mexico",
+   "season": 2026,
+   "teamCode": "mxo",
+   "fileCode": "t532",
+   "abbreviation": "MEX",
+   "teamName": "Diablos Rojos",
+   "locationName": "Mexico City",
+   "firstYearOfPlay": "1940",
+   "league": {
+    "id": 125,
+    "name": "Mexican League",
+    "link": "/api/v1/league/125"
+   },
+   "division": {
+    "id": 223,
+    "name": "Mexican League Sur",
+    "link": "/api/v1/divisions/223"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Mexico",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Mexico",
+   "clubName": "Diablos Rojos",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 536,
+   "name": "Tecos de los Dos Laredos",
+   "season": 2026,
+   "teamCode": "dos",
+   "fileCode": "t536",
+   "abbreviation": "LAR",
+   "teamName": "Tecos",
+   "locationName": "Nuevo Laredo",
+   "firstYearOfPlay": "1960",
+   "league": {
+    "id": 125,
+    "name": "Mexican League",
+    "link": "/api/v1/league/125"
+   },
+   "division": {
+    "id": 222,
+    "name": "Mexican League Norte",
+    "link": "/api/v1/divisions/222"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Dos Laredos",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Dos Laredos",
+   "clubName": "Tecos",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 1950,
+   "name": "Schaumburg Boomers",
+   "season": 2026,
+   "teamCode": "scb",
+   "fileCode": "t1950",
+   "abbreviation": "SCH",
+   "teamName": "Boomers",
+   "locationName": "United States",
+   "firstYearOfPlay": "1999",
+   "league": {
+    "id": 442,
+    "name": "Frontier League",
+    "link": "/api/v1/league/442"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Schaumburg",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Schaumburg",
+   "clubName": "Boomers",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 6303,
+   "name": "Conspiradores de Queretaro",
+   "season": 2026,
+   "teamCode": "qro",
+   "fileCode": "t6303",
+   "abbreviation": "QRO",
+   "teamName": "Conspiradores",
+   "locationName": "Huimilpan",
+   "firstYearOfPlay": "2024",
+   "league": {
+    "id": 125,
+    "name": "Mexican League",
+    "link": "/api/v1/league/125"
+   },
+   "division": {
+    "id": 223,
+    "name": "Mexican League Sur",
+    "link": "/api/v1/divisions/223"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Queretaro",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Queretaro",
+   "clubName": "Conspiradores",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 6304,
+   "name": "Charros de Jalisco",
+   "season": 2026,
+   "teamCode": "jlc",
+   "fileCode": "t6304",
+   "abbreviation": "JAL",
+   "teamName": "Charros",
+   "locationName": "Jalisco",
+   "firstYearOfPlay": "2024",
+   "league": {
+    "id": 125,
+    "name": "Mexican League",
+    "link": "/api/v1/league/125"
+   },
+   "division": {
+    "id": 222,
+    "name": "Mexican League Norte",
+    "link": "/api/v1/divisions/222"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Jalisco",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Jalisco",
+   "clubName": "Charros",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 1953,
+   "name": "Sioux City Explorers",
+   "season": 2026,
+   "teamCode": "six",
+   "fileCode": "t1953",
+   "abbreviation": "SIC",
+   "teamName": "Explorers",
+   "locationName": "United States",
+   "firstYearOfPlay": "1993",
+   "league": {
+    "id": 6045,
+    "name": "American Association",
+    "link": "/api/v1/league/6045"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Sioux City",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Sioux City",
+   "clubName": "Explorers",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 1954,
+   "name": "Sioux Falls Canaries",
+   "season": 2026,
+   "teamCode": "sif",
+   "fileCode": "t1954",
+   "abbreviation": "SIF",
+   "teamName": "Canaries",
+   "locationName": "United States",
+   "firstYearOfPlay": "1993",
+   "league": {
+    "id": 6045,
+    "name": "American Association",
+    "link": "/api/v1/league/6045"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Sioux Falls",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Sioux Falls",
+   "clubName": "Canaries",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 5544,
+   "name": "Cleburne Railroaders",
+   "season": 2026,
+   "teamCode": "cbn",
+   "fileCode": "t5544",
+   "abbreviation": "CLE",
+   "teamName": "Railroaders",
+   "locationName": "United States",
+   "firstYearOfPlay": "2017",
+   "league": {
+    "id": 6045,
+    "name": "American Association",
+    "link": "/api/v1/league/6045"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Cleburne",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Cleburne",
+   "clubName": "Railroaders",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 5545,
+   "name": "New York Boulders",
+   "season": 2026,
+   "teamCode": "nyb",
+   "fileCode": "t5545",
+   "abbreviation": "NYB",
+   "teamName": "Boulders",
+   "locationName": "United States",
+   "firstYearOfPlay": "2011",
+   "league": {
+    "id": 442,
+    "name": "Frontier League",
+    "link": "/api/v1/league/442"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "New York",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "New York",
+   "clubName": "Boulders",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 5546,
+   "name": "Lake Erie Crushers",
+   "season": 2026,
+   "teamCode": "lkr",
+   "fileCode": "t5546",
+   "abbreviation": "LE",
+   "teamName": "Crushers",
+   "locationName": "United States",
+   "firstYearOfPlay": "2009",
+   "league": {
+    "id": 442,
+    "name": "Frontier League",
+    "link": "/api/v1/league/442"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Lake Erie",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Lake Erie",
+   "clubName": "Crushers",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 5548,
+   "name": "Milwaukee Milkmen",
+   "season": 2026,
+   "teamCode": "mke",
+   "fileCode": "t5548",
+   "abbreviation": "MIL",
+   "teamName": "Milkmen",
+   "locationName": "United States",
+   "firstYearOfPlay": "2019",
+   "league": {
+    "id": 6045,
+    "name": "American Association",
+    "link": "/api/v1/league/6045"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Milwaukee",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Milwaukee",
+   "clubName": "Milkmen",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 1964,
+   "name": "Sussex County Miners",
+   "season": 2026,
+   "teamCode": "ssx",
+   "fileCode": "t1964",
+   "abbreviation": "SUS",
+   "teamName": "Miners",
+   "locationName": "United States",
+   "firstYearOfPlay": "2006",
+   "league": {
+    "id": 442,
+    "name": "Frontier League",
+    "link": "/api/v1/league/442"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Sussex County ",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Sussex County ",
+   "clubName": "Miners",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 430,
+   "name": "Mississippi Mud Monsters",
+   "season": 2026,
+   "teamCode": "mmm",
+   "fileCode": "t430",
+   "abbreviation": "MMM",
+   "teamName": "Mud Monsters",
+   "locationName": "Pearl",
+   "firstYearOfPlay": "2005",
+   "league": {
+    "id": 442,
+    "name": "Frontier League",
+    "link": "/api/v1/league/442"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Mississippi",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Mississippi",
+   "clubName": "Mud Monsters",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 560,
+   "name": "Acereros del Norte",
+   "season": 2026,
+   "teamCode": "mva",
+   "fileCode": "t560",
+   "abbreviation": "MVA",
+   "teamName": "Acereros",
+   "locationName": "Monclova",
+   "firstYearOfPlay": "1960",
+   "league": {
+    "id": 125,
+    "name": "Mexican League",
+    "link": "/api/v1/league/125"
+   },
+   "division": {
+    "id": 222,
+    "name": "Mexican League Norte",
+    "link": "/api/v1/divisions/222"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Monclova",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Monclova",
+   "clubName": "Acereros",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 562,
+   "name": "Sultanes de Monterrey",
+   "season": 2026,
+   "teamCode": "mty",
+   "fileCode": "t562",
+   "abbreviation": "MTY",
+   "teamName": "Sultanes",
+   "locationName": "Monterrey",
+   "firstYearOfPlay": "1960",
+   "league": {
+    "id": 125,
+    "name": "Mexican League",
+    "link": "/api/v1/league/125"
+   },
+   "division": {
+    "id": 222,
+    "name": "Mexican League Norte",
+    "link": "/api/v1/divisions/222"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Monterrey",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Monterrey",
+   "clubName": "Sultanes",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 434,
+   "name": "Bravos de Leon",
+   "season": 2026,
+   "teamCode": "len",
+   "fileCode": "t434",
+   "abbreviation": "LEO",
+   "teamName": "Bravos",
+   "locationName": "Leon",
+   "firstYearOfPlay": "2004",
+   "league": {
+    "id": 125,
+    "name": "Mexican League",
+    "link": "/api/v1/league/125"
+   },
+   "division": {
+    "id": 223,
+    "name": "Mexican League Sur",
+    "link": "/api/v1/divisions/223"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Leon",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Leon",
+   "clubName": "Bravos",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 1971,
+   "name": "Trois-Rivieres Aigles",
+   "season": 2026,
+   "teamCode": "trv",
+   "fileCode": "t1971",
+   "abbreviation": "TRO",
+   "teamName": "Aigles",
+   "locationName": "United States",
+   "firstYearOfPlay": "2013",
+   "league": {
+    "id": 442,
+    "name": "Frontier League",
+    "link": "/api/v1/league/442"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Trois-Rivieres",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Trois-Rivieres",
+   "clubName": "Aigles",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 5431,
+   "name": "High Point Rockers",
+   "season": 2026,
+   "teamCode": "hpt",
+   "fileCode": "t5431",
+   "abbreviation": "HP",
+   "teamName": "Rockers",
+   "locationName": "High Point",
+   "firstYearOfPlay": "2019",
+   "league": {
+    "id": 436,
+    "name": "Atlantic League",
+    "link": "/api/v1/league/436"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "High Point",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "High Point",
+   "clubName": "Rockers",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 5433,
+   "name": "Southern Maryland Blue Crabs",
+   "season": 2026,
+   "teamCode": "smd",
+   "fileCode": "t5433",
+   "abbreviation": "SMD",
+   "teamName": "Blue Crabs",
+   "locationName": "Waldorf",
+   "firstYearOfPlay": "2008",
+   "league": {
+    "id": 436,
+    "name": "Atlantic League",
+    "link": "/api/v1/league/436"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Southern Maryland",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Southern Maryland",
+   "clubName": "Blue Crabs",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 569,
+   "name": "Tigres de Quintana Roo",
+   "season": 2026,
+   "teamCode": "qui",
+   "fileCode": "t569",
+   "abbreviation": "TIG",
+   "teamName": "Tigres",
+   "locationName": "Cancun",
+   "firstYearOfPlay": "2004",
+   "league": {
+    "id": 125,
+    "name": "Mexican League",
+    "link": "/api/v1/league/125"
+   },
+   "division": {
+    "id": 223,
+    "name": "Mexican League Sur",
+    "link": "/api/v1/divisions/223"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Quintana Roo",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Quintana Roo",
+   "clubName": "Tigres",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 1978,
+   "name": "Washington Wild Things",
+   "season": 2026,
+   "teamCode": "wpa",
+   "fileCode": "t1978",
+   "abbreviation": "WAS",
+   "teamName": "Wild Things",
+   "locationName": "United States",
+   "firstYearOfPlay": "1997",
+   "league": {
+    "id": 442,
+    "name": "Frontier League",
+    "link": "/api/v1/league/442"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Washington",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Washington",
+   "clubName": "Wild Things",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 442,
+   "name": "Olmecas de Tabasco",
+   "season": 2026,
+   "teamCode": "tab",
+   "fileCode": "t442",
+   "abbreviation": "TAB",
+   "teamName": "Olmecas",
+   "locationName": "Tabasco",
+   "firstYearOfPlay": "1960",
+   "league": {
+    "id": 125,
+    "name": "Mexican League",
+    "link": "/api/v1/league/125"
+   },
+   "division": {
+    "id": 223,
+    "name": "Mexican League Sur",
+    "link": "/api/v1/divisions/223"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Tabasco",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Tabasco",
+   "clubName": "Olmecas",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 5435,
+   "name": "York Revolution",
+   "season": 2026,
+   "teamCode": "yrk",
+   "fileCode": "t5435",
+   "abbreviation": "YOR",
+   "teamName": "Revolution",
+   "locationName": "York",
+   "firstYearOfPlay": "2007",
+   "league": {
+    "id": 436,
+    "name": "Atlantic League",
+    "link": "/api/v1/league/436"
+   },
+   "division": {
+    "id": 5437,
+    "link": "/api/v1/divisions/5437"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "York",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "York",
+   "clubName": "Revolution",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 444,
+   "name": "Idaho Falls Chukars",
+   "season": 2026,
+   "teamCode": "ida",
+   "fileCode": "t444",
+   "abbreviation": "IDF",
+   "teamName": "Chukars",
+   "locationName": "Idaho Falls",
+   "firstYearOfPlay": "1946",
+   "league": {
+    "id": 128,
+    "name": "Pioneer League",
+    "link": "/api/v1/league/128"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Idaho Falls",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Idaho Falls",
+   "clubName": "Chukars",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 1981,
+   "name": "RedPocket Mobiles",
+   "season": 2026,
+   "teamCode": "rpm",
+   "fileCode": "t1981",
+   "abbreviation": "RPM",
+   "teamName": "Mobiles",
+   "locationName": "United States",
+   "firstYearOfPlay": "2025",
+   "league": {
+    "id": 128,
+    "name": "Pioneer League",
+    "link": "/api/v1/league/128"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "RedPocket",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "RedPocket",
+   "clubName": "Mobiles",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 1982,
+   "name": "Winnipeg Goldeyes",
+   "season": 2026,
+   "teamCode": "wpg",
+   "fileCode": "t1982",
+   "abbreviation": "WPG",
+   "teamName": "Goldeyes",
+   "locationName": "United States",
+   "firstYearOfPlay": "1994",
+   "league": {
+    "id": 6045,
+    "name": "American Association",
+    "link": "/api/v1/league/6045"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Winnipeg",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Winnipeg",
+   "clubName": "Goldeyes",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 446,
+   "name": "Kane County Cougars",
+   "season": 2026,
+   "teamCode": "kcc",
+   "fileCode": "t446",
+   "abbreviation": "KC",
+   "teamName": "Cougars",
+   "locationName": "Geneva",
+   "firstYearOfPlay": "1991",
+   "league": {
+    "id": 6045,
+    "name": "American Association",
+    "link": "/api/v1/league/6045"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Kane County",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Kane County",
+   "clubName": "Cougars",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 5567,
+   "name": "El Aguila de Veracruz",
+   "season": 2026,
+   "teamCode": "ver",
+   "fileCode": "t5567",
+   "abbreviation": "VER",
+   "teamName": "El Aguila",
+   "locationName": "Veracruz",
+   "firstYearOfPlay": "2021",
+   "league": {
+    "id": 125,
+    "name": "Mexican League",
+    "link": "/api/v1/league/125"
+   },
+   "division": {
+    "id": 223,
+    "name": "Mexican League Sur",
+    "link": "/api/v1/divisions/223"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Veracruz",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Veracruz",
+   "clubName": "El Aguila",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 575,
+   "name": "Dorados de Chihuahua",
+   "season": 2026,
+   "teamCode": "chi",
+   "fileCode": "t575",
+   "abbreviation": "CHI",
+   "teamName": "Dorados",
+   "locationName": "Chihuahua",
+   "firstYearOfPlay": "1960",
+   "league": {
+    "id": 125,
+    "name": "Mexican League",
+    "link": "/api/v1/league/125"
+   },
+   "division": {
+    "id": 222,
+    "name": "Mexican League Norte",
+    "link": "/api/v1/divisions/222"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Chihuahua",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Chihuahua",
+   "clubName": "Dorados",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 447,
+   "name": "Algodoneros Union Laguna",
+   "season": 2026,
+   "teamCode": "vaq",
+   "fileCode": "t447",
+   "abbreviation": "LAG",
+   "teamName": "Algodoneros",
+   "locationName": "Laguna",
+   "firstYearOfPlay": "2004",
+   "league": {
+    "id": 125,
+    "name": "Mexican League",
+    "link": "/api/v1/league/125"
+   },
+   "division": {
+    "id": 222,
+    "name": "Mexican League Norte",
+    "link": "/api/v1/divisions/222"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Laguna",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Laguna",
+   "clubName": "Algodoneros",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 577,
+   "name": "Tri-City ValleyCats",
+   "season": 2026,
+   "teamCode": "trc",
+   "fileCode": "t577",
+   "abbreviation": "TRI",
+   "teamName": "ValleyCats",
+   "locationName": "Troy",
+   "firstYearOfPlay": "2002",
+   "league": {
+    "id": 442,
+    "name": "Frontier League",
+    "link": "/api/v1/league/442"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Tri-City",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Tri-City",
+   "clubName": "ValleyCats",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 1858,
+   "name": "Windy City ThunderBolts",
+   "season": 2026,
+   "teamCode": "wcy",
+   "fileCode": "t1858",
+   "abbreviation": "WC",
+   "teamName": "ThunderBolts",
+   "locationName": "United States",
+   "firstYearOfPlay": "1995",
+   "league": {
+    "id": 442,
+    "name": "Frontier League",
+    "link": "/api/v1/league/442"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Windy City",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Windy City",
+   "clubName": "ThunderBolts",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 579,
+   "name": "Guerreros de Oaxaca",
+   "season": 2026,
+   "teamCode": "oax",
+   "fileCode": "t579",
+   "abbreviation": "OAX",
+   "teamName": "Guerreros",
+   "locationName": "Oaxaca",
+   "firstYearOfPlay": "1960",
+   "league": {
+    "id": 125,
+    "name": "Mexican League",
+    "link": "/api/v1/league/125"
+   },
+   "division": {
+    "id": 223,
+    "name": "Mexican League Sur",
+    "link": "/api/v1/divisions/223"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Oaxaca",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Oaxaca",
+   "clubName": "Guerreros",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 581,
+   "name": "Great Falls Voyagers",
+   "season": 2026,
+   "teamCode": "grf",
+   "fileCode": "t581",
+   "abbreviation": "GTF",
+   "teamName": "Voyagers",
+   "locationName": "Great Falls",
+   "firstYearOfPlay": "1948",
+   "league": {
+    "id": 128,
+    "name": "Pioneer League",
+    "link": "/api/v1/league/128"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Great Falls",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Great Falls",
+   "clubName": "Voyagers",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 6089,
+   "name": "Hagerstown Flying Boxcars",
+   "season": 2026,
+   "teamCode": "hgr",
+   "fileCode": "t6089",
+   "abbreviation": "HAG",
+   "teamName": "Flying Boxcars",
+   "locationName": "United States",
+   "firstYearOfPlay": "2023",
+   "league": {
+    "id": 436,
+    "name": "Atlantic League",
+    "link": "/api/v1/league/436"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Hagerstown",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Hagerstown",
+   "clubName": "Flying Boxcars",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 586,
+   "name": "Staten Island Ferry Hawks",
+   "season": 2026,
+   "teamCode": "sta",
+   "fileCode": "t586",
+   "abbreviation": "SI",
+   "teamName": "Ferry Hawks",
+   "locationName": "Staten Island",
+   "firstYearOfPlay": "1999",
+   "league": {
+    "id": 436,
+    "name": "Atlantic League",
+    "link": "/api/v1/league/436"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Staten Island",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Staten Island",
+   "clubName": "Ferry Hawks",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 6092,
+   "name": "Glacier Range Riders",
+   "season": 2026,
+   "teamCode": "glc",
+   "fileCode": "t6092",
+   "abbreviation": "GRR",
+   "teamName": "Range Riders",
+   "locationName": "Kalispell",
+   "firstYearOfPlay": "2022",
+   "league": {
+    "id": 128,
+    "name": "Pioneer League",
+    "link": "/api/v1/league/128"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Glacier",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Glacier",
+   "clubName": "Range Riders",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 1868,
+   "name": "Evansville Otters",
+   "season": 2026,
+   "teamCode": "eva",
+   "fileCode": "t1868",
+   "abbreviation": "EVA",
+   "teamName": "Otters",
+   "locationName": "United States",
+   "firstYearOfPlay": "1993",
+   "league": {
+    "id": 442,
+    "name": "Frontier League",
+    "link": "/api/v1/league/442"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Evansville",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Evansville",
+   "clubName": "Otters",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 6093,
+   "name": "Oakland Ballers",
+   "season": 2026,
+   "teamCode": "old",
+   "fileCode": "t6093",
+   "abbreviation": "OAK",
+   "teamName": "Ballers",
+   "locationName": "Oakland",
+   "firstYearOfPlay": "2024",
+   "league": {
+    "id": 128,
+    "name": "Pioneer League",
+    "link": "/api/v1/league/128"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Oakland Ballers",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Oakland Ballers",
+   "clubName": "Ballers",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 1869,
+   "name": "Fargo-Moorhead Redhawks",
+   "season": 2026,
+   "teamCode": "far",
+   "fileCode": "t1869",
+   "abbreviation": "FAR",
+   "teamName": "Redhawks",
+   "locationName": "United States",
+   "firstYearOfPlay": "1996",
+   "league": {
+    "id": 6045,
+    "name": "American Association",
+    "link": "/api/v1/league/6045"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Fargo-Moorhead",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Fargo-Moorhead",
+   "clubName": "Redhawks",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 6094,
+   "name": "Yuba-Sutter Freebirds",
+   "season": 2026,
+   "teamCode": "yub",
+   "fileCode": "t6094",
+   "abbreviation": "Y-S",
+   "teamName": "Freebirds",
+   "locationName": "United States",
+   "firstYearOfPlay": "2024",
+   "league": {
+    "id": 128,
+    "name": "Pioneer League",
+    "link": "/api/v1/league/128"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Yuba-Sutter",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Yuba-Sutter",
+   "clubName": "Freebirds",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 1874,
+   "name": "Gary SouthShore RailCats",
+   "season": 2026,
+   "teamCode": "gss",
+   "fileCode": "t1874",
+   "abbreviation": "GAR",
+   "teamName": "RailCats",
+   "locationName": "United States",
+   "firstYearOfPlay": "2002",
+   "league": {
+    "id": 6045,
+    "name": "American Association",
+    "link": "/api/v1/league/6045"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Gary",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Gary",
+   "clubName": "RailCats",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 1875,
+   "name": "Gateway Grizzlies",
+   "season": 2026,
+   "teamCode": "gwy",
+   "fileCode": "t1875",
+   "abbreviation": "GAT",
+   "teamName": "Grizzlies",
+   "locationName": "United States",
+   "firstYearOfPlay": "2001",
+   "league": {
+    "id": 442,
+    "name": "Frontier League",
+    "link": "/api/v1/league/442"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Gateway",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Gateway",
+   "clubName": "Grizzlies",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 3798,
+   "name": "Florence Y'Alls",
+   "season": 2026,
+   "teamCode": "ere",
+   "fileCode": "t3798",
+   "abbreviation": "FLO",
+   "teamName": "Y'Alls",
+   "firstYearOfPlay": "1906",
+   "league": {
+    "id": 442,
+    "name": "Frontier League",
+    "link": "/api/v1/league/442"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Florence",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Florence",
+   "clubName": "Y'Alls",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 6488,
+   "name": "Lake Country DockHounds",
+   "season": 2026,
+   "teamCode": "lkc",
+   "fileCode": "t6488",
+   "abbreviation": "LC",
+   "teamName": "DockHounds",
+   "locationName": "United States",
+   "firstYearOfPlay": "2022",
+   "league": {
+    "id": 6045,
+    "name": "American Association",
+    "link": "/api/v1/league/6045"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Lake Country",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Lake Country",
+   "clubName": "DockHounds",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 6232,
+   "name": "Brockton Rox",
+   "season": 2026,
+   "teamCode": "brx",
+   "fileCode": "t6232",
+   "abbreviation": "BRK",
+   "teamName": "Brockton",
+   "locationName": "United States",
+   "firstYearOfPlay": "2024",
+   "league": {
+    "id": 442,
+    "name": "Frontier League",
+    "link": "/api/v1/league/442"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Brockton",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Brockton",
+   "clubName": "Broxton",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 6489,
+   "name": "Ottawa Titans",
+   "season": 2026,
+   "teamCode": "owa",
+   "fileCode": "t6489",
+   "abbreviation": "OTT",
+   "teamName": "Titans",
+   "locationName": "United States",
+   "firstYearOfPlay": "2020",
+   "league": {
+    "id": 442,
+    "name": "Frontier League",
+    "link": "/api/v1/league/442"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Ottawa",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Ottawa",
+   "clubName": "Titans",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 6490,
+   "name": "Long Beach Coast",
+   "season": 2026,
+   "teamCode": "lbb",
+   "fileCode": "t6490",
+   "abbreviation": "LB",
+   "teamName": "Coast",
+   "firstYearOfPlay": "2026",
+   "league": {
+    "id": 128,
+    "name": "Pioneer League",
+    "link": "/api/v1/league/128"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Long Beach",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Long Beach",
+   "clubName": "Coast",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 1882,
+   "name": "Chicago Dogs",
+   "season": 2026,
+   "teamCode": "chd",
+   "fileCode": "t1882",
+   "abbreviation": "CHD",
+   "teamName": "Dogs",
+   "locationName": "United States",
+   "firstYearOfPlay": "2018",
+   "league": {
+    "id": 6045,
+    "name": "American Association",
+    "link": "/api/v1/league/6045"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Chicago",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Chicago",
+   "clubName": "Dogs",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 1883,
+   "name": "Joliet Slammers",
+   "season": 2026,
+   "teamCode": "jol",
+   "fileCode": "t1883",
+   "abbreviation": "JOL",
+   "teamName": "Slammers",
+   "locationName": "United States",
+   "firstYearOfPlay": "2002",
+   "league": {
+    "id": 442,
+    "name": "Frontier League",
+    "link": "/api/v1/league/442"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Joliet",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Joliet",
+   "clubName": "Slammers",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 4444,
+   "name": "Caliente de Durango",
+   "season": 2026,
+   "teamCode": "dur",
+   "fileCode": "t4444",
+   "abbreviation": "DUR",
+   "teamName": "Caliente",
+   "locationName": "Durango",
+   "firstYearOfPlay": "2012",
+   "league": {
+    "id": 125,
+    "name": "Mexican League",
+    "link": "/api/v1/league/125"
+   },
+   "division": {
+    "id": 222,
+    "name": "Mexican League Norte",
+    "link": "/api/v1/divisions/222"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Durango",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Durango",
+   "clubName": "Caliente",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 1885,
+   "name": "Kansas City Monarchs",
+   "season": 2026,
+   "teamCode": "kac",
+   "fileCode": "t1885",
+   "abbreviation": "KC",
+   "teamName": "Monarchs",
+   "locationName": "United States",
+   "firstYearOfPlay": "2003",
+   "league": {
+    "id": 6045,
+    "name": "American Association",
+    "link": "/api/v1/league/6045"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Kansas City",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Kansas City",
+   "clubName": "Monarchs",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 480,
+   "name": "Boise Hawks",
+   "season": 2026,
+   "teamCode": "boi",
+   "fileCode": "t480",
+   "abbreviation": "BOI",
+   "teamName": "Hawks",
+   "locationName": "Boise",
+   "firstYearOfPlay": "1987",
+   "league": {
+    "id": 128,
+    "name": "Pioneer League",
+    "link": "/api/v1/league/128"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Boise",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Boise",
+   "clubName": "Hawks",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 1889,
+   "name": "Lancaster Stormers",
+   "season": 2026,
+   "teamCode": "lcr",
+   "fileCode": "t1889",
+   "abbreviation": "LAN",
+   "teamName": "Stormers",
+   "locationName": "Lancaster",
+   "firstYearOfPlay": "2005",
+   "league": {
+    "id": 436,
+    "name": "Atlantic League",
+    "link": "/api/v1/league/436"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Lancaster",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Lancaster",
+   "clubName": "Stormers",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 1892,
+   "name": "Lincoln Saltdogs",
+   "season": 2026,
+   "teamCode": "lin",
+   "fileCode": "t1892",
+   "abbreviation": "LIN",
+   "teamName": "Saltdogs",
+   "locationName": "United States",
+   "firstYearOfPlay": "2001",
+   "league": {
+    "id": 6045,
+    "name": "American Association",
+    "link": "/api/v1/league/6045"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Lincoln",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Lincoln",
+   "clubName": "Saltdogs",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 485,
+   "name": "Down East Bird Dawgs",
+   "season": 2026,
+   "teamCode": "dne",
+   "fileCode": "t485",
+   "abbreviation": "DE",
+   "teamName": "Bird Dawgs",
+   "locationName": "Kinston",
+   "firstYearOfPlay": "1962",
+   "league": {
+    "id": 442,
+    "name": "Frontier League",
+    "link": "/api/v1/league/442"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Down East",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Down East",
+   "clubName": "Bird Dawgs",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 1896,
+   "name": "Long Island Ducks",
+   "season": 2026,
+   "teamCode": "lis",
+   "fileCode": "t1896",
+   "abbreviation": "LI",
+   "teamName": "Ducks",
+   "locationName": "Central Islip",
+   "firstYearOfPlay": "2000",
+   "league": {
+    "id": 436,
+    "name": "Atlantic League",
+    "link": "/api/v1/league/436"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Long Island",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Long Island",
+   "clubName": "Ducks",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 495,
+   "name": "Lexington Legends",
+   "season": 2026,
+   "teamCode": "lex",
+   "fileCode": "t495",
+   "abbreviation": "LEX",
+   "teamName": "Legends",
+   "locationName": "Lexington",
+   "firstYearOfPlay": "2001",
+   "league": {
+    "id": 436,
+    "name": "Atlantic League",
+    "link": "/api/v1/league/436"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Lexington",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Lexington",
+   "clubName": "Legends",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 496,
+   "name": "Leones de Yucatan",
+   "season": 2026,
+   "teamCode": "yuc",
+   "fileCode": "t496",
+   "abbreviation": "YUC",
+   "teamName": "Leones",
+   "locationName": "Kanasin",
+   "firstYearOfPlay": "1960",
+   "league": {
+    "id": 125,
+    "name": "Mexican League",
+    "link": "/api/v1/league/125"
+   },
+   "division": {
+    "id": 223,
+    "name": "Mexican League Sur",
+    "link": "/api/v1/divisions/223"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Yucatan",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Yucatan",
+   "clubName": "Leones",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 502,
+   "name": "Saraperos de Saltillo",
+   "season": 2026,
+   "teamCode": "slt",
+   "fileCode": "t502",
+   "abbreviation": "SLW",
+   "teamName": "Saraperos",
+   "locationName": "Saltillo",
+   "firstYearOfPlay": "1960",
+   "league": {
+    "id": 125,
+    "name": "Mexican League",
+    "link": "/api/v1/league/125"
+   },
+   "division": {
+    "id": 222,
+    "name": "Mexican League Norte",
+    "link": "/api/v1/divisions/222"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "Saltillo",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "Saltillo",
+   "clubName": "Saraperos",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 1916,
+   "name": "New Jersey Jackals",
+   "season": 2026,
+   "teamCode": "nje",
+   "fileCode": "t1916",
+   "abbreviation": "NJ",
+   "teamName": "Jackals",
+   "locationName": "United States",
+   "firstYearOfPlay": "1998",
+   "league": {
+    "id": 442,
+    "name": "Frontier League",
+    "link": "/api/v1/league/442"
+   },
+   "sport": {
+    "id": 23,
+    "link": "/api/v1/sports/23",
+    "name": "Independent Leagues"
+   },
+   "shortName": "New Jersey",
+   "parentOrgName": "Office of the Commissioner",
+   "parentOrgId": 11,
+   "franchiseName": "New Jersey",
+   "clubName": "Jackals",
+   "active": true
+  }
+ ]
+}

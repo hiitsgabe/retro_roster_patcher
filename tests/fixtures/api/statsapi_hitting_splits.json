@@ -1,0 +1,572 @@
+{
+ "copyright": "Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this page acknowledges agreement to the terms posted here http://gdx.mlb.com/components/copyright.txt",
+ "stats": [
+  {
+   "type": {
+    "displayName": "statSplits"
+   },
+   "group": {
+    "displayName": "hitting"
+   },
+   "totalSplits": 71,
+   "exemptions": [],
+   "splits": [
+    {
+     "season": "2026",
+     "stat": {
+      "gamesPlayed": 68,
+      "groundOuts": 38,
+      "airOuts": 27,
+      "doubles": 9,
+      "triples": 2,
+      "homeRuns": 8,
+      "strikeOuts": 16,
+      "baseOnBalls": 10,
+      "intentionalWalks": 0,
+      "hits": 43,
+      "hitByPitch": 0,
+      "avg": ".347",
+      "atBats": 124,
+      "obp": ".396",
+      "slg": ".645",
+      "ops": "1.041",
+      "groundIntoDoublePlay": 7,
+      "groundIntoTriplePlay": 0,
+      "numberOfPitches": 459,
+      "plateAppearances": 134,
+      "totalBases": 80,
+      "rbi": 22,
+      "leftOnBase": 46,
+      "sacBunts": 0,
+      "sacFlies": 0,
+      "babip": ".350",
+      "groundOutsToAirouts": "1.41",
+      "catchersInterference": 0,
+      "atBatsPerHomeRun": "15.50"
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 801194,
+      "fullName": "Max Anderson",
+      "link": "/api/v1/people/801194",
+      "firstName": "Maxwell",
+      "lastName": "Anderson",
+      "nameSlug": "maxwell-anderson-801194"
+     },
+     "league": {
+      "id": 117,
+      "name": "International League",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "name": "Triple-A"
+     },
+     "rank": 12,
+     "split": {
+      "code": "vl",
+      "description": "vs Left",
+      "sortOrder": 73
+     },
+     "position": {
+      "code": "4",
+      "name": "Second Base",
+      "type": "Infielder",
+      "abbreviation": "2B"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "gamesPlayed": 107,
+      "groundOuts": 98,
+      "airOuts": 70,
+      "doubles": 15,
+      "triples": 0,
+      "homeRuns": 7,
+      "strikeOuts": 47,
+      "baseOnBalls": 43,
+      "intentionalWalks": 0,
+      "hits": 83,
+      "hitByPitch": 7,
+      "avg": ".283",
+      "atBats": 293,
+      "obp": ".382",
+      "slg": ".406",
+      "ops": ".788",
+      "groundIntoDoublePlay": 9,
+      "groundIntoTriplePlay": 0,
+      "numberOfPitches": 1207,
+      "plateAppearances": 348,
+      "totalBases": 119,
+      "rbi": 35,
+      "leftOnBase": 121,
+      "sacBunts": 0,
+      "sacFlies": 5,
+      "babip": ".311",
+      "groundOutsToAirouts": "1.40",
+      "catchersInterference": 0,
+      "atBatsPerHomeRun": "41.86"
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 801194,
+      "fullName": "Max Anderson",
+      "link": "/api/v1/people/801194",
+      "firstName": "Maxwell",
+      "lastName": "Anderson",
+      "nameSlug": "maxwell-anderson-801194"
+     },
+     "league": {
+      "id": 117,
+      "name": "International League",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "name": "Triple-A"
+     },
+     "rank": 24,
+     "split": {
+      "code": "vr",
+      "description": "vs Right",
+      "sortOrder": 74
+     },
+     "position": {
+      "code": "4",
+      "name": "Second Base",
+      "type": "Infielder",
+      "abbreviation": "2B"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "gamesPlayed": 91,
+      "groundOuts": 62,
+      "airOuts": 61,
+      "doubles": 12,
+      "triples": 2,
+      "homeRuns": 2,
+      "strikeOuts": 66,
+      "baseOnBalls": 41,
+      "intentionalWalks": 0,
+      "hits": 70,
+      "hitByPitch": 1,
+      "avg": ".279",
+      "atBats": 251,
+      "obp": ".375",
+      "slg": ".367",
+      "ops": ".742",
+      "groundIntoDoublePlay": 3,
+      "groundIntoTriplePlay": 0,
+      "numberOfPitches": 1171,
+      "plateAppearances": 301,
+      "totalBases": 92,
+      "rbi": 24,
+      "leftOnBase": 124,
+      "sacBunts": 2,
+      "sacFlies": 6,
+      "babip": ".360",
+      "groundOutsToAirouts": "1.02",
+      "catchersInterference": 0,
+      "atBatsPerHomeRun": "125.50"
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 669360,
+      "fullName": "Trei Cruz",
+      "link": "/api/v1/people/669360",
+      "firstName": "Trei",
+      "lastName": "Cruz",
+      "nameSlug": "trei-cruz-669360"
+     },
+     "league": {
+      "id": 117,
+      "name": "International League",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "name": "Triple-A"
+     },
+     "rank": 25,
+     "split": {
+      "code": "vr",
+      "description": "vs Right",
+      "sortOrder": 74
+     },
+     "position": {
+      "code": "8",
+      "name": "Outfielder",
+      "type": "Outfielder",
+      "abbreviation": "CF"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "gamesPlayed": 102,
+      "groundOuts": 62,
+      "airOuts": 86,
+      "doubles": 13,
+      "triples": 1,
+      "homeRuns": 12,
+      "strikeOuts": 66,
+      "baseOnBalls": 28,
+      "intentionalWalks": 0,
+      "hits": 76,
+      "hitByPitch": 3,
+      "avg": ".265",
+      "atBats": 287,
+      "obp": ".333",
+      "slg": ".443",
+      "ops": ".776",
+      "groundIntoDoublePlay": 8,
+      "groundIntoTriplePlay": 0,
+      "numberOfPitches": 1236,
+      "plateAppearances": 321,
+      "totalBases": 127,
+      "rbi": 51,
+      "leftOnBase": 162,
+      "sacBunts": 0,
+      "sacFlies": 3,
+      "babip": ".302",
+      "groundOutsToAirouts": "0.72",
+      "catchersInterference": 0,
+      "atBatsPerHomeRun": "23.92"
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 667452,
+      "fullName": "Corey Julks",
+      "link": "/api/v1/people/667452",
+      "firstName": "Corey",
+      "lastName": "Julks",
+      "nameSlug": "corey-julks-667452"
+     },
+     "league": {
+      "id": 117,
+      "name": "International League",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "name": "Triple-A"
+     },
+     "rank": 30,
+     "split": {
+      "code": "vr",
+      "description": "vs Right",
+      "sortOrder": 74
+     },
+     "position": {
+      "code": "7",
+      "name": "Outfielder",
+      "type": "Outfielder",
+      "abbreviation": "LF"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "gamesPlayed": 59,
+      "groundOuts": 23,
+      "airOuts": 28,
+      "doubles": 2,
+      "triples": 0,
+      "homeRuns": 6,
+      "strikeOuts": 24,
+      "baseOnBalls": 15,
+      "intentionalWalks": 0,
+      "hits": 25,
+      "hitByPitch": 0,
+      "avg": ".255",
+      "atBats": 98,
+      "obp": ".348",
+      "slg": ".459",
+      "ops": ".807",
+      "groundIntoDoublePlay": 1,
+      "groundIntoTriplePlay": 0,
+      "numberOfPitches": 445,
+      "plateAppearances": 115,
+      "totalBases": 45,
+      "rbi": 11,
+      "leftOnBase": 53,
+      "sacBunts": 0,
+      "sacFlies": 2,
+      "babip": ".271",
+      "groundOutsToAirouts": "0.82",
+      "catchersInterference": 0,
+      "atBatsPerHomeRun": "16.33"
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 667452,
+      "fullName": "Corey Julks",
+      "link": "/api/v1/people/667452",
+      "firstName": "Corey",
+      "lastName": "Julks",
+      "nameSlug": "corey-julks-667452"
+     },
+     "league": {
+      "id": 117,
+      "name": "International League",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "name": "Triple-A"
+     },
+     "rank": 34,
+     "split": {
+      "code": "vl",
+      "description": "vs Left",
+      "sortOrder": 73
+     },
+     "position": {
+      "code": "7",
+      "name": "Outfielder",
+      "type": "Outfielder",
+      "abbreviation": "LF"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "gamesPlayed": 80,
+      "groundOuts": 36,
+      "airOuts": 32,
+      "doubles": 6,
+      "triples": 0,
+      "homeRuns": 6,
+      "strikeOuts": 27,
+      "baseOnBalls": 22,
+      "intentionalWalks": 0,
+      "hits": 30,
+      "hitByPitch": 1,
+      "avg": ".240",
+      "atBats": 125,
+      "obp": ".358",
+      "slg": ".432",
+      "ops": ".790",
+      "groundIntoDoublePlay": 1,
+      "groundIntoTriplePlay": 0,
+      "numberOfPitches": 578,
+      "plateAppearances": 148,
+      "totalBases": 54,
+      "rbi": 21,
+      "leftOnBase": 50,
+      "sacBunts": 0,
+      "sacFlies": 0,
+      "babip": ".261",
+      "groundOutsToAirouts": "1.13",
+      "catchersInterference": 0,
+      "atBatsPerHomeRun": "20.83"
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 690291,
+      "fullName": "Jace Jung",
+      "link": "/api/v1/people/690291",
+      "firstName": "Jace",
+      "lastName": "Jung",
+      "nameSlug": "jace-jung-690291"
+     },
+     "league": {
+      "id": 117,
+      "name": "International League",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "name": "Triple-A"
+     },
+     "rank": 38,
+     "split": {
+      "code": "vl",
+      "description": "vs Left",
+      "sortOrder": 73
+     },
+     "position": {
+      "code": "5",
+      "name": "Third Base",
+      "type": "Infielder",
+      "abbreviation": "3B"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "gamesPlayed": 130,
+      "groundOuts": 81,
+      "airOuts": 107,
+      "doubles": 20,
+      "triples": 0,
+      "homeRuns": 16,
+      "strikeOuts": 90,
+      "baseOnBalls": 64,
+      "intentionalWalks": 1,
+      "hits": 78,
+      "hitByPitch": 1,
+      "avg": ".223",
+      "atBats": 350,
+      "obp": ".340",
+      "slg": ".417",
+      "ops": ".757",
+      "groundIntoDoublePlay": 9,
+      "groundIntoTriplePlay": 0,
+      "numberOfPitches": 1762,
+      "plateAppearances": 421,
+      "totalBases": 146,
+      "rbi": 65,
+      "leftOnBase": 154,
+      "sacBunts": 0,
+      "sacFlies": 6,
+      "babip": ".248",
+      "groundOutsToAirouts": "0.76",
+      "catchersInterference": 0,
+      "atBatsPerHomeRun": "21.88"
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 690291,
+      "fullName": "Jace Jung",
+      "link": "/api/v1/people/690291",
+      "firstName": "Jace",
+      "lastName": "Jung",
+      "nameSlug": "jace-jung-690291"
+     },
+     "league": {
+      "id": 117,
+      "name": "International League",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "name": "Triple-A"
+     },
+     "rank": 42,
+     "split": {
+      "code": "vr",
+      "description": "vs Right",
+      "sortOrder": 74
+     },
+     "position": {
+      "code": "5",
+      "name": "Third Base",
+      "type": "Infielder",
+      "abbreviation": "3B"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "gamesPlayed": 60,
+      "groundOuts": 31,
+      "airOuts": 35,
+      "doubles": 7,
+      "triples": 0,
+      "homeRuns": 2,
+      "strikeOuts": 25,
+      "baseOnBalls": 7,
+      "intentionalWalks": 0,
+      "hits": 24,
+      "hitByPitch": 0,
+      "avg": ".211",
+      "atBats": 114,
+      "obp": ".254",
+      "slg": ".325",
+      "ops": ".579",
+      "groundIntoDoublePlay": 2,
+      "groundIntoTriplePlay": 0,
+      "numberOfPitches": 429,
+      "plateAppearances": 122,
+      "totalBases": 37,
+      "rbi": 14,
+      "leftOnBase": 55,
+      "sacBunts": 0,
+      "sacFlies": 1,
+      "babip": ".250",
+      "groundOutsToAirouts": "0.89",
+      "catchersInterference": 0,
+      "atBatsPerHomeRun": "57.00"
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 669360,
+      "fullName": "Trei Cruz",
+      "link": "/api/v1/people/669360",
+      "firstName": "Trei",
+      "lastName": "Cruz",
+      "nameSlug": "trei-cruz-669360"
+     },
+     "league": {
+      "id": 117,
+      "name": "International League",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "name": "Triple-A"
+     },
+     "rank": 47,
+     "split": {
+      "code": "vl",
+      "description": "vs Left",
+      "sortOrder": 73
+     },
+     "position": {
+      "code": "8",
+      "name": "Outfielder",
+      "type": "Outfielder",
+      "abbreviation": "CF"
+     }
+    }
+   ],
+   "splitsTiedWithOffset": [],
+   "splitsTiedWithLimit": [],
+   "playerPool": "ALL"
+  }
+ ]
+}

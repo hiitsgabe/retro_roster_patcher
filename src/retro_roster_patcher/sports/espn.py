@@ -330,7 +330,10 @@ def _baseball_splits(splits: dict[str, dict[str, float]]) -> dict[str, float]:
 
 
 def season_line(
-    cats: dict[str, dict], splits: dict[str, dict[str, float]], career: dict[str, dict], pitcher: bool
+    cats: dict[str, dict],
+    splits: dict[str, dict[str, float]],
+    career: dict[str, dict],
+    pitcher: bool,
 ) -> dict[str, float]:
     """A baseball player's flat season line from his lines by category
     (`get_baseball_athlete_stats`), his splits and his career totals: the

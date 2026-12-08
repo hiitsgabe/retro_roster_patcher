@@ -1,0 +1,995 @@
+{
+ "copyright": "Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this page acknowledges agreement to the terms posted here http://gdx.mlb.com/components/copyright.txt",
+ "teams": [
+  {
+   "allStarStatus": "N",
+   "id": 512,
+   "name": "Toledo Mud Hens",
+   "season": 2026,
+   "teamCode": "tol",
+   "fileCode": "t512",
+   "abbreviation": "TOL",
+   "teamName": "Mud Hens",
+   "locationName": "Toledo",
+   "firstYearOfPlay": "1932",
+   "league": {
+    "id": 117,
+    "name": "International League",
+    "link": "/api/v1/league/117"
+   },
+   "division": {
+    "id": 221,
+    "name": "International League West",
+    "link": "/api/v1/divisions/221"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Toledo",
+   "parentOrgName": "Detroit Tigers",
+   "parentOrgId": 116,
+   "franchiseName": "Toledo",
+   "clubName": "Mud Hens",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 1410,
+   "name": "Lehigh Valley IronPigs",
+   "season": 2026,
+   "teamCode": "lhv",
+   "fileCode": "t1410",
+   "abbreviation": "LHV",
+   "teamName": "IronPigs",
+   "locationName": "Allentown",
+   "firstYearOfPlay": "2008",
+   "league": {
+    "id": 117,
+    "name": "International League",
+    "link": "/api/v1/league/117"
+   },
+   "division": {
+    "id": 219,
+    "name": "International League East",
+    "link": "/api/v1/divisions/219"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Lehigh Valley",
+   "parentOrgName": "Philadelphia Phillies",
+   "parentOrgId": 143,
+   "franchiseName": "Lehigh Valley",
+   "clubName": "IronPigs",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 451,
+   "name": "Iowa Cubs",
+   "season": 2026,
+   "teamCode": "iow",
+   "fileCode": "t451",
+   "abbreviation": "IOW",
+   "teamName": "Cubs",
+   "locationName": "Des Moines",
+   "firstYearOfPlay": "1969",
+   "league": {
+    "id": 117,
+    "name": "International League",
+    "link": "/api/v1/league/117"
+   },
+   "division": {
+    "id": 221,
+    "name": "International League West",
+    "link": "/api/v1/divisions/221"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Iowa",
+   "parentOrgName": "Chicago Cubs",
+   "parentOrgId": 112,
+   "franchiseName": "Iowa",
+   "clubName": "Cubs",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 2310,
+   "name": "Reno Aces",
+   "season": 2026,
+   "teamCode": "ren",
+   "fileCode": "t2310",
+   "abbreviation": "RNO",
+   "teamName": "Aces",
+   "locationName": "Reno",
+   "firstYearOfPlay": "2009",
+   "league": {
+    "id": 112,
+    "name": "Pacific Coast League",
+    "link": "/api/v1/league/112"
+   },
+   "division": {
+    "id": 231,
+    "name": "Pacific Coast League West",
+    "link": "/api/v1/divisions/231"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Reno",
+   "parentOrgName": "Arizona Diamondbacks",
+   "parentOrgId": 109,
+   "franchiseName": "Reno",
+   "clubName": "Aces",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 400,
+   "name": "Las Vegas Aviators",
+   "season": 2026,
+   "teamCode": "lvg",
+   "fileCode": "t400",
+   "abbreviation": "LV",
+   "teamName": "Aviators",
+   "locationName": "Las Vegas",
+   "firstYearOfPlay": "1983",
+   "league": {
+    "id": 112,
+    "name": "Pacific Coast League",
+    "link": "/api/v1/league/112"
+   },
+   "division": {
+    "id": 231,
+    "name": "Pacific Coast League West",
+    "link": "/api/v1/divisions/231"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Las Vegas",
+   "parentOrgName": "Athletics",
+   "parentOrgId": 133,
+   "franchiseName": "Las Vegas",
+   "clubName": "Aviators",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 529,
+   "name": "Tacoma Rainiers",
+   "season": 2026,
+   "teamCode": "tac",
+   "fileCode": "t529",
+   "abbreviation": "TAC",
+   "teamName": "Rainiers",
+   "locationName": "Tacoma",
+   "firstYearOfPlay": "1960",
+   "league": {
+    "id": 112,
+    "name": "Pacific Coast League",
+    "link": "/api/v1/league/112"
+   },
+   "division": {
+    "id": 231,
+    "name": "Pacific Coast League West",
+    "link": "/api/v1/divisions/231"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Tacoma",
+   "parentOrgName": "Seattle Mariners",
+   "parentOrgId": 136,
+   "franchiseName": "Tacoma",
+   "clubName": "Rainiers",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 531,
+   "name": "Scranton/Wilkes-Barre RailRiders",
+   "season": 2026,
+   "teamCode": "swb",
+   "fileCode": "t531",
+   "abbreviation": "SWB",
+   "teamName": "RailRiders",
+   "locationName": "Moosic",
+   "firstYearOfPlay": "1989",
+   "league": {
+    "id": 117,
+    "name": "International League",
+    "link": "/api/v1/league/117"
+   },
+   "division": {
+    "id": 219,
+    "name": "International League East",
+    "link": "/api/v1/divisions/219"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Scranton/WB",
+   "parentOrgName": "New York Yankees",
+   "parentOrgId": 147,
+   "franchiseName": "Scranton/WB",
+   "clubName": "RailRiders",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 533,
+   "name": "Worcester Red Sox",
+   "season": 2026,
+   "teamCode": "wor",
+   "fileCode": "t533",
+   "abbreviation": "WOR",
+   "teamName": "Red Sox",
+   "locationName": "Worcester",
+   "firstYearOfPlay": "1970",
+   "league": {
+    "id": 117,
+    "name": "International League",
+    "link": "/api/v1/league/117"
+   },
+   "division": {
+    "id": 219,
+    "name": "International League East",
+    "link": "/api/v1/divisions/219"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Worcester",
+   "parentOrgName": "Boston Red Sox",
+   "parentOrgId": 111,
+   "franchiseName": "Worcester",
+   "clubName": "Red Sox",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 534,
+   "name": "Rochester Red Wings",
+   "season": 2026,
+   "teamCode": "roc",
+   "fileCode": "t534",
+   "abbreviation": "ROC",
+   "teamName": "Red Wings",
+   "locationName": "Rochester",
+   "firstYearOfPlay": "1927",
+   "league": {
+    "id": 117,
+    "name": "International League",
+    "link": "/api/v1/league/117"
+   },
+   "division": {
+    "id": 219,
+    "name": "International League East",
+    "link": "/api/v1/divisions/219"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Rochester",
+   "parentOrgName": "Washington Nationals",
+   "parentOrgId": 120,
+   "franchiseName": "Rochester",
+   "clubName": "Red Wings",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 342,
+   "name": "Albuquerque Isotopes",
+   "season": 2026,
+   "teamCode": "alb",
+   "fileCode": "t342",
+   "abbreviation": "ABQ",
+   "teamName": "Isotopes",
+   "locationName": "Albuquerque",
+   "firstYearOfPlay": "1946",
+   "league": {
+    "id": 112,
+    "name": "Pacific Coast League",
+    "link": "/api/v1/league/112"
+   },
+   "division": {
+    "id": 233,
+    "name": "Pacific Coast League East",
+    "link": "/api/v1/divisions/233"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Albuquerque",
+   "parentOrgName": "Colorado Rockies",
+   "parentOrgId": 115,
+   "franchiseName": "Albuquerque",
+   "clubName": "Isotopes",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 541,
+   "name": "Omaha Storm Chasers",
+   "season": 2026,
+   "teamCode": "oma",
+   "fileCode": "t541",
+   "abbreviation": "OMA",
+   "teamName": "Storm Chasers",
+   "locationName": "Papillion",
+   "firstYearOfPlay": "1969",
+   "league": {
+    "id": 117,
+    "name": "International League",
+    "link": "/api/v1/league/117"
+   },
+   "division": {
+    "id": 221,
+    "name": "International League West",
+    "link": "/api/v1/divisions/221"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Omaha",
+   "parentOrgName": "Kansas City Royals",
+   "parentOrgId": 118,
+   "franchiseName": "Omaha",
+   "clubName": "Storm Chasers",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 416,
+   "name": "Louisville Bats",
+   "season": 2026,
+   "teamCode": "lou",
+   "fileCode": "t416",
+   "abbreviation": "LOU",
+   "teamName": "Bats",
+   "locationName": "Louisville",
+   "firstYearOfPlay": "1982",
+   "league": {
+    "id": 117,
+    "name": "International League",
+    "link": "/api/v1/league/117"
+   },
+   "division": {
+    "id": 221,
+    "name": "International League West",
+    "link": "/api/v1/divisions/221"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Louisville",
+   "parentOrgName": "Cincinnati Reds",
+   "parentOrgId": 113,
+   "franchiseName": "Louisville",
+   "clubName": "Bats",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 484,
+   "name": "Indianapolis Indians",
+   "season": 2026,
+   "teamCode": "ind",
+   "fileCode": "t484",
+   "abbreviation": "IND",
+   "teamName": "Indians",
+   "locationName": "Indianapolis",
+   "firstYearOfPlay": "1932",
+   "league": {
+    "id": 117,
+    "name": "International League",
+    "link": "/api/v1/league/117"
+   },
+   "division": {
+    "id": 221,
+    "name": "International League West",
+    "link": "/api/v1/divisions/221"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Indianapolis",
+   "parentOrgName": "Pittsburgh Pirates",
+   "parentOrgId": 134,
+   "franchiseName": "Indianapolis",
+   "clubName": "Indians",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 422,
+   "name": "Buffalo Bisons",
+   "season": 2026,
+   "teamCode": "buf",
+   "fileCode": "t422",
+   "abbreviation": "BUF",
+   "teamName": "Bisons",
+   "locationName": "Buffalo",
+   "firstYearOfPlay": "1927",
+   "league": {
+    "id": 117,
+    "name": "International League",
+    "link": "/api/v1/league/117"
+   },
+   "division": {
+    "id": 219,
+    "name": "International League East",
+    "link": "/api/v1/divisions/219"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Buffalo",
+   "parentOrgName": "Toronto Blue Jays",
+   "parentOrgId": 141,
+   "franchiseName": "Buffalo",
+   "clubName": "Bisons",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 102,
+   "name": "Round Rock Express",
+   "season": 2026,
+   "teamCode": "rre",
+   "fileCode": "t102",
+   "abbreviation": "RR",
+   "teamName": "Express",
+   "locationName": "Round Rock",
+   "firstYearOfPlay": "2000",
+   "league": {
+    "id": 112,
+    "name": "Pacific Coast League",
+    "link": "/api/v1/league/112"
+   },
+   "division": {
+    "id": 233,
+    "name": "Pacific Coast League East",
+    "link": "/api/v1/divisions/233"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Round Rock",
+   "parentOrgName": "Texas Rangers",
+   "parentOrgId": 140,
+   "franchiseName": "Round Rock",
+   "clubName": "Express",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 4904,
+   "name": "El Paso Chihuahuas",
+   "season": 2026,
+   "teamCode": "elp",
+   "fileCode": "t4904",
+   "abbreviation": "ELP",
+   "teamName": "Chihuahuas",
+   "locationName": "El Paso",
+   "firstYearOfPlay": "2014",
+   "league": {
+    "id": 112,
+    "name": "Pacific Coast League",
+    "link": "/api/v1/league/112"
+   },
+   "division": {
+    "id": 233,
+    "name": "Pacific Coast League East",
+    "link": "/api/v1/divisions/233"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "El Paso",
+   "parentOrgName": "San Diego Padres",
+   "parentOrgId": 135,
+   "franchiseName": "El Paso",
+   "clubName": "Chihuahuas",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 1960,
+   "name": "St. Paul Saints",
+   "season": 2026,
+   "teamCode": "stp",
+   "fileCode": "t1960",
+   "abbreviation": "STP",
+   "teamName": "Saints",
+   "locationName": "St. Paul",
+   "firstYearOfPlay": "1993",
+   "league": {
+    "id": 117,
+    "name": "International League",
+    "link": "/api/v1/league/117"
+   },
+   "division": {
+    "id": 221,
+    "name": "International League West",
+    "link": "/api/v1/divisions/221"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "St. Paul",
+   "parentOrgName": "Minnesota Twins",
+   "parentOrgId": 142,
+   "franchiseName": "St. Paul",
+   "clubName": "Saints",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 552,
+   "name": "Syracuse Mets",
+   "season": 2026,
+   "teamCode": "syr",
+   "fileCode": "t552",
+   "abbreviation": "SYR",
+   "teamName": "Mets",
+   "locationName": "Syracuse",
+   "firstYearOfPlay": "1927",
+   "league": {
+    "id": 117,
+    "name": "International League",
+    "link": "/api/v1/league/117"
+   },
+   "division": {
+    "id": 219,
+    "name": "International League East",
+    "link": "/api/v1/divisions/219"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Syracuse",
+   "parentOrgName": "New York Mets",
+   "parentOrgId": 121,
+   "franchiseName": "Syracuse",
+   "clubName": "Mets",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 105,
+   "name": "Sacramento River Cats",
+   "season": 2026,
+   "teamCode": "src",
+   "fileCode": "t105",
+   "abbreviation": "SAC",
+   "teamName": "River Cats",
+   "locationName": "Sacramento",
+   "firstYearOfPlay": "2000",
+   "league": {
+    "id": 112,
+    "name": "Pacific Coast League",
+    "link": "/api/v1/league/112"
+   },
+   "division": {
+    "id": 231,
+    "name": "Pacific Coast League West",
+    "link": "/api/v1/divisions/231"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Sacramento",
+   "parentOrgName": "San Francisco Giants",
+   "parentOrgId": 137,
+   "franchiseName": "Sacramento",
+   "clubName": "River Cats",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 234,
+   "name": "Durham Bulls",
+   "season": 2026,
+   "teamCode": "drm",
+   "fileCode": "t234",
+   "abbreviation": "DUR",
+   "teamName": "Bulls",
+   "locationName": "Durham",
+   "firstYearOfPlay": "1945",
+   "league": {
+    "id": 117,
+    "name": "International League",
+    "link": "/api/v1/league/117"
+   },
+   "division": {
+    "id": 219,
+    "name": "International League East",
+    "link": "/api/v1/divisions/219"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Durham",
+   "parentOrgName": "Tampa Bay Rays",
+   "parentOrgId": 139,
+   "franchiseName": "Durham",
+   "clubName": "Bulls",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 235,
+   "name": "Memphis Redbirds",
+   "season": 2026,
+   "teamCode": "mrb",
+   "fileCode": "t235",
+   "abbreviation": "MEM",
+   "teamName": "Redbirds",
+   "locationName": "Memphis",
+   "firstYearOfPlay": "1998",
+   "league": {
+    "id": 117,
+    "name": "International League",
+    "link": "/api/v1/league/117"
+   },
+   "division": {
+    "id": 221,
+    "name": "International League West",
+    "link": "/api/v1/divisions/221"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Memphis",
+   "parentOrgName": "St. Louis Cardinals",
+   "parentOrgId": 138,
+   "franchiseName": "Memphis",
+   "clubName": "Redbirds",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 556,
+   "name": "Nashville Sounds",
+   "season": 2026,
+   "teamCode": "nas",
+   "fileCode": "t556",
+   "abbreviation": "NAS",
+   "teamName": "Sounds",
+   "locationName": "Nashville",
+   "firstYearOfPlay": "1978",
+   "league": {
+    "id": 117,
+    "name": "International League",
+    "link": "/api/v1/league/117"
+   },
+   "division": {
+    "id": 221,
+    "name": "International League West",
+    "link": "/api/v1/divisions/221"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Nashville",
+   "parentOrgName": "Milwaukee Brewers",
+   "parentOrgId": 158,
+   "franchiseName": "Nashville",
+   "clubName": "Sounds",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 494,
+   "name": "Charlotte Knights",
+   "season": 2026,
+   "teamCode": "chr",
+   "fileCode": "t494",
+   "abbreviation": "CLT",
+   "teamName": "Knights",
+   "locationName": "Charlotte",
+   "firstYearOfPlay": "1954",
+   "league": {
+    "id": 117,
+    "name": "International League",
+    "link": "/api/v1/league/117"
+   },
+   "division": {
+    "id": 219,
+    "name": "International League East",
+    "link": "/api/v1/divisions/219"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Charlotte",
+   "parentOrgName": "Chicago White Sox",
+   "parentOrgId": 145,
+   "franchiseName": "Charlotte",
+   "clubName": "Knights",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 238,
+   "name": "Oklahoma City Comets",
+   "season": 2026,
+   "teamCode": "okc",
+   "fileCode": "t238",
+   "abbreviation": "OKC",
+   "teamName": "Comets",
+   "locationName": "Oklahoma City",
+   "firstYearOfPlay": "1962",
+   "league": {
+    "id": 112,
+    "name": "Pacific Coast League",
+    "link": "/api/v1/league/112"
+   },
+   "division": {
+    "id": 233,
+    "name": "Pacific Coast League East",
+    "link": "/api/v1/divisions/233"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Okla. City",
+   "parentOrgName": "Los Angeles Dodgers",
+   "parentOrgId": 119,
+   "franchiseName": "Oklahoma City",
+   "clubName": "Comets",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 431,
+   "name": "Gwinnett Stripers",
+   "season": 2026,
+   "teamCode": "gwi",
+   "fileCode": "t431",
+   "abbreviation": "GWN",
+   "teamName": "Stripers",
+   "locationName": "Lawrenceville",
+   "firstYearOfPlay": "1966",
+   "league": {
+    "id": 117,
+    "name": "International League",
+    "link": "/api/v1/league/117"
+   },
+   "division": {
+    "id": 221,
+    "name": "International League West",
+    "link": "/api/v1/divisions/221"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Gwinnett",
+   "parentOrgName": "Atlanta Braves",
+   "parentOrgId": 144,
+   "franchiseName": "Gwinnett",
+   "clubName": "Stripers",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 561,
+   "name": "Salt Lake Bees",
+   "season": 2026,
+   "teamCode": "slc",
+   "fileCode": "t561",
+   "abbreviation": "SL",
+   "teamName": "Bees",
+   "locationName": "South Jordan",
+   "firstYearOfPlay": "1994",
+   "league": {
+    "id": 112,
+    "name": "Pacific Coast League",
+    "link": "/api/v1/league/112"
+   },
+   "division": {
+    "id": 231,
+    "name": "Pacific Coast League West",
+    "link": "/api/v1/divisions/231"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Salt Lake",
+   "parentOrgName": "Los Angeles Angels",
+   "parentOrgId": 108,
+   "franchiseName": "Salt Lake",
+   "clubName": "Bees",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 564,
+   "name": "Jacksonville Jumbo Shrimp",
+   "season": 2026,
+   "teamCode": "jax",
+   "fileCode": "t564",
+   "abbreviation": "JAX",
+   "teamName": "Jumbo Shrimp",
+   "locationName": "Jacksonville",
+   "firstYearOfPlay": "1970",
+   "league": {
+    "id": 117,
+    "name": "International League",
+    "link": "/api/v1/league/117"
+   },
+   "division": {
+    "id": 219,
+    "name": "International League East",
+    "link": "/api/v1/divisions/219"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Jacksonville",
+   "parentOrgName": "Miami Marlins",
+   "parentOrgId": 146,
+   "franchiseName": "Jacksonville",
+   "clubName": "Jumbo Shrimp",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 568,
+   "name": "Norfolk Tides",
+   "season": 2026,
+   "teamCode": "nor",
+   "fileCode": "t568",
+   "abbreviation": "NOR",
+   "teamName": "Tides",
+   "locationName": "Norfolk",
+   "firstYearOfPlay": "1961",
+   "league": {
+    "id": 117,
+    "name": "International League",
+    "link": "/api/v1/league/117"
+   },
+   "division": {
+    "id": 219,
+    "name": "International League East",
+    "link": "/api/v1/divisions/219"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Norfolk",
+   "parentOrgName": "Baltimore Orioles",
+   "parentOrgId": 110,
+   "franchiseName": "Norfolk",
+   "clubName": "Tides",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 5434,
+   "name": "Sugar Land Space Cowboys",
+   "season": 2026,
+   "teamCode": "sls",
+   "fileCode": "t5434",
+   "abbreviation": "SUG",
+   "teamName": "Space Cowboys",
+   "locationName": "Sugar Land",
+   "firstYearOfPlay": "2012",
+   "league": {
+    "id": 112,
+    "name": "Pacific Coast League",
+    "link": "/api/v1/league/112"
+   },
+   "division": {
+    "id": 233,
+    "name": "Pacific Coast League East",
+    "link": "/api/v1/divisions/233"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Sugar Land",
+   "parentOrgName": "Houston Astros",
+   "parentOrgId": 117,
+   "franchiseName": "Sugar Land",
+   "clubName": "Space Cowboys",
+   "active": true
+  },
+  {
+   "allStarStatus": "N",
+   "id": 445,
+   "name": "Columbus Clippers",
+   "season": 2026,
+   "teamCode": "cbs",
+   "fileCode": "t445",
+   "abbreviation": "COL",
+   "teamName": "Clippers",
+   "locationName": "Columbus",
+   "firstYearOfPlay": "1977",
+   "league": {
+    "id": 117,
+    "name": "International League",
+    "link": "/api/v1/league/117"
+   },
+   "division": {
+    "id": 221,
+    "name": "International League West",
+    "link": "/api/v1/divisions/221"
+   },
+   "sport": {
+    "id": 11,
+    "link": "/api/v1/sports/11",
+    "name": "Triple-A"
+   },
+   "shortName": "Columbus",
+   "parentOrgName": "Cleveland Guardians",
+   "parentOrgId": 114,
+   "franchiseName": "Columbus",
+   "clubName": "Clippers",
+   "active": true
+  }
+ ]
+}

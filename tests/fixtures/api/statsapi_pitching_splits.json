@@ -1,0 +1,348 @@
+{
+ "copyright": "Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this page acknowledges agreement to the terms posted here http://gdx.mlb.com/components/copyright.txt",
+ "stats": [
+  {
+   "type": {
+    "displayName": "statSplits"
+   },
+   "group": {
+    "displayName": "pitching"
+   },
+   "totalSplits": 104,
+   "exemptions": [],
+   "splits": [
+    {
+     "season": "2026",
+     "stat": {
+      "gamesPlayed": 20,
+      "groundOuts": 50,
+      "airOuts": 33,
+      "doubles": 6,
+      "triples": 1,
+      "homeRuns": 4,
+      "strikeOuts": 49,
+      "baseOnBalls": 16,
+      "intentionalWalks": 0,
+      "hits": 43,
+      "hitByPitch": 0,
+      "avg": ".247",
+      "atBats": 174,
+      "obp": ".309",
+      "slg": ".362",
+      "ops": ".671",
+      "groundIntoDoublePlay": 2,
+      "numberOfPitches": 659,
+      "inningsPitched": "44.2",
+      "outsPitched": 134,
+      "whip": "1.32",
+      "battersFaced": 191,
+      "outs": 134,
+      "gamesPitched": 20,
+      "balls": 224,
+      "strikes": 435,
+      "strikePercentage": ".660",
+      "hitBatsmen": 0,
+      "balks": 0,
+      "wildPitches": 2,
+      "totalBases": 63,
+      "groundOutsToAirouts": "1.52",
+      "rbi": 23,
+      "pitchesPerInning": "14.75",
+      "strikeoutWalkRatio": "3.06",
+      "strikeoutsPer9Inn": "9.87",
+      "walksPer9Inn": "3.22",
+      "hitsPer9Inn": "8.66",
+      "homeRunsPer9": "0.81",
+      "catchersInterference": 0,
+      "sacBunts": 0,
+      "sacFlies": 1
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 605218,
+      "fullName": "Carl Edwards Jr.",
+      "link": "/api/v1/people/605218",
+      "firstName": "Carl",
+      "lastName": "Edwards",
+      "nameSlug": "carl-edwards-605218"
+     },
+     "league": {
+      "id": 117,
+      "name": "International League",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "name": "Triple-A"
+     },
+     "rank": 35,
+     "split": {
+      "code": "vl",
+      "description": "vs Left",
+      "sortOrder": 73
+     },
+     "position": {
+      "code": "1",
+      "name": "Pitcher",
+      "type": "Pitcher",
+      "abbreviation": "P"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "gamesPlayed": 20,
+      "groundOuts": 27,
+      "airOuts": 25,
+      "doubles": 7,
+      "triples": 0,
+      "homeRuns": 7,
+      "strikeOuts": 45,
+      "baseOnBalls": 19,
+      "intentionalWalks": 0,
+      "hits": 42,
+      "hitByPitch": 1,
+      "avg": ".307",
+      "atBats": 137,
+      "obp": ".390",
+      "slg": ".511",
+      "ops": ".901",
+      "groundIntoDoublePlay": 2,
+      "numberOfPitches": 648,
+      "inningsPitched": "32.1",
+      "outsPitched": 97,
+      "whip": "1.89",
+      "battersFaced": 159,
+      "outs": 97,
+      "gamesPitched": 20,
+      "balls": 241,
+      "strikes": 407,
+      "strikePercentage": ".630",
+      "hitBatsmen": 1,
+      "balks": 0,
+      "wildPitches": 4,
+      "totalBases": 70,
+      "groundOutsToAirouts": "1.08",
+      "rbi": 23,
+      "pitchesPerInning": "20.04",
+      "strikeoutWalkRatio": "2.37",
+      "strikeoutsPer9Inn": "12.53",
+      "walksPer9Inn": "5.29",
+      "hitsPer9Inn": "11.69",
+      "homeRunsPer9": "1.95",
+      "catchersInterference": 0,
+      "sacBunts": 0,
+      "sacFlies": 2
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 605218,
+      "fullName": "Carl Edwards Jr.",
+      "link": "/api/v1/people/605218",
+      "firstName": "Carl",
+      "lastName": "Edwards",
+      "nameSlug": "carl-edwards-605218"
+     },
+     "league": {
+      "id": 117,
+      "name": "International League",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "name": "Triple-A"
+     },
+     "rank": 36,
+     "split": {
+      "code": "vr",
+      "description": "vs Right",
+      "sortOrder": 74
+     },
+     "position": {
+      "code": "1",
+      "name": "Pitcher",
+      "type": "Pitcher",
+      "abbreviation": "P"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "gamesPlayed": 8,
+      "groundOuts": 1,
+      "airOuts": 6,
+      "doubles": 0,
+      "triples": 1,
+      "homeRuns": 2,
+      "strikeOuts": 2,
+      "baseOnBalls": 4,
+      "intentionalWalks": 0,
+      "hits": 8,
+      "hitByPitch": 2,
+      "avg": ".471",
+      "atBats": 17,
+      "obp": ".609",
+      "slg": ".941",
+      "ops": "1.550",
+      "groundIntoDoublePlay": 0,
+      "numberOfPitches": 89,
+      "inningsPitched": "3.0",
+      "outsPitched": 9,
+      "whip": "4.00",
+      "battersFaced": 23,
+      "outs": 9,
+      "gamesPitched": 8,
+      "balls": 44,
+      "strikes": 45,
+      "strikePercentage": ".510",
+      "hitBatsmen": 2,
+      "balks": 0,
+      "wildPitches": 1,
+      "totalBases": 16,
+      "groundOutsToAirouts": "0.17",
+      "rbi": 10,
+      "pitchesPerInning": "29.67",
+      "strikeoutWalkRatio": "0.50",
+      "strikeoutsPer9Inn": "6.00",
+      "walksPer9Inn": "12.00",
+      "hitsPer9Inn": "24.00",
+      "homeRunsPer9": "6.00",
+      "catchersInterference": 0,
+      "sacBunts": 0,
+      "sacFlies": 0
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 692414,
+      "fullName": "Yoniel Curet",
+      "link": "/api/v1/people/692414",
+      "firstName": "Yoniel",
+      "lastName": "Curet",
+      "nameSlug": "yoniel-curet-692414"
+     },
+     "league": {
+      "id": 117,
+      "name": "International League",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "name": "Triple-A"
+     },
+     "rank": 45,
+     "split": {
+      "code": "vr",
+      "description": "vs Right",
+      "sortOrder": 74
+     },
+     "position": {
+      "code": "1",
+      "name": "Pitcher",
+      "type": "Pitcher",
+      "abbreviation": "P"
+     }
+    },
+    {
+     "season": "2026",
+     "stat": {
+      "gamesPlayed": 8,
+      "groundOuts": 5,
+      "airOuts": 5,
+      "doubles": 1,
+      "triples": 0,
+      "homeRuns": 0,
+      "strikeOuts": 9,
+      "baseOnBalls": 9,
+      "intentionalWalks": 0,
+      "hits": 3,
+      "hitByPitch": 0,
+      "avg": ".136",
+      "atBats": 22,
+      "obp": ".387",
+      "slg": ".182",
+      "ops": ".569",
+      "groundIntoDoublePlay": 1,
+      "numberOfPitches": 138,
+      "inningsPitched": "6.1",
+      "outsPitched": 19,
+      "whip": "1.89",
+      "battersFaced": 31,
+      "outs": 19,
+      "gamesPitched": 8,
+      "balls": 62,
+      "strikes": 76,
+      "strikePercentage": ".550",
+      "hitBatsmen": 0,
+      "balks": 0,
+      "wildPitches": 2,
+      "totalBases": 4,
+      "groundOutsToAirouts": "1.00",
+      "rbi": 1,
+      "pitchesPerInning": "21.79",
+      "strikeoutWalkRatio": "1.00",
+      "strikeoutsPer9Inn": "12.79",
+      "walksPer9Inn": "12.79",
+      "hitsPer9Inn": "4.26",
+      "homeRunsPer9": "0.00",
+      "catchersInterference": 0,
+      "sacBunts": 0,
+      "sacFlies": 0
+     },
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "link": "/api/v1/teams/512"
+     },
+     "player": {
+      "id": 692414,
+      "fullName": "Yoniel Curet",
+      "link": "/api/v1/people/692414",
+      "firstName": "Yoniel",
+      "lastName": "Curet",
+      "nameSlug": "yoniel-curet-692414"
+     },
+     "league": {
+      "id": 117,
+      "name": "International League",
+      "link": "/api/v1/league/117"
+     },
+     "sport": {
+      "id": 11,
+      "link": "/api/v1/sports/11",
+      "name": "Triple-A"
+     },
+     "rank": 46,
+     "split": {
+      "code": "vl",
+      "description": "vs Left",
+      "sortOrder": 73
+     },
+     "position": {
+      "code": "1",
+      "name": "Pitcher",
+      "type": "Pitcher",
+      "abbreviation": "P"
+     }
+    }
+   ],
+   "splitsTiedWithOffset": [],
+   "splitsTiedWithLimit": [],
+   "playerPool": "ALL"
+  }
+ ]
+}

@@ -1,0 +1,378 @@
+{
+ "copyright": "Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this page acknowledges agreement to the terms posted here http://gdx.mlb.com/components/copyright.txt",
+ "roster": [
+  {
+   "person": {
+    "id": 690291,
+    "fullName": "Jace Jung",
+    "link": "/api/v1/people/690291",
+    "firstName": "Jace",
+    "lastName": "Jung",
+    "birthDate": "2000-10-04",
+    "currentAge": 26,
+    "birthCity": "San Antonio",
+    "birthStateProvince": "TX",
+    "birthCountry": "USA",
+    "height": "5' 11\"",
+    "weight": 205,
+    "active": true,
+    "primaryPosition": {
+     "code": "5",
+     "name": "Third Base",
+     "type": "Infielder",
+     "abbreviation": "3B"
+    },
+    "useName": "Jace",
+    "useLastName": "Jung",
+    "middleName": "Andrew",
+    "boxscoreName": "Jung, Ja",
+    "gender": "M",
+    "isPlayer": true,
+    "isVerified": true,
+    "draftYear": 2022,
+    "mlbDebutDate": "2024-08-16",
+    "batSide": {
+     "code": "L",
+     "description": "Left"
+    },
+    "pitchHand": {
+     "code": "R",
+     "description": "Right"
+    },
+    "nameFirstLast": "Jace Jung",
+    "nameSlug": "jace-jung-690291",
+    "firstLastName": "Jace Jung",
+    "lastFirstName": "Jung, Jace",
+    "lastInitName": "Jung, J",
+    "initLastName": "J Jung",
+    "fullFMLName": "Jace Andrew Jung",
+    "fullLFMName": "Jung, Jace Andrew",
+    "strikeZoneTop": 3.179,
+    "strikeZoneBottom": 1.604
+   },
+   "jerseyNumber": "2",
+   "position": {
+    "code": "5",
+    "name": "Third Base",
+    "type": "Infielder",
+    "abbreviation": "3B"
+   },
+   "status": {
+    "code": "ASG",
+    "description": "Assigned to New Team/Level"
+   }
+  },
+  {
+   "person": {
+    "id": 801194,
+    "fullName": "Max Anderson",
+    "link": "/api/v1/people/801194",
+    "firstName": "Maxwell",
+    "lastName": "Anderson",
+    "primaryNumber": "25",
+    "birthDate": "2002-02-28",
+    "currentAge": 24,
+    "birthCity": "Kansas City",
+    "birthStateProvince": "MO",
+    "birthCountry": "USA",
+    "height": "5' 11\"",
+    "weight": 215,
+    "active": true,
+    "primaryPosition": {
+     "code": "4",
+     "name": "Second Base",
+     "type": "Infielder",
+     "abbreviation": "2B"
+    },
+    "useName": "Max",
+    "useLastName": "Anderson",
+    "middleName": "Edward",
+    "boxscoreName": "Anderson, M",
+    "gender": "M",
+    "isPlayer": true,
+    "isVerified": true,
+    "draftYear": 2023,
+    "batSide": {
+     "code": "R",
+     "description": "Right"
+    },
+    "pitchHand": {
+     "code": "R",
+     "description": "Right"
+    },
+    "nameFirstLast": "Max Anderson",
+    "nameSlug": "max-anderson-801194",
+    "firstLastName": "Max Anderson",
+    "lastFirstName": "Anderson, Max",
+    "lastInitName": "Anderson, M",
+    "initLastName": "M Anderson",
+    "fullFMLName": "Maxwell Edward Anderson",
+    "fullLFMName": "Anderson, Maxwell Edward",
+    "strikeZoneTop": 3.166,
+    "strikeZoneBottom": 1.598
+   },
+   "jerseyNumber": "23",
+   "position": {
+    "code": "4",
+    "name": "Second Base",
+    "type": "Infielder",
+    "abbreviation": "2B"
+   },
+   "status": {
+    "code": "A",
+    "description": "Active"
+   }
+  },
+  {
+   "person": {
+    "id": 667452,
+    "fullName": "Corey Julks",
+    "link": "/api/v1/people/667452",
+    "firstName": "Corey",
+    "lastName": "Julks",
+    "primaryNumber": "44",
+    "birthDate": "1996-02-27",
+    "currentAge": 30,
+    "birthCity": "Friendswood",
+    "birthStateProvince": "TX",
+    "birthCountry": "USA",
+    "height": "5' 11\"",
+    "weight": 220,
+    "active": true,
+    "primaryPosition": {
+     "code": "7",
+     "name": "Outfielder",
+     "type": "Outfielder",
+     "abbreviation": "LF"
+    },
+    "useName": "Corey",
+    "useLastName": "Julks",
+    "middleName": "Christopher",
+    "boxscoreName": "Julks",
+    "gender": "M",
+    "isPlayer": true,
+    "isVerified": false,
+    "draftYear": 2017,
+    "mlbDebutDate": "2023-03-31",
+    "batSide": {
+     "code": "R",
+     "description": "Right"
+    },
+    "pitchHand": {
+     "code": "R",
+     "description": "Right"
+    },
+    "nameFirstLast": "Corey Julks",
+    "nameSlug": "corey-julks-667452",
+    "firstLastName": "Corey Julks",
+    "lastFirstName": "Julks, Corey",
+    "lastInitName": "Julks, C",
+    "initLastName": "C Julks",
+    "fullFMLName": "Corey Christopher Julks",
+    "fullLFMName": "Julks, Corey Christopher",
+    "strikeZoneTop": 3.152,
+    "strikeZoneBottom": 1.591
+   },
+   "jerseyNumber": "13",
+   "position": {
+    "code": "7",
+    "name": "Outfielder",
+    "type": "Outfielder",
+    "abbreviation": "LF"
+   },
+   "status": {
+    "code": "ASG",
+    "description": "Assigned to New Team/Level"
+   }
+  },
+  {
+   "person": {
+    "id": 669360,
+    "fullName": "Trei Cruz",
+    "link": "/api/v1/people/669360",
+    "firstName": "Trei",
+    "lastName": "Cruz",
+    "primaryNumber": "40",
+    "birthDate": "1998-07-05",
+    "currentAge": 28,
+    "birthCity": "Toronto",
+    "birthStateProvince": "ON",
+    "birthCountry": "Canada",
+    "height": "6' 0\"",
+    "weight": 204,
+    "active": true,
+    "primaryPosition": {
+     "code": "8",
+     "name": "Outfielder",
+     "type": "Outfielder",
+     "abbreviation": "CF"
+    },
+    "useName": "Trei",
+    "useLastName": "Cruz",
+    "middleName": "Jose",
+    "boxscoreName": "Cruz",
+    "gender": "M",
+    "isPlayer": true,
+    "isVerified": true,
+    "draftYear": 2020,
+    "mlbDebutDate": "2026-06-19",
+    "batSide": {
+     "code": "S",
+     "description": "Switch"
+    },
+    "pitchHand": {
+     "code": "R",
+     "description": "Right"
+    },
+    "nameFirstLast": "Trei Cruz",
+    "nameSlug": "trei-cruz-669360",
+    "firstLastName": "Trei Cruz",
+    "lastFirstName": "Cruz, Trei",
+    "lastInitName": "Cruz, T",
+    "initLastName": "T Cruz",
+    "fullFMLName": "Trei Jose Cruz",
+    "fullLFMName": "Cruz, Trei Jose",
+    "strikeZoneTop": 3.221,
+    "strikeZoneBottom": 1.625
+   },
+   "jerseyNumber": "22",
+   "position": {
+    "code": "8",
+    "name": "Outfielder",
+    "type": "Outfielder",
+    "abbreviation": "CF"
+   },
+   "status": {
+    "code": "A",
+    "description": "Active"
+   }
+  },
+  {
+   "person": {
+    "id": 605218,
+    "fullName": "Carl Edwards Jr.",
+    "link": "/api/v1/people/605218",
+    "firstName": "Carl",
+    "lastName": "Edwards",
+    "primaryNumber": "79",
+    "birthDate": "1991-09-03",
+    "currentAge": 35,
+    "birthCity": "Newberry",
+    "birthStateProvince": "SC",
+    "birthCountry": "USA",
+    "height": "6' 3\"",
+    "weight": 165,
+    "active": true,
+    "primaryPosition": {
+     "code": "1",
+     "name": "Pitcher",
+     "type": "Pitcher",
+     "abbreviation": "P"
+    },
+    "useName": "Carl",
+    "useLastName": "Edwards Jr.",
+    "middleName": "Fleming",
+    "boxscoreName": "Edwards Jr.",
+    "nickName": "Stringbean Slinger",
+    "gender": "M",
+    "isPlayer": true,
+    "isVerified": true,
+    "draftYear": 2011,
+    "mlbDebutDate": "2015-09-07",
+    "batSide": {
+     "code": "R",
+     "description": "Right"
+    },
+    "pitchHand": {
+     "code": "R",
+     "description": "Right"
+    },
+    "nameFirstLast": "Carl Edwards Jr.",
+    "nameTitle": "Jr.",
+    "nameSuffix": "Jr.",
+    "nameSlug": "carl-edwards-jr-605218",
+    "firstLastName": "Carl Edwards Jr.",
+    "lastFirstName": "Edwards Jr., Carl",
+    "lastInitName": "Edwards Jr., C",
+    "initLastName": "C Edwards",
+    "fullFMLName": "Carl Fleming Edwards Jr.",
+    "fullLFMName": "Edwards Jr., Carl Fleming",
+    "strikeZoneTop": 3.344,
+    "strikeZoneBottom": 1.688
+   },
+   "jerseyNumber": "65",
+   "position": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "status": {
+    "code": "A",
+    "description": "Active"
+   }
+  },
+  {
+   "person": {
+    "id": 692414,
+    "fullName": "Yoniel Curet",
+    "link": "/api/v1/people/692414",
+    "firstName": "Yoniel",
+    "lastName": "Curet",
+    "birthDate": "2002-11-03",
+    "currentAge": 24,
+    "birthCity": "San Pedro de Macoris",
+    "birthCountry": "Dominican Republic",
+    "height": "6' 2\"",
+    "weight": 250,
+    "active": true,
+    "primaryPosition": {
+     "code": "1",
+     "name": "Pitcher",
+     "type": "Pitcher",
+     "abbreviation": "P"
+    },
+    "useName": "Yoniel",
+    "useLastName": "Curet",
+    "boxscoreName": "Curet",
+    "gender": "M",
+    "nameMatrilineal": "Hiches",
+    "isPlayer": true,
+    "isVerified": true,
+    "pronunciation": "joan-YELL KOO-ret",
+    "batSide": {
+     "code": "R",
+     "description": "Right"
+    },
+    "pitchHand": {
+     "code": "R",
+     "description": "Right"
+    },
+    "nameFirstLast": "Yoniel Curet",
+    "nameSlug": "yoniel-curet-692414",
+    "firstLastName": "Yoniel Curet",
+    "lastFirstName": "Curet, Yoniel",
+    "lastInitName": "Curet, Y",
+    "initLastName": "Y Curet",
+    "fullFMLName": "Yoniel  Curet",
+    "fullLFMName": "Curet, Yoniel ",
+    "strikeZoneTop": 3.299,
+    "strikeZoneBottom": 1.665
+   },
+   "jerseyNumber": "44",
+   "position": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "status": {
+    "code": "A",
+    "description": "Active"
+   }
+  }
+ ],
+ "link": "/api/v1/teams/512/roster",
+ "teamId": 512,
+ "rosterType": "fullSeason"
+}
