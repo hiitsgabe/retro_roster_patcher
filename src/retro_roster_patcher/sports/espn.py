@@ -329,6 +329,25 @@ def _baseball_splits(splits: dict[str, dict[str, float]]) -> dict[str, float]:
     return out
 
 
+def season_line(
+    cats: dict[str, dict], splits: dict[str, dict[str, float]], career: dict[str, dict], pitcher: bool
+) -> dict[str, float]:
+    """A baseball player's flat season line from his lines by category
+    (`get_baseball_athlete_stats`), his splits and his career totals: the
+    pitching line of a pitcher, the batting line of anyone else, with his
+    fielding (`fielding.putouts`), splits (`vsL.AB`) and career (`career.GP`).
+    `{}` without that line."""
+    kind = "pitching" if pitcher else "batting"
+    out = dict(cats.get(kind, {}))
+    if not out:
+        return out
+    fielding = cats.get("fielding", {})
+    out |= {f"fielding.{k}": v for k, v in fielding.items() if k[:1].islower()}
+    out |= _baseball_splits(splits)
+    totals = career.get(kind, {})
+    return out | {f"career.{k}": totals[k] for k in _CAREER_KEYS[kind] if k in totals}
+
+
 def _as_float(value: Any) -> float:
     """A statistic's numeric value, or `0.0` for anything that is not one.
 
@@ -1125,16 +1144,12 @@ class EspnClient:
         def line(year: int) -> dict[str, float]:
             if sport == "baseball":
                 cats = self.get_baseball_athlete_stats(player.id, year)
-                kind = "pitching" if player.position in ("P", "SP", "RP") else "batting"
-                out = dict(cats.get(kind, {}))
-                if not out:
-                    return out
-                fielding = cats.get("fielding", {})
-                out |= {f"fielding.{k}": v for k, v in fielding.items() if k[:1].islower()}
-                out |= _baseball_splits(self.get_baseball_splits(player.id, year))
-                career = self.get_baseball_career(player.id, season).get(kind, {})
-                out |= {f"career.{k}": career[k] for k in _CAREER_KEYS[kind] if k in career}
-                return out
+                pitcher = player.position in ("P", "SP", "RP")
+                if not cats.get("pitching" if pitcher else "batting"):
+                    return {}
+                splits = self.get_baseball_splits(player.id, year)
+                career = self.get_baseball_career(player.id, season)
+                return season_line(cats, splits, career, pitcher)
             named = self._athlete_named_stats(sport, player.id, year)
             keys = _MAPPER_KEYS[sport]
             return {**named, **{keys[n]: v for n, v in named.items() if n in keys}}

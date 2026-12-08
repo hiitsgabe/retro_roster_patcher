@@ -1957,3 +1957,21 @@ def test_the_group_stage_is_read_off_the_standings_group_by_group(tmp_path):
         "https://site.api.espn.com/apis/v2/sports/soccer/conmebol.libertadores/standings?season=2026"
     ]
     assert client.get_group_teams(2009, 2026) == [8, 819, 2684] and len(transport.calls) == 1
+
+
+def test_season_line_is_pure():
+    from retro_roster_patcher.sports.espn import season_line
+
+    cats = {
+        "batting": {"AVG": 0.3, "atBats": 100.0},
+        "pitching": {"ERA": 3.0},
+        "fielding": {"PO": 5.0, "putouts": 5.0},
+    }
+    splits = {"vs. Left": {"AB": 40.0}, "As 2B": {"AB": 60.0}}
+    career = {"batting": {"GP": 500.0, "OPS": 0.8}}
+    line = season_line(cats, splits, career, pitcher=False)
+    assert line["AVG"] == 0.3 and line["fielding.putouts"] == 5.0 and "fielding.PO" not in line
+    assert line["vsL.AB"] == 40.0 and line["pos.2B"] == 60.0
+    assert line["career.GP"] == 500.0 and "career.OPS" not in line
+    assert season_line(cats, {}, {}, pitcher=True) == {"ERA": 3.0, "fielding.putouts": 5.0}
+    assert season_line({"fielding": {"putouts": 1.0}}, splits, career, pitcher=False) == {}
