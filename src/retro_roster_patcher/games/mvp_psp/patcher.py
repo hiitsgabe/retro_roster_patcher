@@ -20,11 +20,13 @@ See `_HashPool`.
 from __future__ import annotations
 
 import os
+from dataclasses import replace
 from datetime import date
 from itertools import zip_longest
 from pathlib import Path
 from typing import Any
 
+from ...core import league_slots
 from ...core.assets import crest_png
 from ...core.concurrency import parallel_map
 from ...core.errors import ApiError, RomError, as_rom_error
@@ -42,9 +44,10 @@ from ...core.models import (
 )
 from ...core.patcher import Patcher
 from ...core.registry import register
+from ...core.text import to_ascii
 from ...sports import _http
 from ...sports.espn import EspnClient
-from ...sports.models import League, LeagueData, Player, TeamRoster
+from ...sports.models import League, LeagueData, Player, Team, TeamRoster
 from . import logos, looks, portraits, stats
 from .models import (
     ATTRIB_AUDIO_ID,
@@ -99,6 +102,8 @@ from .models import (
     LR_POWER,
     LR_TAKE,
     LR_ZONES,
+    MODERN_MLB_TO_MVP,
+    MVP_ABBREV_TO_INDEX,
     MVP_TEAM_ABBREVS,
     MVP_TEAM_ORDER,
     NO_PITCH,
@@ -345,7 +350,7 @@ class _HashPool:
     platform="psp",
     sport="baseball",
     requires_slot_mapping=False,
-    providers=("espn",),
+    providers=("espn", *league_slots.BASEBALL),
 )
 class MVPPSPPatcher(Patcher):
     """Teams map to ROM slots by abbreviation, so no manual mapping step.
@@ -358,6 +363,7 @@ class MVPPSPPatcher(Patcher):
 
     #: `patch` draws each club's current crest as its logo unless `logos=False`.
     supports_logos: bool = True
+    league_providers = league_slots.BASEBALL
 
     def __init__(
         self,
@@ -385,6 +391,8 @@ class MVPPSPPatcher(Patcher):
         # The client creates its cache directory in its own constructor, so
         # constructing this patcher can raise `StorageError`.
         self.api = EspnClient(str(self.cache_dir), on_status, transport=transport)
+        #: Each named league's client, built on first use.
+        self.league_api: dict[str, Any] = {}
 
     def analyze_rom(self, rom_path: Path) -> RomInfo:
         """Inspect an ISO and list its team slots.
@@ -460,7 +468,9 @@ class MVPPSPPatcher(Patcher):
 
         # Only teams with a slot are worth fetching: the rest cost two network
         # round trips each and are then dropped by `map_rosters`.
-        mapped = [t for t in teams if self.mapper.get_team_slot(t.code) is not None]
+        if self.leagues:
+            teams = self._with_leagues(teams, season)
+        mapped = [t for t in teams if self._slot(t) is not None]
         if not mapped:
             raise ApiError("No fetched team matches an MVP Baseball PSP ROM slot")
 
@@ -471,10 +481,22 @@ class MVPPSPPatcher(Patcher):
             # Always pass `season`: the squad endpoint has no season in its URL
             # but does have one in its cache key, so omitting it serves the
             # first season ever fetched for every later season.
-            players = self.api.get_baseball_squad(team.id, season)
-            leaders = self.api.get_baseball_team_leaders(team.id, season)
+            api = self.league_api[team.league] if team.league else self.api
+            players = api.get_baseball_squad(team.id, season)
+            leaders = api.get_baseball_team_leaders(team.id, season)
             # Where the club's batters have batted lately, for the batting order.
-            lineup = self.api.get_baseball_lineup(team.id, season)
+            lineup = api.get_baseball_lineup(team.id, season)
+            if team.league:
+                # The disc's text is ASCII: an "n" for "ñ", not a "?".
+                players = [
+                    replace(
+                        p,
+                        name=to_ascii(p.name),
+                        first_name=to_ascii(p.first_name),
+                        last_name=to_ascii(p.last_name),
+                    )
+                    for p in players or []
+                ]
             rosters.append(
                 TeamRoster(
                     team=team,
@@ -494,7 +516,11 @@ class MVPPSPPatcher(Patcher):
         return LeagueData(
             league=League(
                 id=0,
-                name="MLB",
+                name=" + ".join(
+                    [*(league_slots.NAMES[n] for n in self.leagues), "MLB"]
+                    if self.leagues
+                    else ["MLB"]
+                ),
                 country="USA",
                 country_code="US",
                 logo_url="",
@@ -503,6 +529,29 @@ class MVPPSPPatcher(Patcher):
             ),
             teams=rosters,
         )
+
+    def _slot(self, team: Team) -> int | None:
+        return self.mapper.get_team_slot(team.slot_code or team.code)
+
+    def _with_leagues(self, mlb: list[Team], season: int) -> list[Team]:
+        """The named leagues' clubs laid over the slots, today's MLB clubs
+        keeping the rest; each with `slot_code` its slot's."""
+        foreign = []
+        for name in self.leagues:
+            if name not in self.league_api:
+                self.league_api[name] = league_slots.baseball_client(
+                    name, str(self.cache_dir), self.on_status, self._transport
+                )
+            self.status(f"Fetching {league_slots.NAMES[name]} clubs...")
+            foreign += [TeamRoster(team=t) for t in self.league_api[name].teams(season)]
+        codes = [
+            next(c for c in MODERN_MLB_TO_MVP if self.mapper.get_team_slot(c) == slot)
+            for slot in range(TEAM_COUNT)
+        ]
+        home = [TeamRoster(team=t) for t in mlb]
+        return [
+            r.team for r in league_slots.assign(foreign, home, codes, self.mapper.get_team_slot)
+        ]
 
     def suggest_squad_order(self, team_roster):
         """`select_roster`'s order with the nine starters in the batting order
@@ -536,9 +585,10 @@ class MVPPSPPatcher(Patcher):
         """
         self.check_slot_mapping(slot_mapping)
         teams: dict[int, list[MVPPlayerRecord]] = {}
+        clubs: dict[int, Team] = {}
         squads = []
         for roster in data.teams:
-            slot = self.mapper.get_team_slot(roster.team.code)
+            slot = self._slot(roster.team)
             # The range test cannot fire here, and is kept: `_write_all_teams`
             # has to make the same test for real, on keys that may have crossed
             # a JSON boundary, and the two must read alike.
@@ -603,7 +653,9 @@ class MVPPSPPatcher(Patcher):
             if not records and teams.get(slot):
                 continue
             teams[slot] = records
-        return MappedRosters(game_id=self.game_id, teams=teams)
+            if roster.team.league:
+                clubs[slot] = roster.team
+        return MappedRosters(game_id=self.game_id, teams=teams, clubs=clubs)
 
     def _map_one(
         self,
@@ -834,10 +886,16 @@ class MVPPSPPatcher(Patcher):
             if MVP_TEAM_ABBREVS[slot] in TEAM_RENAMES
             and TEAM_HASHES[MVP_TEAM_ABBREVS[slot]] in teams
         ]
+        renamed = [a for a in renamed if MVP_ABBREV_TO_INDEX[a] not in rosters.clubs]
         for abbrev in renamed:
             row = dict(teams[TEAM_HASHES[abbrev]])
             row.update(zip((1, 2, 3), TEAM_RENAMES[abbrev], strict=True))
             teams[TEAM_HASHES[abbrev]] = row
+        for slot, club in rosters.clubs.items():
+            key = TEAM_HASHES[MVP_TEAM_ABBREVS[slot]]
+            if slot in targets and key in teams:
+                teams[key] = {**teams[key], **_club_text(club)}
+                renamed.append(MVP_TEAM_ABBREVS[slot])
         if renamed:
             writer.update_records("team", teams)
         if crossed or synthesised:
@@ -858,13 +916,10 @@ class MVPPSPPatcher(Patcher):
         """Each patched club's current crest over its team-select logo (`logos`)."""
         teams = writer.reader.records.get("team", {})
         urls = {}
-        for team in self.api.get_mlb_teams():
-            slot = self.mapper.get_team_slot(team.code)
-            if slot is None or slot not in rosters.teams or not team.logo_url:
-                continue
+        for slot, url in self._logo_urls(rosters).items():
             artid = teams.get(TEAM_HASHES[MVP_TEAM_ABBREVS[slot]], {}).get(TEAM_ARTID, "")
             if artid.strip().isdigit():
-                urls[int(artid)] = team.logo_url
+                urls[int(artid)] = url
         crests = dict(
             zip(
                 urls,
@@ -878,6 +933,20 @@ class MVPPSPPatcher(Patcher):
             writer.edits += logos.edits(
                 f, {a: png for a, png in crests.items() if png is not None}, self.status
             )
+
+    def _logo_urls(self, rosters: MappedRosters) -> dict[int, str]:
+        """Each patched slot's crest: another league's club's own, else today's
+        MLB club's."""
+        urls = {}
+        mlb = [] if len(rosters.clubs) == TEAM_COUNT else self.api.get_mlb_teams()
+        for team in mlb:
+            slot = self.mapper.get_team_slot(team.code)
+            if slot is not None and slot in rosters.teams and team.logo_url:
+                urls[slot] = team.logo_url
+        for slot, club in rosters.clubs.items():
+            if slot in rosters.teams and club.logo_url:
+                urls[slot] = club.logo_url
+        return urls
 
     def _portraits(self, writer: MVPPSPRomWriter, rosters: MappedRosters, rom_path: Path) -> None:
         """Each written player's head shot over his record's portrait, the
@@ -1170,3 +1239,15 @@ def _pitch_fields(player: MVPPlayerRecord, spreads: Spreads) -> dict[int, str]:
     if values:
         fields[PA_PITCHER_DELIVERY] = str(values[pick(weights, _key(player))])
     return fields
+
+
+#: The disc's longest location ("San Francisco") and nickname ("Diamondbacks").
+LOCATION_MAX, NICKNAME_MAX = 13, 12
+
+
+def _club_text(club: Team) -> dict[int, str]:
+    """`team` columns 1-3 (location, nickname, abbreviation) for another
+    league's club, in ASCII and cut to the disc's longest."""
+    nickname = to_ascii(club.nickname or club.name)[:NICKNAME_MAX].rstrip()
+    location = to_ascii(club.city or nickname)[:LOCATION_MAX].rstrip()
+    return {1: location, 2: nickname, 3: to_ascii(club.code)[:3].upper()}

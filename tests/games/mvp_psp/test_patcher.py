@@ -245,8 +245,9 @@ def test_teams_are_matched_automatically():
     assert MVPPSPPatcher.requires_slot_mapping is False
 
 
-def test_espn_is_the_only_provider():
-    assert MVPPSPPatcher.providers == ("espn",)
+def test_espn_and_the_baseball_leagues_are_the_providers():
+    assert MVPPSPPatcher.providers == ("espn", "aaa", "aa", "a+", "a", "lmb", "npb")
+    assert MVPPSPPatcher.league_providers == MVPPSPPatcher.providers[1:]
 
 
 def test_the_client_is_built_eagerly(tmp_path):
@@ -1835,3 +1836,79 @@ def test_a_batter_given_a_pitchers_id_loses_the_pitchers_statistics(tmp_path):
     for table in PITCHER_STAT_TABLES:
         assert set(patched_table(out, table)) & patched == pitchers
     assert patched <= set(patched_table(out, "fieldstat"))
+
+
+class FakeLeague(FakeApi):
+    def __init__(self, clubs, squads):
+        super().__init__(teams=[], squads=squads)
+        self._clubs = clubs
+
+    def teams(self, season):
+        return list(self._clubs)
+
+
+SALTILLO = Team(
+    id=531,
+    name="Saraperos de Saltillo",
+    code="SAL",
+    city="Saltillo",
+    nickname="Saraperos",
+    league="lmb",
+    logo_url="https://midfield.mlbstatic.com/v1/team/531/spots/256",
+)
+SCRANTON = Team(
+    id=531,
+    name="Scranton/Wilkes-Barre RailRiders",
+    code="SWB",
+    city="Scranton/Wilkes-Barre",
+    nickname="Space Cowboys Two",
+    league="lmb",
+)
+
+
+def _league_patcher(tmp_path, club, squad):
+    patcher = make_patcher(tmp_path, provider="lmb")
+    patcher.league_api = {"lmb": FakeLeague([club], {club.id: squad})}
+    return patcher
+
+
+def _patched_team_row(tmp_path, patcher, slot=0):
+    path = write_iso(tmp_path, DISC)
+    out = tmp_path / "out.iso"
+    rosters = patcher.map_rosters(patcher.fetch(season=2026))
+    patcher.patch(rom_path=path, output_path=out, rosters=rosters, logos=False, portraits=False)
+    return patched_table(out, "team")[TEAM_HASHES[MVP_TEAM_ABBREVS[slot]]]
+
+
+def test_a_foreign_club_renames_its_slot(tmp_path):
+    patcher = _league_patcher(tmp_path, SALTILLO, full_squad(5000))
+    data = patcher.fetch(season=2026)
+    club = next(r for r in data.teams if r.team.league)
+    assert patcher.mapper.get_team_slot(club.team.slot_code) == 0
+    assert patcher.map_rosters(data).clubs[0].name == "Saraperos de Saltillo"
+    row = _patched_team_row(tmp_path, patcher)
+    assert (row[1], row[2], row[3]) == ("Saltillo", "Saraperos", "SAL")
+
+
+def test_a_long_club_name_is_cut_to_the_column(tmp_path):
+    row = _patched_team_row(tmp_path, _league_patcher(tmp_path, SCRANTON, full_squad(5000)))
+    assert row[1] == "Scranton/Wilk"
+    assert len(row[2]) <= 12 and "Space Cowboys Two".startswith(row[2])
+
+
+def test_a_league_players_accents_are_folded(tmp_path):
+    squad = full_squad(5000)
+    squad[0] = Player(
+        id=5000, name="José Muñoz", first_name="José", last_name="Muñoz", position="C", number=7
+    )
+    patcher = _league_patcher(tmp_path, SALTILLO, squad)
+    data = patcher.fetch(season=2026)
+    muñoz = next(p for r in data.teams for p in r.players if p.id == 5000)
+    assert (muñoz.name, muñoz.first_name, muñoz.last_name) == ("Jose Munoz", "Jose", "Munoz")
+
+
+def test_foreign_logos_come_from_the_fetched_teams(tmp_path):
+    patcher = _league_patcher(tmp_path, SALTILLO, full_squad(5000))
+    rosters = patcher.map_rosters(patcher.fetch(season=2026))
+    urls = patcher._logo_urls(rosters)
+    assert urls[0] == SALTILLO.logo_url
