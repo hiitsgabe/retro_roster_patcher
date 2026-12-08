@@ -107,3 +107,9 @@ def test_the_npb_client(tmp_path):
     assert isinstance(league_slots.baseball_client("npb", str(tmp_path)), NpbClient)
     with pytest.raises(ValueError):
         league_slots.baseball_client("kbo", str(tmp_path))
+
+
+def test_a_slot_without_a_code_is_never_given():
+    codes = ["ANA", "", "BUF"]
+    out = league_slots.assign(foreign("liiga", ["Ilves", "Tappara"]), [], codes, slot_of)
+    assert sorted(r.team.slot_code for r in out) == ["ANA", "BUF"]

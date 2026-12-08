@@ -123,7 +123,9 @@ def _names(path, slot):
 def test_registered_with_the_first_games_capabilities():
     cls = get_patcher("kgj-wr-snes")
     assert cls is KGJWRPatcher
-    assert (cls.platform, cls.sport, cls.providers) == ("snes", "baseball", ("espn",))
+    assert (cls.platform, cls.sport) == ("snes", "baseball")
+    assert cls.providers == ("espn", "aaa", "aa", "a+", "a", "lmb", "npb")
+    assert cls.league_providers == cls.providers[1:]
     assert cls.requires_slot_mapping is False and cls.supports_looks is True
 
 
@@ -335,3 +337,76 @@ def test_patch_without_pillow_still_writes_the_rosters(patcher, rom, tmp_path, m
     )
     assert result.players_patched == 175
     assert any("wordmarks skipped" in n for n in notes)
+
+
+class FakeLeague(FakeApi):
+    def __init__(self, clubs):
+        super().__init__([])
+        self._clubs = clubs
+        self.squad_calls = []
+
+    def teams(self, season):
+        return list(self._clubs)
+
+    def get_baseball_squad(self, team_id, season=None):
+        self.squad_calls.append(team_id)
+        return super().get_baseball_squad(team_id, season)
+
+
+def _npb(n):
+    return [
+        Team(
+            id=900 + k,
+            name=f"Club {k:02d}",
+            code=f"C{k:02d}",
+            city=f"City {k}",
+            nickname=f"Nick {k}",
+            league="npb",
+            logo_url=f"https://logo/{k}.gif",
+        )
+        for k in range(n)
+    ]
+
+
+def _league_patcher(tmp_path, clubs, provider="npb"):
+    p = KGJWRPatcher(cache_dir=tmp_path / "cache", provider=provider)
+    p.api = FakeApi(_teams())
+    p.league_api = {provider: FakeLeague(clubs)}
+    return p
+
+
+def test_league_clubs_take_free_slots_but_never_the_all_stars(tmp_path):
+    p = _league_patcher(tmp_path, _npb(30))
+    data = p.fetch(season=2026)
+    slots = {p.mapper.get_team_slot(r.team.slot_code) for r in data.teams}
+    assert len(data.teams) == 30 and 28 not in slots and 29 not in slots
+    assert all(r.team.league == "npb" for r in data.teams)
+
+
+def test_a_league_club_plays_under_its_own_name(tmp_path):
+    p = _league_patcher(tmp_path, _npb(1))
+    data = p.fetch(season=2026)
+    club = next(r for r in data.teams if r.team.league)
+    slot = p.mapper.get_team_slot(club.team.slot_code)
+    record = p.map_rosters(data).teams[slot]
+    assert (record.city, record.nickname, record.code) == ("CITY 0", "NICK 0", "C00")
+    assert record.logo_url == "https://logo/0.gif"
+    assert 900 in p.league_api["npb"].squad_calls
+
+
+def test_a_parent_slot_is_kept_for_the_minors(tmp_path):
+    tacoma = Team(
+        id=529,
+        name="Tacoma Rainiers",
+        code="TAC",
+        city="Tacoma",
+        nickname="Rainiers",
+        league="aaa",
+        slot_code="SEA",
+    )
+    p = _league_patcher(tmp_path, [tacoma], "aaa")
+    data = p.fetch(season=2026)
+    sea = p.mapper.get_team_slot("SEA")
+    assert [r.team.name for r in data.teams if p.mapper.get_team_slot(r.team.slot_code) == sea] == [
+        "Tacoma Rainiers"
+    ]

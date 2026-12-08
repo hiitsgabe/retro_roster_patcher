@@ -101,7 +101,8 @@ def assign(
             taken[slot] = roster
     leagues = list(dict.fromkeys(r.team.league for r in waiting))
     waiting.sort(key=lambda r: (leagues.index(r.team.league), r.team.name))
-    free = (slot for slot in range(len(slot_codes)) if slot not in taken)
+    # A slot with no code (an All-Star team) takes no club.
+    free = (slot for slot, code in enumerate(slot_codes) if code and slot not in taken)
     left_out = []
     for roster in waiting:
         slot = next(free, None)
@@ -111,7 +112,7 @@ def assign(
             taken[slot] = roster
     if left_out:
         raise CapabilityError(
-            f"{len(left_out)} clubs do not fit the game's {len(slot_codes)} slots: "
+            f"{len(left_out)} clubs do not fit the game's {sum(map(bool, slot_codes))} slots: "
             f"{', '.join(left_out)}. Name fewer leagues."
         )
     out = {slot: _with_slot(r, slot_codes[slot]) for slot, r in taken.items()}

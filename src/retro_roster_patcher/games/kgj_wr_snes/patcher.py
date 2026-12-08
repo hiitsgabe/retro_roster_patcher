@@ -13,9 +13,11 @@ import hashlib
 import importlib.util
 import io
 import itertools
+from functools import partial
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from ...core import league_slots
 from ...core.concurrency import parallel_map
 from ...core.errors import ApiError, RomError
 from ...core.headshots import measure_faces
@@ -43,6 +45,7 @@ from . import allstars, identity, logos, looks, screens, wordmarks
 from .models import (
     ANALYZED_SLOTS,
     BATTERS_PER_TEAM,
+    MODERN_MLB_TO_WR,
     PITCHERS_PER_TEAM,
     STARTERS_PER_TEAM,
     WR_TEAM_ORDER,
@@ -65,11 +68,21 @@ LINEUP_POSITIONS = ("C", "1B", "2B", "3B", "SS", "LF", "CF", "RF", "DH")
 _PATCHABLE = frozenset(ANALYZED_SLOTS)
 
 
+def _call(method: Any, season: int, player: Player) -> Any:
+    return method(player.id, season)
+
+
 def _lineup(slot: int) -> tuple[str, ...]:
     return LINEUP_POSITIONS if is_al(slot) else LINEUP_POSITIONS[:-1]
 
 
 def _stamp(record: WRTeamRecord, team: Team) -> None:
+    record.team_id, record.logo_url = team.id, team.logo_url
+    if team.league:
+        record.nickname = clean(team.nickname or team.name)
+        record.city = clean(team.city) or record.nickname
+        record.code = clean(team.code)
+        return
     nickname = clean(team.short_name or team.name)
     city = CITY.get(team.code.upper()) or clean(clean(team.name).removesuffix(nickname))
     record.city, record.nickname = city or nickname, nickname
@@ -78,13 +91,16 @@ def _stamp(record: WRTeamRecord, team: Team) -> None:
     record.team_id, record.logo_url = team.id, team.logo_url
 
 
-@register("kgj-wr-snes", platform="snes", sport="baseball", providers=("espn",))
+@register(
+    "kgj-wr-snes", platform="snes", sport="baseball", providers=("espn", *league_slots.BASEBALL)
+)
 class KGJWRPatcher(Patcher):
     """30 patchable slots: the 28 clubs of 1996 in Rare's order, then the Devil
     Rays (30) and Diamondbacks (31). Slots 28 and 29 are the All-Star teams."""
 
     supports_looks: bool = True
     supports_logos: bool = True
+    league_providers = league_slots.BASEBALL
     #: Screen art `patch(images={name: png})` replaces; `export_images` writes it out.
     image_slots: tuple[str, ...] = screens.IMAGE_SLOT_NAMES
 
@@ -103,6 +119,8 @@ class KGJWRPatcher(Patcher):
         self._transport = transport
         self.mapper = WRStatMapper()
         self.api = EspnClient(str(self.cache_dir), on_status, transport=transport)
+        #: Each named league's client, built on first use.
+        self.league_api: dict[str, Any] = {}
 
     def analyze_rom(self, rom_path: Path) -> RomInfo:
         reader = WRRomReader(str(rom_path))
@@ -136,7 +154,9 @@ class KGJWRPatcher(Patcher):
         teams = self.api.get_mlb_teams()
         if not teams:
             raise ApiError("The provider returned no MLB teams")
-        mapped = [(t, s) for t in teams if (s := self.mapper.get_team_slot(t.code)) is not None]
+        if self.leagues:
+            teams = self._with_leagues(teams, season)
+        mapped = [(t, s) for t in teams if (s := self._slot(t)) is not None]
         if not mapped:
             raise ApiError("No fetched team matches a Winning Run ROM slot")
         is_pitcher = self.mapper.select.is_pitcher
@@ -144,12 +164,11 @@ class KGJWRPatcher(Patcher):
         for i, (team, slot) in enumerate(mapped):
             if on_progress is not None:
                 on_progress(i / len(mapped), f"Fetching {team.name}...")
-            players = self.api.get_baseball_squad(team.id, season) or []
-            lines = parallel_map(
-                lambda p: self.api.get_baseball_athlete_stats(p.id, season), players
-            )
+            api = self.league_api[team.league] if team.league else self.api
+            players = api.get_baseball_squad(team.id, season) or []
+            lines = parallel_map(partial(_call, api.get_baseball_athlete_stats, season), players)
             batters = [p for p in players if not is_pitcher(p)]
-            splits = parallel_map(lambda p: self.api.get_baseball_splits(p.id, season), batters)
+            splits = parallel_map(partial(_call, api.get_baseball_splits, season), batters)
             rosters.append(
                 TeamRoster(
                     team=team,
@@ -170,7 +189,7 @@ class KGJWRPatcher(Patcher):
                             for p, split in zip(batters, splits, strict=True)
                             if split
                         },
-                        "lineup": self.api.get_baseball_lineup(team.id, season),
+                        "lineup": api.get_baseball_lineup(team.id, season),
                         "lineup_size": len(_lineup(slot)),
                     },
                 )
@@ -180,7 +199,11 @@ class KGJWRPatcher(Patcher):
         return LeagueData(
             league=League(
                 id=0,
-                name="MLB",
+                name=" + ".join(
+                    [*(league_slots.NAMES[n] for n in self.leagues), "MLB"]
+                    if self.leagues
+                    else ["MLB"]
+                ),
                 country="USA",
                 country_code="US",
                 season=season,
@@ -193,8 +216,33 @@ class KGJWRPatcher(Patcher):
         batters, starters, relievers = self._groups(team_roster)
         return self._append_unused(batters + starters + relievers, team_roster.players)
 
+    def _slot(self, team: Team) -> int | None:
+        return self.mapper.get_team_slot(team.slot_code or team.code)
+
+    def _with_leagues(self, mlb: list[Team], season: int) -> list[Team]:
+        """The named leagues' clubs laid over the club slots (never the
+        All-Stars'), today's MLB clubs keeping the rest."""
+        foreign = []
+        for name in self.leagues:
+            if name not in self.league_api:
+                self.league_api[name] = league_slots.baseball_client(
+                    name, str(self.cache_dir), self.on_status, self._transport
+                )
+            self.status(f"Fetching {league_slots.NAMES[name]} clubs...")
+            foreign += [TeamRoster(team=t) for t in self.league_api[name].teams(season)]
+        codes = [
+            next((c for c, s in MODERN_MLB_TO_WR.items() if s == slot), "")
+            if slot in _PATCHABLE
+            else ""
+            for slot in range(max(_PATCHABLE) + 1)
+        ]
+        home = [TeamRoster(team=t) for t in mlb]
+        return [
+            r.team for r in league_slots.assign(foreign, home, codes, self.mapper.get_team_slot)
+        ]
+
     def _groups(self, roster: TeamRoster) -> tuple[list[Player], list[Player], list[Player]]:
-        slot = self.mapper.get_team_slot(roster.team.code)
+        slot = self._slot(roster.team)
         return self.mapper.select.select_roster_groups(
             roster.players,
             _stats(roster),
@@ -227,7 +275,7 @@ class KGJWRPatcher(Patcher):
         )
         teams: dict[int, WRTeamRecord] = {}
         for roster in data.teams:
-            slot = self.mapper.get_team_slot(roster.team.code)
+            slot = self._slot(roster.team)
             if slot is None or slot not in _PATCHABLE or not roster.players:
                 continue
             stats, fielding = _stats(roster), roster.extra.get("fielding") or {}
