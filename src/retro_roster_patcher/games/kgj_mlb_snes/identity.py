@@ -62,7 +62,7 @@ from __future__ import annotations
 import math
 import re
 import struct
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
@@ -262,6 +262,31 @@ def write_names(rom: bytearray, teams: Mapping[int, tuple[str, str, str]]) -> No
     _CITY_NICK.write(rom, city_nick)
     _CITY.write(rom, city)
     _NICK.write(rom, nick)
+
+
+
+def _fit_names(
+    rom: bytearray, teams: Mapping[int, tuple[str, str, str]], foreign: Collection[int] = ()
+) -> None:
+    """`write_names`, cutting cities and nicknames to fewer letters until they
+    fit the cartridge's tables: another league's (`foreign`) first, an MLB
+    club's only when theirs alone do not do it. The minors' and the Mexican
+    League's names run longer than MLB's."""
+    caps = [(None, None), *((cap, None) for cap in range(12, 3, -1))]
+    caps += [(4, cap) for cap in range(12, 3, -1)]
+    for own, mlb in caps:
+        trial = bytearray(rom)
+        cut = {}
+        for t, (city, nick, code) in teams.items():
+            cap = own if t in foreign else mlb
+            cut[t] = (city[:cap].rstrip(), nick[:cap].rstrip(), code)
+        try:
+            write_names(trial, cut)
+        except ValueError:
+            continue
+        rom[:] = trial
+        return
+    raise ValueError("team names do not fit the cartridge's tables")
 
 
 # --- divisions -----------------------------------------------------------------
@@ -655,7 +680,11 @@ def write(
     if not known(rom):
         return ["Team names, logos and colours left alone: not the cartridge this patcher knows"]
     if named:
-        write_names(rom, {t: (r.city, r.nickname, r.code) for t, r in named.items()})
+        _fit_names(
+            rom,
+            {t: (r.city, r.nickname, r.code) for t, r in named.items()},
+            {t for t, r in named.items() if r.division_code},
+        )
         write_divisions(rom, {t: r.division_code or r.code for t, r in named.items()})
         sort_grid(rom)
         keep_logos(rom, {t: r.code for t, r in named.items() if not r.division_code})
