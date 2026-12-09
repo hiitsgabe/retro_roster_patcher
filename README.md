@@ -353,13 +353,13 @@ The three baseball games (`kgj-mlb-snes`, `kgj-wr-snes`, `mvp-psp`) take their c
 | `aaa` | Triple-A (International and Pacific Coast Leagues) | MLB's StatsAPI |
 | `lmb` | Liga Mexicana de Beisbol | MLB's StatsAPI |
 | `npb` | Nippon Professional Baseball (Japan) | npb.jp's English pages |
-| `aa`, `a+`, `a` | Double-A, High-A, Single-A | MLB's StatsAPI, as Triple-A (patched once each, not checked screen by screen) |
+| `aa`, `a+`, `a` | Double-A, High-A, Single-A | MLB's StatsAPI, as Triple-A |
 
 A minor-league club takes its MLB parent club's slot (Toledo Detroit's, Tacoma Seattle's). The LMB's and NPB's clubs take the slots in order, league by league as named and by name within one; MLB clubs keep the rest, and in Winning Run the two All-Star slots take no club. A club plays by its slot's league rule (the DH in an American League slot) and in its slot's division. A squad is everyone who played for the club in the season. NPB's pages give no fielding positions and no games started: a pitcher averaging three innings a game starts, an infielder's position follows his power (the most home runs a plate appearance at first base, then third, short, second) and the outfielders with the most steals a game play centre; NPB clubs go by their owner's name (Yomiuri Giants, SoftBank Hawks) and have no batting splits (the season line stands for both). No league here has a recent batting order, so each club bats by the patchers' own order.
 
-In Ken Griffey Jr. Presents MLB a club gets its city, nickname and abbreviation, its logo, and uniforms in its logo's colours (needs the `images` extra); names longer than the cartridge's tables hold are cut, another league's first (the LMB's to eight letters). In Winning Run it gets its nickname, abbreviation, VS-screen wordmarks and spinning coin; uniforms stay the cartridge's. In MVP Baseball it gets its location, nickname and abbreviation in the disc's team table (cut to the disc's longest, 13 and 12 letters, in plain letters), its crest on team select and its players' head shots; its uniforms, ballpark and the in-game scoreboard's abbreviation stay the slot's MLB club's.
+In Ken Griffey Jr. Presents MLB a club gets its city, nickname and abbreviation, its logo, and uniforms in its logo's colours (needs the `images` extra); names longer than the cartridge's tables hold are cut, another league's first (the LMB's to eight letters). In Winning Run it gets its nickname, abbreviation, VS-screen wordmarks and spinning coin; uniforms stay the cartridge's. In MVP Baseball it gets its location, nickname and abbreviation in the disc's team table (cut to the disc's longest, 13 and 12 letters, in plain letters), its crest on team select and its players' head shots; its uniforms, ballpark, the in-game scoreboard's abbreviation and the player picture beside its crest on team select stay the slot's MLB club's.
 
-Checked in emulators (mednafen for the SNES games, PPSSPP for MVP Baseball) with 10 or more clubs of each of Triple-A, the LMB and NPB: logos, names, rosters and, in Griffey, in-game uniforms.
+Checked in emulators (mednafen for the SNES games, PPSSPP for MVP Baseball) with 10 or more clubs of each league: logos, names, rosters and, in Griffey, in-game uniforms.
 
 ## Library
 
