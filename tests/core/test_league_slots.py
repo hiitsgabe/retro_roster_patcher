@@ -113,3 +113,34 @@ def test_a_slot_without_a_code_is_never_given():
     codes = ["ANA", "", "BUF"]
     out = league_slots.assign(foreign("liiga", ["Ilves", "Tappara"]), [], codes, slot_of)
     assert sorted(r.team.slot_code for r in out) == ["ANA", "BUF"]
+
+
+class _League:
+    def __init__(self, league, names):
+        self.clubs = [
+            Team(id=200 + i, name=n, code=n[:3].upper(), league=league) for i, n in enumerate(names)
+        ]
+
+    def teams(self, season):
+        return self.clubs
+
+    def get_baseball_squad(self, team_id, season):
+        return [object()]
+
+
+def test_baseball_leagues_that_overflow_leave_the_last_named_clubs_out():
+    said = []
+    clients = {"npb": _League("npb", ["Seibu", "Chunichi"]), "lmb": _League("lmb", list("WVUTSR"))}
+    mlb = [r.team for r in nhl()]
+    teams = league_slots.baseball_clubs(
+        ["npb", "lmb"], clients, mlb, 2026, SLOTS, slot_of, said.append
+    )
+    assert [(t.league, t.name) for t in teams] == [
+        ("npb", "Chunichi"),
+        ("npb", "Seibu"),
+        ("lmb", "R"),
+        ("lmb", "S"),
+        ("lmb", "T"),
+        ("lmb", "U"),
+    ]
+    assert said == ["2 clubs do not fit the game's 6 slots and are left out: V, W"]

@@ -69,7 +69,8 @@ def baseball_clubs(
     """The leagues `names`' clubs with players in `season` laid over a
     baseball game's slots (`assign`), today's MLB clubs (`mlb`) keeping the
     rest; each with `slot_code` its slot's. A club with no players that
-    season takes no slot, and a league left with none says so."""
+    season takes no slot, and a league left with none says so. Clubs that
+    do not fit are left out, the last named league's last by name first."""
     foreign = []
     for name in names:
         source = clients[name]
@@ -78,7 +79,16 @@ def baseball_clubs(
             emit_status(
                 on_status, f"{NAMES[name]} {season}: no clubs with players; MLB keeps their slots"
             )
-        foreign += [TeamRoster(team=t) for t in clubs]
+        foreign += [TeamRoster(team=t) for t in sorted(clubs, key=lambda t: t.name)]
+    room = sum(map(bool, slot_codes))
+    if len(foreign) > room:
+        left_out = ", ".join(r.team.name for r in foreign[room:])
+        emit_status(
+            on_status,
+            f"{len(foreign) - room} clubs do not fit the game's {room} slots and are left out: "
+            f"{left_out}",
+        )
+        foreign = foreign[:room]
     home = [TeamRoster(team=t) for t in mlb]
     return [r.team for r in assign(foreign, home, slot_codes, slot_of)]
 
