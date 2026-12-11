@@ -7,6 +7,8 @@ starts with a code byte and a 3-byte little-endian offset to the next block,
 zero on the last, which runs to the next shape:
 
     0x5d  8-bit indexed pixels, followed by a 0x3b palette block
+    0x5c  4-bit indexed pixels, two a byte (the left in the low nibble),
+          followed by a 16-colour 0x3b palette block
     0x5b  32-bit RGBA pixels
     0x3b  the palette: w * h RGBA entries
     other metadata (0x69, 0x70 with the shape's full name), kept as raw bytes
@@ -31,8 +33,10 @@ if TYPE_CHECKING:
 
 PIX32 = 0x5B
 PIX8 = 0x5D
+PIX4 = 0x5C
 PAL32 = 0x3B
-_BPP = {PIX32: 32, PIX8: 8}
+_BPP = {PIX32: 32, PIX8: 8, PIX4: 4}
+_INDEXED = (PIX8, PIX4)
 
 
 class ShpmError(RomError):
@@ -159,10 +163,18 @@ def _header(shape: Shape) -> tuple[int, int, int, int]:
     return code, w, h, py >> 12
 
 
+def _unpack(packed: bytes) -> bytes:
+    return bytes(i for byte in packed for i in (byte & 15, byte >> 4))
+
+
+def _pack(indices: bytes) -> bytes:
+    return bytes(a | b << 4 for a, b in zip(indices[::2], indices[1::2], strict=True))
+
+
 def _palette(shape: Shape) -> tuple[bytearray, int]:
     block = next((b for b in shape.blocks[1:] if b[0] == PAL32), None)
     if block is None:
-        raise ShpmError("8-bit SHPM shape has no palette block")
+        raise ShpmError("Indexed SHPM shape has no palette block")
     w, h = struct.unpack_from("<HH", block, 4)
     return block, w * h
 
@@ -174,12 +186,14 @@ def decode_shape(shape: Shape) -> list[Image.Image]:
     code, w, h, mips = _header(shape)
     bpp = _BPP[code]
     palette = b""
-    if code == PIX8:
+    if code in _INDEXED:
         block, colours = _palette(shape)
         palette = bytes(block[16 : 16 + 4 * colours])
     images, pos = [], 16
     for lw, lh, size in _levels(w, h, bpp, mips):
         linear = unswizzle(bytes(shape.blocks[0][pos : pos + size]), lw, lh, bpp)
+        if code == PIX4:
+            linear = _unpack(linear)
         pos += size
         if code == PIX32:
             images.append(Image.frombytes("RGBA", (lw, lh), linear))
@@ -230,7 +244,7 @@ def encode_shape(shape: Shape, image: Image.Image) -> None:
     full = image.convert("RGBA")
     indices = b""
     colours_rgba: list[bytes] = []
-    if code == PIX8:
+    if code in _INDEXED:
         block, colours = _palette(shape)
         indices, palette = _indexed(full, colours, bytes(block[16 : 16 + 4 * colours]))
         block[16 : 16 + 4 * colours] = palette
@@ -251,12 +265,12 @@ def encode_shape(shape: Shape, image: Image.Image) -> None:
     data = bytearray()
     for lw, lh, _ in _levels(w, h, bpp, mips):
         if (lw, lh) == (w, h):
-            raw = indices if code == PIX8 else full.tobytes()
+            raw = indices if code in _INDEXED else full.tobytes()
         else:
             small = full.resize((lw, lh), Image.Resampling.BOX).tobytes()
-            if code == PIX8:
+            if code in _INDEXED:
                 raw = bytes(nearest(small[i : i + 4]) for i in range(0, len(small), 4))
             else:
                 raw = small
-        data += swizzle(raw, lw, lh, bpp)
+        data += swizzle(_pack(raw) if code == PIX4 else raw, lw, lh, bpp)
     shape.blocks[0][16:] = data

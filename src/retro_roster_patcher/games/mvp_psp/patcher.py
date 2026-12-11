@@ -27,7 +27,7 @@ from itertools import zip_longest
 from pathlib import Path
 from typing import Any
 
-from ...core import league_slots
+from ...core import league_slots, logo_colors
 from ...core.assets import crest_png
 from ...core.concurrency import parallel_map
 from ...core.errors import ApiError, RomError, as_rom_error
@@ -49,7 +49,7 @@ from ...core.text import to_ascii
 from ...sports import _http
 from ...sports.espn import EspnClient
 from ...sports.models import League, LeagueData, Player, Team, TeamRoster
-from . import logos, looks, portraits, stats
+from . import logos, looks, portraits, stats, texts, uniforms
 from .models import (
     ATTRIB_AUDIO_ID,
     ATTRIB_BASERUNNING,
@@ -769,6 +769,7 @@ class MVPPSPPatcher(Patcher):
             self._photos = set(ranked[: self._voices.spare])
             self.status("Writing rosters...")
             teams_patched, players_patched = self._write_all_teams(writer, rosters, on_progress)
+            self._texts(writer, rosters, rom_path)
             if options.get("portraits", True):
                 self._portraits(writer, rosters, rom_path)
             if options.get("logos", True):
@@ -918,6 +919,19 @@ class MVPPSPPatcher(Patcher):
             )
         return teams_patched, players_patched
 
+    def _texts(self, writer: MVPPSPRomWriter, rosters: MappedRosters, rom_path: Path) -> None:
+        """Each other league's club named in the game's own text, the
+        scoreboard's abbreviation among them (`texts`)."""
+        names = {}
+        for slot, club in rosters.clubs.items():
+            if slot in rosters.teams:
+                text = _club_text(club)
+                full = text[2] if text[1] == text[2] else f"{text[1]} {text[2]}"
+                names[MVP_TEAM_ABBREVS[slot]] = texts.Name(text[3], text[2], full)
+        if names:
+            with open(rom_path, "rb") as f:
+                writer.edits += texts.edits(f, names, self.status)
+
     def _note_bare_logos(self, rosters: MappedRosters, drawn: Collection[int]) -> None:
         """Name every other league's club whose own logo was not drawn: it
         shows its slot's MLB club's."""
@@ -949,10 +963,21 @@ class MVPPSPPatcher(Patcher):
             )
         )
         self._note_bare_logos(rosters, {slots[a] for a, png in crests.items() if png is not None})
+        clubs = {
+            artid: uniforms.Club(
+                _rgb(logo_colors.colors(png)[0]),
+                to_ascii(
+                    rosters.clubs[slots[artid]].nickname or rosters.clubs[slots[artid]].name
+                ).upper(),
+            )
+            for artid, png in crests.items()
+            if png is not None and slots[artid] in rosters.clubs
+        }
         with open(rom_path, "rb") as f:
             writer.edits += logos.edits(
                 f, {a: png for a, png in crests.items() if png is not None}, self.status
             )
+            writer.edits += uniforms.edits(f, clubs, self.status)
 
     def _logo_urls(self, rosters: MappedRosters) -> dict[int, str]:
         """Each patched slot's crest: another league's club's own, else today's
@@ -1263,6 +1288,10 @@ def _pitch_fields(player: MVPPlayerRecord, spreads: Spreads) -> dict[int, str]:
 
 #: The disc's longest location ("San Francisco") and nickname ("Diamondbacks").
 LOCATION_MAX, NICKNAME_MAX = 13, 12
+
+
+def _rgb(hex_colour: str) -> tuple[int, int, int]:
+    return int(hex_colour[0:2], 16), int(hex_colour[2:4], 16), int(hex_colour[4:6], 16)
 
 
 def _club_text(club: Team) -> dict[int, str]:

@@ -19,6 +19,7 @@ _file = synthetic.shpm_file
 PALETTE = synthetic.PALETTE
 _eight_bit = synthetic.eight_bit_shape
 _thirty_two_bit = synthetic.thirty_two_bit_shape
+_four_bit = synthetic.four_bit_shape
 
 
 def test_build_reproduces_what_parse_read():
@@ -72,6 +73,40 @@ def test_a_new_image_with_new_colours_decodes_back_unchanged():
     shpm.encode_shape(parsed.shapes[0], picture)
     (image,) = shpm.decode_shape(shpm.parse(shpm.build(parsed)).shapes[0])
     assert image.tobytes() == picture.tobytes()
+
+
+def test_a_four_bit_shape_decodes_the_low_nibble_first():
+    pytest.importorskip("PIL")
+    (image,) = shpm.decode_shape(shpm.parse(_file(_four_bit())).shapes[0])
+    assert image.size == (16, 8)
+    assert [image.getpixel((x, 1)) for x in range(3)] == [
+        (200, 100, 50, 255),
+        (0, 0, 0, 0),
+        (10, 20, 30, 255),
+    ]
+
+
+def test_an_unedited_four_bit_shape_reencodes_byte_for_byte():
+    pytest.importorskip("PIL")
+    data = _file(_four_bit())
+    parsed = shpm.parse(data)
+    (image,) = shpm.decode_shape(parsed.shapes[0])
+    shpm.encode_shape(parsed.shapes[0], image)
+    assert shpm.build(parsed) == data
+
+
+def test_a_four_bit_shape_takes_a_new_picture_in_sixteen_colours():
+    pytest.importorskip("PIL")
+    from PIL import Image
+
+    picture = Image.new("RGBA", (16, 8), (255, 0, 0, 255))
+    for x in range(16):
+        picture.putpixel((x, 5), (0, 0, 17 * x, 255))
+    parsed = shpm.parse(_file(_four_bit()))
+    shpm.encode_shape(parsed.shapes[0], picture)
+    (image,) = shpm.decode_shape(shpm.parse(shpm.build(parsed)).shapes[0])
+    assert len(image.getcolors()) <= 16
+    assert image.getpixel((0, 0)) == (255, 0, 0, 255)
 
 
 def test_a_thirty_two_bit_shape_round_trips():

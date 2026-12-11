@@ -27,7 +27,7 @@ classics, and the Jets', are no longer its own.
 Seattle and Vegas are drawn the same way from the East and West All-Star
 sides' jerseys, which only those sides wear: red to the Kraken's navy and
 green to the Golden Knights' steel grey (ESPN's team colours), with
-"EASTERN"/"WESTERN" and the NHL shield erased from the front (`_erase`) and
+"EASTERN"/"WESTERN" and the NHL shield erased from the front (`erase`) and
 the club's crest on the chest and shoulder.
 """
 
@@ -410,7 +410,7 @@ def _clear_lettering(picture: Image.Image, box: Box) -> None:
             picture.putpixel((x, y), pants)
 
 
-def _erase(picture: Image.Image, polygons: tuple[Polygon, ...], reach: int) -> Image.Image:
+def erase(picture: Image.Image, polygons: tuple[Polygon, ...], reach: int) -> Image.Image:
     """`picture` with whatever stands out from the fabric inside `polygons`
     (letters, a shield) filled with the fabric around it, blurred over `reach`
     pixels so the folds' shading carries on."""
@@ -447,7 +447,7 @@ def restyle_torso(torso: Image.Image, style: Restyle, crest: bytes) -> Image.Ima
     old crest under a patch of the clean back (or the front's lettering
     erased), the shoulder's painted out."""
     if style.lettering:
-        torso = _erase(torso, style.lettering, ERASE_REACH)
+        torso = erase(torso, style.lettering, ERASE_REACH)
     picture = recolour(torso, style.hue, style.colour, style.lightness)
     for box in PANTS:
         _clear_lettering(picture, box)
@@ -465,7 +465,7 @@ def restyle_picture(picture: Image.Image, style: Restyle, crest: bytes) -> Image
 
     if style.picture_lettering:
         out = recolour(
-            _erase(picture, style.picture_lettering, ERASE_REACH // 2),
+            erase(picture, style.picture_lettering, ERASE_REACH // 2),
             style.hue,
             style.colour,
             style.lightness,
